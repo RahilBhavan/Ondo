@@ -36,7 +36,20 @@
 <h3>Anticipation</h3>
 <p>Markets move before the Fed does. Yields fall as soon as traders expect cuts, so the 12 weeks before the first cut may already contain the effect. The baseline is therefore not "before the policy". Whenever you describe the study, say it compares flows in windows around the dates, not the effect of the decision.</p>
 
-<div class="callout"><h4>What would a better test look like?</h4><p>Use the <em>level</em> of the T-bill yield, or the gap between the T-bill yield and zero, as a continuous variable across all weeks, and regress weekly net issuance on its change with controls. That uses hundreds of weeks instead of two episodes. It is a natural thing to propose to a professor as the next step.</p></div>
+<h3>What about rate increases?</h3>
+<p>The sample also contains tightening. There were four hikes between February and July 2023, and one hike effective 2026-09-17. The same method applies, with two limits. Our data begin in January 2023, so the 2023 window has no 12-week baseline, and it overlaps the Silicon Valley Bank run (chapter 7), which dominates USDC that spring. The September 2026 window is only a few weeks old: the data end before the four-week tail, so the figure marks it partial.</p>
+</div>
+{{fig:tightening}}
+<div class="body">
+<p>Read this as a record of what happened, not a test. If cuts raised stablecoin issuance and lowered Treasury-fund issuance, a symmetric story would say the reverse in tightening. The 2023 window cannot show it, because of the bank run. The 2026 window is too short to show anything. Say that when asked about hikes.</p>
+
+<h3>A first pass at the better test</h3>
+<p>The two-episode comparison uses a handful of weeks. A weekly regression uses all of them. For each asset it relates weekly net issuance to the change in the 3-month Treasury bill yield (a market rate, so it includes anticipation), to last week's change, and to Bitcoin's return as a rough control for crypto risk appetite.</p>
+</div>
+{{fig:regression}}
+<div class="body">
+<p>How to read it: for USDC and USDT the yield terms are negative. Weeks in which yields fell are weeks of more issuance, which agrees with the first easing episode. The fit is weak (R² near zero for most rows), and Bitcoin matters more for USDT than the yield does, so risk appetite is a real competing story. OUSG shows nothing. USDY has under a year of weeks, so its row is noise.</p>
+<div class="callout"><h4>Why this is still not causal</h4><p>Yields and stablecoin demand both react to the same news. Six assets with three coefficients each will throw up a few large <em>t</em> values by chance. Bitcoin is a crude control. A real design would use the surprise component of FOMC announcements, or an instrument, and Tron and Solana flows for the full picture of USDT and USDC. Offer that as the next step, not as a finding.</p></div>
 </div>
 
 <div class="repo"><b>In this repo:</b> <code>scripts/backfill-context.mjs</code> writes <code>src/data/rates.json</code> from FRED; <code>episodes()</code> in <code>src/lib/issuance.ts</code> groups the cuts.</div>

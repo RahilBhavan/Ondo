@@ -5,7 +5,8 @@
 import assert from 'node:assert/strict';
 import issuance from '../data/issuance.json';
 import supply from '../data/supply-by-chain.json';
-import { episodeResults, episodes, grossIssuerVolume, supplyTotalAt, totals, zDuring } from './issuance';
+import { regressions } from './regression';
+import { episodeResults, episodes, grossIssuerVolume, supplyTotalAt, totals, tronUsdt, zDuring } from './issuance';
 
 const B = 1e9;
 const t = new Map(totals().map((x) => [x.asset.id, x]));
@@ -51,5 +52,30 @@ assert.ok(z('USDT', 1) > 0.2, 'USDT above norm in 2025');
 assert.ok(Math.abs(z('USDC', 1)) < 0.2, 'USDC about average in 2025');
 assert.ok(z('OUSG', 1) > z('OUSG', 0), 'OUSG recovered in 2025');
 assert.equal(r.find((x) => x.asset === 'BUIDL' && x.episode.firstCut === episodes()[1].firstCut)!.percentile, 0, 'BUIDL 2025 is its lowest window');
+
+// 7. Tightening windows (docs/textbook ch. 6): 2023 hikes have no baseline and the last hike's window is partial.
+assert.equal(episodes('easing').length, 2, 'easing episodes unchanged by the tightening code');
+const hikes = episodes('tightening');
+assert.equal(hikes[0].firstCut, '2023-02-02');
+assert.equal(hikes[hikes.length - 1].firstCut, '2026-09-17');
+const tr = episodeResults('tightening');
+assert.ok(tr.filter((x) => x.episode.firstCut === '2026-09-17' && x.duringZ !== null).every((x) => x.partial && x.weeks! >= 1 && x.weeks! < 5), 'latest hike window is partial');
+assert.ok(tr.filter((x) => x.episode.firstCut === '2023-02-02').every((x) => x.preZ === null), '2023 hikes have no 12-week baseline');
+
+// 8. Weekly regression: one row per asset with enough weeks; coefficients finite; yields fall with more USDC and USDT issuance.
+const reg = regressions();
+assert.ok(reg.length >= 5 && reg.every((x) => x.n >= 30 && x.b.every(Number.isFinite) && x.t.every(Number.isFinite)));
+for (const a of ['USDC', 'USDT']) {
+  const x = reg.find((q) => q.asset === a)!;
+  assert.ok(x.b[1] + x.b[2] < 0, `${a}: yield changes and issuance move in opposite directions`);
+}
+
+// 9. Tron USDT logs reconcile with DefiLlama's Tron supply change (about 6% apart on 2026-10-18).
+const tronSupply = supply.rows.filter((r) => r.asset === 'USDT' && r.chain === 'Tron');
+const tf = tronSupply.find((r) => r.supplyUsd > 0)!;
+const tChange = tronSupply[tronSupply.length - 1].supplyUsd - tf.supplyUsd;
+const tl = tronUsdt();
+console.log('USDT Tron log net', (tl.net / B).toFixed(1), 'DefiLlama Tron change', (tChange / B).toFixed(1));
+assert.ok(Math.abs(tl.net - tChange) / tChange < 0.2, 'Tron USDT logs and supply disagree');
 
 console.log('issuance.check: ok');

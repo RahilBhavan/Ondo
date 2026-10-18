@@ -167,3 +167,22 @@
   - BUIDL mints include its daily dividend issuance, about 1% of mint volume; counts are not reported.
   - USDT and USDC volumes on other chains (Tron is the largest USDT chain) are not in the gross flows.
   - No claim about causation: there are two easing episodes in the sample.
+
+## ADR-010: Tightening, Weekly Regression and Tron USDT as Separate Series
+**Date:** 2026-10-18
+**Status:** Accepted
+**Context:** ADR-009 studied two easing episodes on Ethereum logs. Open gaps: four hikes in 2023 and one in September 2026 were
+  unanalyzed; two episodes cannot support any claim about rates; Tron carries about half of USDT but is not in Ethereum logs.
+**Decision:**
+  1. `episodes('tightening')` and `episodeResults('tightening')` apply the same window method to hikes. A window cut short by the
+     end of the data is marked `partial` and gets no percentile. Reported in the textbook, not on the one-page summary.
+  2. `src/lib/regression.ts`: an exploratory weekly regression of net issuance (in σ) on the change in the 3-month T-bill yield
+     (FRED DTB3), last week's change and Bitcoin's return, Newey-West errors. Inputs from `scripts/backfill-macro.mjs`.
+  3. `scripts/backfill-tron.mjs` reads Tether's Issue and Redeem events on Tron from TronGrid. They are reported beside, not added
+     to, the Ethereum totals, so the "$X across five issuers" headline keeps one definition.
+**Consequences:**
+  - The 2023 hikes have no 12-week baseline and overlap the SVB run; the 2026 hike has a partial window. Both are descriptive.
+  - The regression shows association only. Six assets and three coefficients each will produce some large t values by chance.
+  - Tron USDT net reconciles with DefiLlama's Tron supply change within about 6% (check 9 in `issuance.check.ts`).
+  - Solana, Base and other USDC chains remain supply-only.
+  - BUIDL chain count (8) now comes from BlackRock and Securitize releases; its redemption terms remain undisclosed.

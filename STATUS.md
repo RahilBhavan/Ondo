@@ -25,10 +25,10 @@ Last updated: 2026-10-17
 - Every getter falls back to a dated, labeled snapshot in `src/lib/mockData.ts`
 
 ## Open Items
-- After refreshing the snapshots, rebuild the textbook: `npx tsx docs/textbook/build.ts`.
+- After refreshing the snapshots (add `node scripts/backfill-macro.mjs` and `node scripts/backfill-tron.mjs`), rebuild the textbook: `npx tsx docs/textbook/build.ts`.
 - Flows tracker data are dated snapshots: rerun `node scripts/backfill-issuance.mjs` (about 25 min) and `node scripts/backfill-context.mjs`, then `npx tsx src/lib/issuance.check.ts`.
-- Flows tracker is Ethereum logs only; Tron USDT and non-Ethereum USDC issuance are covered through supply, not logs.
-- BUIDL chain count and redemption terms: no issuer page to cite, shown as "Not disclosed".
+- Flows tracker totals are Ethereum logs only. Tron USDT is a separate log series; Solana, Base and other USDC chains are supply-only.
+- BUIDL redemption terms: no issuer page fetched with them, shown as "Not disclosed". Chain count (8) is from BlackRock/Securitize releases.
 - Dune API key rotation pending (the app no longer uses Dune; only the MCP server does).
 
 ## Key Decisions
@@ -38,3 +38,4 @@ Last updated: 2026-10-17
 - Home page on on-chain supply, Blockscout and DefiLlama instead of Dune (ADR-007)
 - Weekly flows from Blockscout logs instead of Dune; Dune removed from the app (ADR-008)
 - Multi-issuer flows from precomputed log snapshots; CCTP and the PYUSD 300T mistake excluded (ADR-009)
+- Tightening windows, exploratory weekly regression and Tron USDT as a separate series (ADR-010)

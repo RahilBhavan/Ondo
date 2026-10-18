@@ -123,7 +123,7 @@ See ADR-004 in DECISIONS.md.
 
 **TVL:** DefiLlama `GET https://api.llama.fi/tvl/<slug>` per product (slugs `invesco-ustb`, `openeden-tbill`, `blackrock-buidl`, `ondo-yield-assets`), cached 1hr. The Ondo row is replaced by the Pillar 3 on-chain total when every chain row is live, so it equals the Total TVL KPI; otherwise it keeps DefiLlama. A table footnote says which source the Ondo row uses.
 
-**Chain count and redemption:** Static text quoted from each issuer's own docs, with a link. DefiLlama's `chains` for these slugs is a placeholder, so it is not used. BUIDL shows "Not disclosed" for both: no issuer page could be cited.
+**Chain count and redemption:** Static text quoted from each issuer's own docs, with a link. DefiLlama's `chains` for these slugs is a placeholder, so it is not used. BUIDL: 8 chains (seven named in the BlackRock/Securitize release of March 2025: Aptos, Arbitrum, Avalanche, Ethereum, Optimism, Polygon, Solana; BNB Chain added by a Securitize release in November 2025). Its redemption terms are in no page we could fetch, so that cell shows "Not disclosed". Checked 2026-10-18.
 
 **Data source label:** Per row. **Live** when the fetch (or on-chain total) succeeds, else the 2026-09-24 DefiLlama snapshot as **Mocked**.
 
@@ -153,7 +153,7 @@ See ADR-004 in DECISIONS.md.
 - Paxos minted 300 trillion PYUSD by mistake on 2025-10-15 and burned it minutes later. Both transactions are excluded.
 
 **Known gaps:**
-- Ethereum only. Tron carries most USDT supply and Solana, Base and Arbitrum carry much USDC, so USDT and USDC gross flows here understate their global issuance. Chain mix comes from circulating supply (DefiLlama), not flow logs.
+- Ethereum only for the totals. Tron carries about half of USDT supply (its own events are read separately, see below) and Solana, Base and Arbitrum carry much USDC, so USDT and USDC gross flows here understate their global issuance. Chain mix comes from circulating supply (DefiLlama), not flow logs.
 - Ethereum `Mint` events for USDC include mints by market makers and integrators, not only Circle's own wallet. Gross volume is therefore larger than net, and mostly offset by burns.
 - BUIDL `Issue` includes daily dividend issuance (about 1% of mint volume); BUIDL mint counts are not used.
 - Ondo's InstantManager is one of several ways to mint OUSG; USDY history starts December 2025.
@@ -163,11 +163,17 @@ See ADR-004 in DECISIONS.md.
 - BUIDL, OUSG, USDY: Ethereum mints minus redemptions, since these are issued there.
 - Check: Ethereum mints minus burns (CCTP included) match DefiLlama's Ethereum supply change within 16% for USDC and 5% for PYUSD (`src/lib/issuance.check.ts`).
 
-**Rates:** FRED `DFEDTARU` (target upper bound); change dates are effective dates (the day after the FOMC announcement). Cuts less than 120 days apart form one easing episode: Sep 2024 to Dec 2024 (3 cuts, 100 bp) and Sep 2025 to Dec 2025 (3 cuts, 75 bp). FRED also shows a 25 bp increase effective 2026-09-17, not analyzed.
+**Rates:** FRED `DFEDTARU` (target upper bound); change dates are effective dates (the day after the FOMC announcement). Cuts less than 120 days apart form one easing episode: Sep 2024 to Dec 2024 (3 cuts, 100 bp) and Sep 2025 to Dec 2025 (3 cuts, 75 bp). FRED also shows four hikes in 2023 and a 25 bp increase effective 2026-09-17; see Tightening below.
 
 **Event comparison:** mean weekly net issuance in the 12 weeks before an episode's first cut against the mean from the first cut to 4 weeks after the last, in standard deviations of that asset's own weekly net issuance over the whole sample (so six assets of very different size share one axis; dollars are in the tooltips). The percentile ranks the episode mean among all same-length windows of the same asset outside the episode and its pre-window. With two episodes this is descriptive, not a test, and windows overlap in time.
 
 **News events:** mean weekly net issuance in the 4 weeks before an event's week against the 4 weeks from it: USDC and USDT around 2023-03-11 (Silicon Valley Bank, USDC depeg) and USDC, USDT, PYUSD around 2025-07-18 (GENIUS Act signed). Dates are public record, checked 2026-10-17 against news reports (SVB closed 2023-03-10, Circle disclosed its exposure and USDC broke the peg 2023-03-11; GENIUS Act signed Friday 2025-07-18, per the White House release); they are not fetched in the build.
+
+**Tightening:** the same window method applies to hikes (`episodes('tightening')`): four hikes from 2023-02-02 to 2023-07-27 (100 bp) and one effective 2026-09-17 (25 bp). Limits: the sample starts 2023-01-01, so the 2023 window has no 12-week baseline, and it overlaps the Silicon Valley Bank run; the 2026 window is cut short by the end of the data and is marked `partial` (no percentile). Reported in the textbook (chapter 6), not on the one-page summary.
+
+**Weekly regression (exploratory):** `src/lib/regression.ts`. For each asset with at least 30 weeks, net issuance in standard deviations of its own weeks on the Monday-to-Monday change in the 3-month Treasury bill yield (FRED `DTB3`), last week's change, and Bitcoin's log return (DefiLlama coins), with a constant and Newey-West standard errors (4 lags). Inputs are written by `scripts/backfill-macro.mjs` to `src/data/macro.json`. It describes co-movement across all weeks and is not a causal design: yields and stablecoin demand react to the same news, the six assets give many coefficients, and USDY has under a year of weeks.
+
+**USDT on Tron:** `scripts/backfill-tron.mjs` sums Tether's `Issue` and `Redeem` events on Tron (contract `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`, TronGrid public events API, 6 decimals) by Monday-UTC week from 2023-01-01 into `src/data/tron-usdt.json`. Net agrees with DefiLlama's Tron supply change (+$57.7B vs +$61.6B on 2026-10-18, within about 6%; checked in `issuance.check.ts`). It is reported beside the Ethereum totals and never added to them. Solana, Base and other USDC chains are still supply-only.
 
 **Data source label:** `live` for rows decoded from chain logs by the script, with `asOf` the script run date (a snapshot, not a render-time read). Chain supply and rates are labeled `live` with their own dates.
 

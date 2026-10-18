@@ -2,7 +2,7 @@
 <div class="keep"><h4>Leave with</h4><ul>
 <li>Lead with one true number and its limit. Show the one-page summary. Ask a real question.</li>
 <li>Expect questions about identification, coverage and reserves. All have honest answers.</li>
-<li>Offer the next step (a rate-level regression), not a bigger claim.</li>
+<li>Offer the next step (an FOMC-surprise regression, Solana and Base flows), not a bigger claim.</li>
 </ul></div>
 
 <div class="body">
@@ -29,14 +29,15 @@
 </div>
 <div class="check qa">
 <details><summary>"How do you know the mints are real issuance and not just transfers?"</summary><p>Mints are defined by the token contract's own mint event (or a transfer from the zero address for PYUSD), so they are creations of supply. Cross-chain USDC moves by Circle's own minter are detected and set aside, and Ethereum mints minus burns reconcile to DefiLlama's Ethereum supply change within 16% for USDC and 5% for PYUSD.</p></details>
-<details><summary>"Why Ethereum only?"</summary><p>Ethereum is where BUIDL, OUSG and USDY issue, and where decoded events are easiest to verify. Tron and others matter for USDT, so for net issuance of the three stablecoins I use all-chain circulating supply. Extending logs to Tron and Solana is the obvious next step.</p></details>
-<details><summary>"What identifies the effect of rates?"</summary><p>Nothing yet. It is two easing episodes, with overlapping events and anticipation. It is a description that suggests where to look. A weekly regression on the change in T-bill yields, with controls, would use all the data.</p></details>
+<details><summary>"Why Ethereum only?"</summary><p>Ethereum is where BUIDL, OUSG and USDY issue, and where decoded events are easiest to verify. Tron and others matter for USDT, so for net issuance of the three stablecoins I use all-chain circulating supply. I have since added Tether's Tron issue and redeem events as a separate series, and they reconcile with Tron's supply change. Solana, Base and other USDC chains remain supply-only.</p></details>
+<details><summary>"What identifies the effect of rates?"</summary><p>Nothing yet. The headline comparison is two easing episodes, with overlapping events and anticipation. A first pass over all weeks regresses net issuance on the change in the 3-month bill yield with Bitcoin as a crude control. For USDC and USDT, falling yields go with more issuance, but the fit is weak and it is not causal. The next step would use FOMC surprises.</p></details>
+<details><summary>"What happened when the Fed raised rates?"</summary><p>The sample has four hikes in 2023 and one in September 2026. The 2023 window has no baseline and overlaps the Silicon Valley Bank run. The 2026 window is only weeks old. So I report them as descriptive and do not read a pattern into them.</p></details>
 <details><summary>"Is the $1 trillion meaningful?"</summary><p>It is gross volume through issuers' windows on Ethereum. Most is USDC round trips by market makers. Net issuance is the better measure of growth, so the rate study uses net.</p></details>
 <details><summary>"Why standard deviations?"</summary><p>To put six very different sizes on one axis. It rescales each asset by its own volatility. It is not a hypothesis test.</p></details>
 <details><summary>"What do you assume about reserves and redemption risk?"</summary><p>The tracker measures quantities only and says nothing about reserve quality. The SVB episode shows reserve doubts can drive redemptions, but the logs don't reveal motives.</p></details>
 <details><summary>"How do you treat BUIDL's dividends?"</summary><p>BUIDL pays yield as newly issued tokens. They sit in the mint events at about 1% of mint volume. I flag it, and do not use BUIDL mint counts.</p></details>
 <details><summary>"Why should I trust the data?"</summary><p>Three transactions were decoded by hand and matched an independent explorer, totals reconcile with a second source, and an assertion script fails if the numbers or the prose drift. The scripts and snapshots are in the repository.</p></details>
-<details><summary>"What would you do next?"</summary><p>Add Tron and Solana logs for USDT and USDC, use the T-bill yield level in a weekly regression, and control for crypto prices to separate risk appetite from the opportunity-cost channel.</p></details>
+<details><summary>"What would you do next?"</summary><p>Add Solana and Base logs for USDC, replace the yield change with FOMC announcement surprises to get closer to identification, and use a better risk-appetite control than Bitcoin's return.</p></details>
 </div>
 <div class="body">
 <h3>Things to avoid</h3>

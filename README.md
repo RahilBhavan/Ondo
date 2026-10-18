@@ -25,7 +25,7 @@ Every number on the page carries a badge: **live** (read from its public source)
 
 `/issuance` extends the same idea to six assets from five issuers: USDC (Circle), USDT (Tether), PYUSD (PayPal), BUIDL (BlackRock), OUSG and USDY (Ondo). It shows weekly mints and redemptions on Ethereum since 2023, where each stablecoin's supply sits by chain, and what net issuance did around the Fed's rate cuts. `/summary` is the one-page write-up with two charts; print it to PDF from the browser.
 
-The data are dated snapshots, not read on each page load: `node scripts/backfill-issuance.mjs` (about 25 minutes, free public RPC) and `node scripts/backfill-context.mjs` write `src/data/*.json`, and `npx tsx src/lib/issuance.check.ts` reconciles them against DefiLlama. Method and exclusions: [METHODOLOGY Pillar 5](docs/METHODOLOGY.md), [ADR-009](docs/DECISIONS.md).
+The data are dated snapshots, not read on each page load: `node scripts/backfill-issuance.mjs` (about 25 minutes, free public RPC) and `node scripts/backfill-context.mjs`, `node scripts/backfill-macro.mjs` and `node scripts/backfill-tron.mjs` write `src/data/*.json`, and `npx tsx src/lib/issuance.check.ts` reconciles them against DefiLlama. Method and exclusions: [METHODOLOGY Pillar 5](docs/METHODOLOGY.md), [ADR-009](docs/DECISIONS.md), [ADR-010](docs/DECISIONS.md).
 
 ## Run it
 

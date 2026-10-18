@@ -12,6 +12,7 @@
 import issuance from '@/data/issuance.json';
 import supply from '@/data/supply-by-chain.json';
 import rates from '@/data/rates.json';
+import tron from '@/data/tron-usdt.json';
 import { mondayOf } from './flowStats';
 
 export type AssetId = 'USDC' | 'USDT' | 'PYUSD' | 'BUIDL' | 'OUSG' | 'USDY';
@@ -169,6 +170,8 @@ export interface RateChange {
 
 export const RATE_CHANGES: RateChange[] = rates.changes as RateChange[];
 export const CUTS: RateChange[] = RATE_CHANGES.filter((c) => c.to < c.from && c.date >= '2023-01-01');
+export const HIKES: RateChange[] = RATE_CHANGES.filter((c) => c.to > c.from && c.date >= '2023-01-01');
+export type EpisodeKind = 'easing' | 'tightening';
 
 export interface Episode {
   label: string;
@@ -180,16 +183,16 @@ export interface Episode {
 }
 
 /** Cuts less than 120 days apart form one easing episode, so their windows do not overlap. */
-export function episodes(): Episode[] {
+export function episodes(kind: EpisodeKind = 'easing'): Episode[] {
   const out: Episode[] = [];
-  for (const c of CUTS) {
+  for (const c of kind === 'easing' ? CUTS : HIKES) {
     const last = out[out.length - 1];
     if (last && Date.parse(c.date) - Date.parse(last.lastCut) < 120 * 86_400_000) {
       last.lastCut = c.date;
       last.cuts += 1;
-      last.bps += Math.round((c.from - c.to) * 100);
+      last.bps += Math.round(Math.abs(c.from - c.to) * 100);
     } else {
-      out.push({ label: '', firstCut: c.date, lastCut: c.date, cuts: 1, bps: Math.round((c.from - c.to) * 100) });
+      out.push({ label: '', firstCut: c.date, lastCut: c.date, cuts: 1, bps: Math.round(Math.abs(c.from - c.to) * 100) });
     }
   }
   const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -211,10 +214,19 @@ export interface EpisodeResult {
   duringZ: number | null;
   /** Share of all same-length windows of this asset (outside this episode and its pre-window) with a lower mean */
   percentile: number | null;
+  /** Weeks in the during window; fewer than the full window when the data end first (tightening only) */
+  weeks: number | null;
+  /** True when the data end before the window's 4 weeks after the last move */
+  partial: boolean;
 }
 
-export function episodeResults(): EpisodeResult[] {
-  const eps = episodes();
+/**
+ * `easing` requires the full window, as the headline study does. `tightening` accepts a window cut short by the
+ * end of the data (the September 2026 hike is only weeks old) and marks it `partial`; the percentile is dropped
+ * for partial windows because the comparison windows would be longer.
+ */
+export function episodeResults(kind: EpisodeKind = 'easing'): EpisodeResult[] {
+  const eps = episodes(kind);
   const out: EpisodeResult[] = [];
   for (const asset of ASSETS) {
     const s = netSeries(asset.id);
@@ -224,9 +236,14 @@ export function episodeResults(): EpisodeResult[] {
     const idx = new Map(s.map((w, i) => [w.week, i]));
     for (const episode of eps) {
       const a = idx.get(mondayOf(episode.firstCut));
-      const b = idx.get(addWeeks(mondayOf(episode.lastCut), TAIL_WEEKS));
+      let b = idx.get(addWeeks(mondayOf(episode.lastCut), TAIL_WEEKS));
+      let partial = false;
+      if (b === undefined && kind === 'tightening' && a !== undefined && nets.length - 1 > a) {
+        b = nets.length - 1;
+        partial = true;
+      }
       if (a === undefined || b === undefined || sd === 0) {
-        out.push({ asset: asset.id, episode, preUsd: null, duringUsd: null, preZ: null, duringZ: null, percentile: null });
+        out.push({ asset: asset.id, episode, preUsd: null, duringUsd: null, preZ: null, duringZ: null, percentile: null, weeks: null, partial: false });
         continue;
       }
       const length = b - a + 1;
@@ -246,7 +263,9 @@ export function episodeResults(): EpisodeResult[] {
         duringUsd,
         preZ: preUsd === null ? null : (preUsd - m) / sd,
         duringZ: (duringUsd - m) / sd,
-        percentile: total >= 8 ? lower / total : null,
+        percentile: !partial && total >= 8 ? lower / total : null,
+        weeks: length,
+        partial,
       });
     }
   }
@@ -351,3 +370,17 @@ export function issuanceSummary() {
 
 export const LAST_WEEK = LAST_COMPLETE_WEEK;
 export const CUT_DATES = CUTS.map((c) => c.date);
+
+// --- USDT on Tron ---
+
+/**
+ * Tether's Issue and Redeem events on Tron since 2023-01-01 (scripts/backfill-tron.mjs). Reported beside, not inside,
+ * the Ethereum totals: the headline gross figure stays Ethereum only. Tether issues in large batches to its own
+ * treasury wallet, so these are issuer-window flows like the Ethereum Issue and Redeem events.
+ */
+export function tronUsdt() {
+  const rows = tron.rows as Array<{ week: string; mintUsd: number; redeemUsd: number; mints: number; redemptions: number }>;
+  const mint = rows.reduce((a, r) => a + r.mintUsd, 0);
+  const redeem = rows.reduce((a, r) => a + r.redeemUsd, 0);
+  return { mint, redeem, net: mint - redeem, gross: mint + redeem, asOf: tron.asOf as string, rows };
+}

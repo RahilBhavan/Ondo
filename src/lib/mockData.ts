@@ -189,7 +189,8 @@ const chainBreakdown: ChainTVL[] = SUPPLY_SNAPSHOT.map(([token, chain, supply]) 
 
 // Fallback rows for src/lib/benchmark.ts. TVL is DefiLlama as fetched on 2026-09-24.
 // Chain counts and redemption text are static facts quoted from each issuer's own docs;
-// the live path reuses them. BUIDL has neither: no issuer page could be fetched to cite.
+// the live path reuses them. BUIDL's chain count comes from BlackRock/Securitize press releases;
+// its redemption terms are in no source we could fetch, so they stay "Not disclosed".
 const BENCHMARK_AS_OF = '2026-09-24';
 
 const competitorBenchmark: CompetitorMetric[] = [
@@ -233,7 +234,8 @@ const competitorBenchmark: CompetitorMetric[] = [
     protocol: 'blackrock-buidl',
     protocolName: 'BlackRock (BUIDL)',
     tvlUsd: 3_514_788_159,
-    chainCount: null,
+    chainCount: 8, // seven in the March 2025 release (Aptos, Arbitrum, Avalanche, Ethereum, Optimism, Polygon, Solana) plus BNB Chain (Nov 2025 release)
+    chainSource: 'https://www.prnewswire.com/news-releases/blackrock-and-securitize-debut-new-buidl-share-class-on-solana-network-302410160.html',
     redemptionSpeed: 'Not disclosed',
     dataSource: 'mocked',
     asOf: BENCHMARK_AS_OF,

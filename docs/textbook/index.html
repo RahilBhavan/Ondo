@@ -279,7 +279,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <p>Two consequences matter for this project. First, issuer income <strong>moves with interest rates</strong>, so a rate cut hurts the issuer even if nobody changes behavior. Second, a holder who wants to <em>earn</em> the yield has to hold something else, such as a Treasury fund. That is why we place payment stablecoins and Treasury-backed products side by side.</p>
 
 <h3>The six assets</h3>
-<p>Terms change often. Check each issuer's own page before quoting any of this to someone else.</p>
+<p>Terms change often. Reserve details below were checked against the issuers' filings and news coverage on 2026-10-18. Check each issuer's own page before quoting them.</p>
 </div>
 <figure class="figure" id="tbl-assets"><p class="fig-title">Four things that differ between the six assets.</p>
 <div class="table-wrap"><table class="data">
@@ -296,14 +296,14 @@ table.data .num{text-align:right;white-space:nowrap}
 
 <div class="body">
 <h3>One paragraph on each issuer</h3>
-<p><strong>Circle (USDC).</strong> Circle is a US company, listed on the stock market since 2025. USDC reserves are held mainly in cash and short Treasuries, largely through a government money-market fund. USDC exists natively on many blockchains, and Circle's cross-chain transfer protocol (CCTP) moves it between them by burning on one and minting on another (chapter 5). Circle shares some revenue with its distribution partner Coinbase.</p>
-<p><strong>Tether (USDT).</strong> The largest stablecoin. Most of its reserves are Treasury bills, but Tether also reports other assets, and it publishes attestations (a limited check) rather than full audits. Most USDT sits on Tron, not Ethereum, so Ethereum logs see only a part of its activity. This is the biggest coverage limit in the study.</p>
-<p><strong>PayPal USD (PYUSD).</strong> PayPal's stablecoin, issued by Paxos Trust Company under New York financial regulation. It is much smaller than the other two. On 2025-10-15 Paxos minted 300 trillion PYUSD by mistake and burned it minutes later. The tracker removes those two transactions because they were an error, not demand.</p>
+<p><strong>Circle (USDC).</strong> Circle is a US company, listed on the stock market since 2025. Circle's 2025 annual report says about 88% of USDC reserves sit in the Circle Reserve Fund, a government money-market fund managed by BlackRock that holds Treasuries of three months or less, overnight Treasury repo and cash. The rest is cash at several banks. Circle publishes monthly reserve assurance from a large accounting firm. USDC exists natively on many blockchains, and Circle's cross-chain transfer protocol (CCTP) moves it between them by burning on one and minting on another (chapter 5). Circle shares some revenue with its distribution partner Coinbase.</p>
+<p><strong>Tether (USDT).</strong> The largest stablecoin. Most of its reserves are Treasury bills, but Tether also reports other assets, and it publishes attestations (a limited check) rather than full audits. The attester is BDO Italia, not one of the Big Four, and recent reports describe the attestations as quarterly. Most USDT sits on Tron, not Ethereum, so Ethereum logs see only a part of its activity. This is the biggest coverage limit in the study, so Tether's Tron events are read as a separate series (chapter 8).</p>
+<p><strong>PayPal USD (PYUSD).</strong> PayPal's stablecoin, issued by Paxos Trust Company under New York financial regulation. Paxos says reserves are held in US dollar deposits, Treasuries and cash equivalents, and publishes a monthly reserve report. It is much smaller than the other two. On 2025-10-15 Paxos minted 300 trillion PYUSD by mistake and burned it minutes later. The tracker removes those two transactions because they were an error, not demand.</p>
 <p><strong>BlackRock BUIDL.</strong> A fund, run by the world's largest asset manager, that holds cash, Treasury bills and repo. Its shares are recorded as tokens on blockchains. The token stays at $1 and yield arrives as newly issued tokens. In the data this shows up as small "mints" (about 1% of mint volume).</p>
 <p><strong>Ondo (OUSG and USDY).</strong> Ondo wraps Treasury exposure in two tokens. OUSG is for qualified purchasers and USDY for non-US persons. Both rise in price as interest accrues. Ondo runs "instant" mint and redeem contracts (chapter 3). The original dashboard tracked only these.</p>
 
 <h3>The law arrives: the GENIUS Act</h3>
-<p>The GENIUS Act was signed on 18 July 2025. As summarized in news coverage, it requires issuers of payment stablecoins to hold liquid reserves one for one, to disclose reserves regularly, to redeem at par, and <strong>not to pay interest to holders</strong>. The last rule matters here: it keeps payment stablecoins as zero-yield products and leaves yield to funds. Read the statute and the current rule-making yourself before describing the details.</p>
+<p>The GENIUS Act was signed on 18 July 2025. Per law-firm summaries (checked 2026-10-18), it requires issuers to hold identifiable reserves of at least one for one, limited to cash, insured deposits, Treasuries of 93 days or less and overnight Treasury repo; to publish monthly reserve reports; and <strong>not to pay interest or yield to holders</strong>. The ban covers what the issuer pays holders. The issuer keeps the income from its reserves. That is why payment stablecoins stay zero-yield and yield sits in funds. The law takes effect on the earlier of 18 January 2027 or 120 days after final rules, and regulators were still writing the rules in 2026, so check their current status before describing the details. Read the statute itself too.</p>
 
 <div class="callout"><h4>Limit</h4><p>"Backed by Treasuries" means different things at different issuers: how short the bills are, who holds them, who checks. The tracker does not assess reserve quality.</p></div>
 </div>
@@ -457,7 +457,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <li><strong>Assertions.</strong> <code>src/lib/issuance.check.ts</code> fails if the totals or the claims in the summary drift.</li>
 </ul>
 
-<div class="callout"><h4>Limit</h4><p>Logs on Ethereum only. A mint on Tron or Solana never appears. Chain coverage comes from supply (DefiLlama), which is a different kind of evidence than logs.</p></div>
+<div class="callout"><h4>Limit</h4><p>Logs on Ethereum only. A mint on Solana never appears, and Tron USDT is a separate series, not part of the totals. Chain coverage comes from supply (DefiLlama), which is a different kind of evidence than logs.</p></div>
 </div>
 
 <div class="repo"><b>In this repo:</b> <code>scripts/backfill-issuance.mjs</code> (constants <code>CHUNK</code>, <code>LOG_CAP</code>, <code>EXCLUDED_TX</code>), <code>scripts/backfill-context.mjs</code>, <code>src/lib/issuance.check.ts</code>.</div>
@@ -622,7 +622,32 @@ table.data .num{text-align:right;white-space:nowrap}
 <h3>Anticipation</h3>
 <p>Markets move before the Fed does. Yields fall as soon as traders expect cuts, so the 12 weeks before the first cut may already contain the effect. The baseline is therefore not "before the policy". Whenever you describe the study, say it compares flows in windows around the dates, not the effect of the decision.</p>
 
-<div class="callout"><h4>What would a better test look like?</h4><p>Use the <em>level</em> of the T-bill yield, or the gap between the T-bill yield and zero, as a continuous variable across all weeks, and regress weekly net issuance on its change with controls. That uses hundreds of weeks instead of two episodes. It is a natural thing to propose to a professor as the next step.</p></div>
+<h3>What about rate increases?</h3>
+<p>The sample also contains tightening. There were four hikes between February and July 2023, and one hike effective 2026-09-17. The same method applies, with two limits. Our data begin in January 2023, so the 2023 window has no 12-week baseline, and it overlaps the Silicon Valley Bank run (chapter 7), which dominates USDC that spring. The September 2026 window is only a few weeks old: the data end before the four-week tail, so the figure marks it partial.</p>
+</div>
+<figure class="figure" id="fig-tightening">
+<p class="fig-title">The tightening windows are weaker evidence than the easing ones.</p>
+<div class="table-wrap"><table class="data">
+<thead><tr><th rowspan="2">Asset</th><th class="num" colspan="2">Feb 2023 to Jul 2023 (4 hikes, 100 bp)</th><th class="num" colspan="2">Sep 2026 to Sep 2026 (1 hike, 25 bp)</th></tr><tr><th class="num">12 weeks before</th><th class="num">during</th><th class="num">12 weeks before</th><th class="num">during</th></tr></thead>
+<tbody><tr><th scope="row">USDC</th><td class="num"><span class="na">n/a</span></td><td class="num">−0.6 σ</td><td class="num">−0.2 σ</td><td class="num">−0.4 σ <small>partial</small></td></tr><tr><th scope="row">USDT</th><td class="num"><span class="na">n/a</span></td><td class="num">−0.1 σ</td><td class="num">−0.8 σ</td><td class="num">−0.4 σ <small>partial</small></td></tr><tr><th scope="row">PYUSD</th><td class="num"><span class="na">n/a</span></td><td class="num"><span class="na">n/a</span></td><td class="num">−0.1 σ</td><td class="num">+0.1 σ <small>partial</small></td></tr><tr><th scope="row">BUIDL</th><td class="num"><span class="na">n/a</span></td><td class="num"><span class="na">n/a</span></td><td class="num">+0.0 σ</td><td class="num">−0.1 σ <small>partial</small></td></tr><tr><th scope="row">OUSG</th><td class="num"><span class="na">n/a</span></td><td class="num"><span class="na">n/a</span></td><td class="num">−0.2 σ</td><td class="num">−0.4 σ <small>partial</small></td></tr><tr><th scope="row">USDY</th><td class="num"><span class="na">n/a</span></td><td class="num"><span class="na">n/a</span></td><td class="num">−0.1 σ</td><td class="num">+1.5 σ <small>partial</small></td></tr></tbody></table></div>
+<figcaption>Mean weekly net issuance in standard deviations of each asset's own normal week, same method as the easing figure. The 2023 window overlaps the Silicon Valley Bank run (chapter 7), and the sample starts in January 2023, so there is no 12-week baseline. The September 2026 window is cut short: 4 weeks, because the data end before 4 weeks after the hike. n/a means too little history for that asset.</figcaption>
+</figure>
+<div class="body">
+<p>Read this as a record of what happened, not a test. If cuts raised stablecoin issuance and lowered Treasury-fund issuance, a symmetric story would say the reverse in tightening. The 2023 window cannot show it, because of the bank run. The 2026 window is too short to show anything. Say that when asked about hikes.</p>
+
+<h3>A first pass at the better test</h3>
+<p>The two-episode comparison uses a handful of weeks. A weekly regression uses all of them. For each asset it relates weekly net issuance to the change in the 3-month Treasury bill yield (a market rate, so it includes anticipation), to last week's change, and to Bitcoin's return as a rough control for crypto risk appetite.</p>
+</div>
+<figure class="figure" id="fig-regression">
+<p class="fig-title">Across all weeks, a falling yield goes with more USDC and USDT issuance, but the fit is weak.</p>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Asset</th><th class="num">Same-week yield change<small>per +10 bp</small></th><th class="num">Previous week's yield change<small>per +10 bp</small></th><th class="num">Bitcoin return<small>per +10%</small></th><th class="num">Weeks</th><th class="num">R²</th></tr></thead>
+<tbody><tr><th scope="row">USDC</th><td class="num"><strong>−0.19 <small>t −2.1</small></strong></td><td class="num"><strong>−0.23 <small>t −2.2</small></strong></td><td class="num">+0.16 <small>t 0.9</small></td><td class="num">198</td><td class="num">0.04</td></tr><tr><th scope="row">USDT</th><td class="num">−0.19 <small>t −1.6</small></td><td class="num"><strong>−0.28 <small>t −2.3</small></strong></td><td class="num"><strong>+0.56 <small>t 3.6</small></strong></td><td class="num">198</td><td class="num">0.16</td></tr><tr><th scope="row">PYUSD</th><td class="num">−0.18 <small>t −1.0</small></td><td class="num">−0.12 <small>t −0.6</small></td><td class="num">−0.08 <small>t −0.6</small></td><td class="num">165</td><td class="num">0.01</td></tr><tr><th scope="row">BUIDL</th><td class="num">−0.13 <small>t −1.0</small></td><td class="num">+0.37 <small>t 1.9</small></td><td class="num">+0.11 <small>t 0.7</small></td><td class="num">136</td><td class="num">0.03</td></tr><tr><th scope="row">OUSG</th><td class="num">+0.07 <small>t 0.4</small></td><td class="num">+0.00 <small>t 0.0</small></td><td class="num">+0.05 <small>t 0.4</small></td><td class="num">129</td><td class="num">0.00</td></tr><tr><th scope="row">USDY</th><td class="num"><strong>+0.96 <small>t 4.1</small></strong></td><td class="num"><strong>+0.51 <small>t 2.3</small></strong></td><td class="num"><strong>+0.43 <small>t 3.3</small></strong></td><td class="num">43</td><td class="num">0.24</td></tr></tbody></table></div>
+<figcaption>Each row is one regression of weekly net issuance (in standard deviations of that asset's own weeks) on the change in the 3-month Treasury bill yield, last week's change and Bitcoin's weekly return. Cells are the change in σ for the stated move; <em>t</em> uses Newey–West errors with 4 lags; bold means |t| ≥ 2. Six assets and three coefficients each means a few large |t| appear by chance. Exploratory, not causal. Sources: FRED DTB3, DefiLlama coins, <code>src/lib/regression.ts</code>.</figcaption>
+</figure>
+<div class="body">
+<p>How to read it: for USDC and USDT the yield terms are negative. Weeks in which yields fell are weeks of more issuance, which agrees with the first easing episode. The fit is weak (R² near zero for most rows), and Bitcoin matters more for USDT than the yield does, so risk appetite is a real competing story. OUSG shows nothing. USDY has under a year of weeks, so its row is noise.</p>
+<div class="callout"><h4>Why this is still not causal</h4><p>Yields and stablecoin demand both react to the same news. Six assets with three coefficients each will throw up a few large <em>t</em> values by chance. Bitcoin is a crude control. A real design would use the surprise component of FOMC announcements, or an instrument, and Tron and Solana flows for the full picture of USDT and USDC. Offer that as the next step, not as a finding.</p></div>
 </div>
 
 <div class="repo"><b>In this repo:</b> <code>scripts/backfill-context.mjs</code> writes <code>src/data/rates.json</code> from FRED; <code>episodes()</code> in <code>src/lib/issuance.ts</code> groups the cuts.</div>
@@ -689,7 +714,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <div class="keep"><h4>Leave with</h4><ul>
 <li>$1.01 trillion gross on Ethereum, 85% of it USDC. Net issuance differs a lot by asset.</li>
 <li>2024: stablecoin issuance rose around the cuts and Treasury funds' fell. 2025: the pattern blurred.</li>
-<li>Ethereum is the home of most USDC and PYUSD but not USDT.</li>
+<li>Ethereum is the home of most USDC and PYUSD but not USDT. Tether's Tron events are read separately.</li>
 </ul></div>
 
 <div class="body">
@@ -738,6 +763,8 @@ table.data .num{text-align:right;white-space:nowrap}
 <div class="body">
 <p>Ethereum has most of USDC and PYUSD but a minority of USDT. That is why the log-based gross flows describe USDC and PYUSD better than USDT, and why net issuance for those three uses all-chain supply.</p>
 
+<p>Tether's own Issue and Redeem events on Tron cover part of that gap. Since January 2023 they show $71.0B issued and $13.3B redeemed, $57.7B net. That net is within about 6% of the change in Tron's USDT supply (DefiLlama), which is the check that the log reading is right. Tron is reported beside the Ethereum totals, not added to them, so the headline stays Ethereum only. Solana, Base and other USDC chains are still not read from logs.</p>
+
 <h3>Result 4: the shock</h3>
 <p>Around SVB (chapter 7) USDC supply fell for weeks while USDT supply rose.</p>
 
@@ -746,13 +773,14 @@ table.data .num{text-align:right;white-space:nowrap}
 <li>$1.01 trillion was minted and redeemed on Ethereum across five issuers, mostly USDC churn.</li>
 <li>In the 2024 easing episode, the larger payment stablecoins issued more than usual and the Treasury-fund tokens less.</li>
 <li>That pattern is not repeated cleanly in 2025.</li>
+<li>Across all weeks, falling 3-month yields go with more USDC and USDT issuance, weakly (chapter 6). That is an association.</li>
 <li>Data are dated snapshots. Method and checks are documented.</li>
 </ul></div>
 <div class="callout"><h4>Do not say</h4><ul>
 <li>"Rate cuts cause stablecoin growth." Two episodes. No causal design.</li>
 <li>"Total stablecoin issuance across all chains." The logs are Ethereum only.</li>
 <li>"Nexus volumes." It is OUSG and USDY as a proxy.</li>
-<li>Anything about the September 2026 rate increase. It was not analyzed.</li>
+<li>Anything firm about rate increases. The 2023 window overlaps the SVB run and the September 2026 window is only weeks old (chapter 6).</li>
 </ul></div>
 </div>
 
@@ -769,7 +797,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <div class="keep"><h4>Leave with</h4><ul>
 <li>Lead with one true number and its limit. Show the one-page summary. Ask a real question.</li>
 <li>Expect questions about identification, coverage and reserves. All have honest answers.</li>
-<li>Offer the next step (a rate-level regression), not a bigger claim.</li>
+<li>Offer the next step (an FOMC-surprise regression, Solana and Base flows), not a bigger claim.</li>
 </ul></div>
 
 <div class="body">
@@ -796,14 +824,15 @@ table.data .num{text-align:right;white-space:nowrap}
 </div>
 <div class="check qa">
 <details><summary>"How do you know the mints are real issuance and not just transfers?"</summary><p>Mints are defined by the token contract's own mint event (or a transfer from the zero address for PYUSD), so they are creations of supply. Cross-chain USDC moves by Circle's own minter are detected and set aside, and Ethereum mints minus burns reconcile to DefiLlama's Ethereum supply change within 16% for USDC and 5% for PYUSD.</p></details>
-<details><summary>"Why Ethereum only?"</summary><p>Ethereum is where BUIDL, OUSG and USDY issue, and where decoded events are easiest to verify. Tron and others matter for USDT, so for net issuance of the three stablecoins I use all-chain circulating supply. Extending logs to Tron and Solana is the obvious next step.</p></details>
-<details><summary>"What identifies the effect of rates?"</summary><p>Nothing yet. It is two easing episodes, with overlapping events and anticipation. It is a description that suggests where to look. A weekly regression on the change in T-bill yields, with controls, would use all the data.</p></details>
+<details><summary>"Why Ethereum only?"</summary><p>Ethereum is where BUIDL, OUSG and USDY issue, and where decoded events are easiest to verify. Tron and others matter for USDT, so for net issuance of the three stablecoins I use all-chain circulating supply. I have since added Tether's Tron issue and redeem events as a separate series, and they reconcile with Tron's supply change. Solana, Base and other USDC chains remain supply-only.</p></details>
+<details><summary>"What identifies the effect of rates?"</summary><p>Nothing yet. The headline comparison is two easing episodes, with overlapping events and anticipation. A first pass over all weeks regresses net issuance on the change in the 3-month bill yield with Bitcoin as a crude control. For USDC and USDT, falling yields go with more issuance, but the fit is weak and it is not causal. The next step would use FOMC surprises.</p></details>
+<details><summary>"What happened when the Fed raised rates?"</summary><p>The sample has four hikes in 2023 and one in September 2026. The 2023 window has no baseline and overlaps the Silicon Valley Bank run. The 2026 window is only weeks old. So I report them as descriptive and do not read a pattern into them.</p></details>
 <details><summary>"Is the $1 trillion meaningful?"</summary><p>It is gross volume through issuers' windows on Ethereum. Most is USDC round trips by market makers. Net issuance is the better measure of growth, so the rate study uses net.</p></details>
 <details><summary>"Why standard deviations?"</summary><p>To put six very different sizes on one axis. It rescales each asset by its own volatility. It is not a hypothesis test.</p></details>
 <details><summary>"What do you assume about reserves and redemption risk?"</summary><p>The tracker measures quantities only and says nothing about reserve quality. The SVB episode shows reserve doubts can drive redemptions, but the logs don't reveal motives.</p></details>
 <details><summary>"How do you treat BUIDL's dividends?"</summary><p>BUIDL pays yield as newly issued tokens. They sit in the mint events at about 1% of mint volume. I flag it, and do not use BUIDL mint counts.</p></details>
 <details><summary>"Why should I trust the data?"</summary><p>Three transactions were decoded by hand and matched an independent explorer, totals reconcile with a second source, and an assertion script fails if the numbers or the prose drift. The scripts and snapshots are in the repository.</p></details>
-<details><summary>"What would you do next?"</summary><p>Add Tron and Solana logs for USDT and USDC, use the T-bill yield level in a weekly regression, and control for crypto prices to separate risk appetite from the opportunity-cost channel.</p></details>
+<details><summary>"What would you do next?"</summary><p>Add Solana and Base logs for USDC, replace the yield change with FOMC announcement surprises to get closer to identification, and use a better risk-appetite control than Bitcoin's return.</p></details>
 </div>
 <div class="body">
 <h3>Things to avoid</h3>
@@ -854,7 +883,7 @@ table.data .num{text-align:right;white-space:nowrap}
 </section>
 <section class="chapter" id="reading-list"><div class="ch-head"><div class="ch-num" aria-hidden="true">B</div><h2>Reading list</h2></div>
 <div class="body">
-<div class="callout"><h4>Verify before you cite</h4><p>The papers below are listed from memory of their titles, authors and venues. Search each one and confirm the details before quoting it to a professor.</p></div>
+<div class="callout"><h4>Verify before you cite</h4><p>Titles, authors, venues and dates below were checked by search on 2026-10-18, except Diamond and Dybvig, a standard reference I did not search. Open each one and read it before quoting it to a professor. Only the abstract-level summary was checked, not the full text.</p></div>
 
 <h3>Start here (this repo)</h3>
 <ol class="read">
@@ -866,19 +895,19 @@ table.data .num{text-align:right;white-space:nowrap}
 
 <h3>Runs and fragility</h3>
 <ul class="read">
-<li>Diamond and Dybvig, "Bank Runs, Deposit Insurance, and Liquidity", <em>Journal of Political Economy</em>, 1983.</li>
-<li>Gorton and Zhang, "Taming Wildcat Stablecoins", <em>University of Chicago Law Review</em>, 2023.</li>
+<li>Diamond and Dybvig, "Bank Runs, Deposit Insurance, and Liquidity", <em>Journal of Political Economy</em>, 1983 (vol. 91, no. 3).</li>
+<li>Gorton and Zhang, "Taming Wildcat Stablecoins", <em>University of Chicago Law Review</em>, vol. 90, no. 3, 2023, pp. 909–972.</li>
 </ul>
 
 <h3>How stablecoins hold their price</h3>
 <ul class="read">
-<li>Lyons and Viswanath-Natraj, "What Keeps Stablecoins Stable?", <em>Journal of International Money and Finance</em>, 2023.</li>
-<li>Ma, Zeng and Zhang, "Stablecoin Runs and the Centralization of Arbitrage", working paper.</li>
+<li>Lyons and Viswanath-Natraj, "What Keeps Stablecoins Stable?", <em>Journal of International Money and Finance</em>, vol. 131, article 102777, 2023. Open version at Warwick; earlier NBER Working Paper 27136.</li>
+<li>Ma, Zeng and Zhang, "Stablecoin Runs and the Centralization of Arbitrage", NBER Working Paper 33882, May 2025 (not peer reviewed). Argues that concentrated arbitrage lowers run risk but costs price stability.</li>
 </ul>
 
 <h3>Stablecoins and the traditional system</h3>
 <ul class="read">
-<li>Liao and Caramichael, "Stablecoins: Growth Potential and Impact on Banking", Federal Reserve Board IFDP, 2022.</li>
+<li>Liao and Caramichael, "Stablecoins: Growth Potential and Impact on Banking", Federal Reserve Board International Finance Discussion Paper 2022-1334, January 2022.</li>
 <li>The Federal Reserve's and the Treasury Borrowing Advisory Committee's recent materials on stablecoins and Treasury demand.</li>
 </ul>
 

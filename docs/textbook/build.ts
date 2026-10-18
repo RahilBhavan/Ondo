@@ -26,6 +26,9 @@ const V: Record<string, string> = {
   start: fmtDate(L.SNAPSHOT.flowsStartWeek),
   lastWeek: fmtDate(L.LAST_WEEK),
   events: '2,416',
+  tronMint: usd(L.tronUsdt().mint),
+  tronRedeem: usd(L.tronUsdt().redeem),
+  tronNet: usd(L.tronUsdt().net),
 };
 const svbDate = L.NEWS_EVENTS[0].date;
 for (const a of ['USDC', 'USDT'] as const) {

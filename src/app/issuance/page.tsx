@@ -5,7 +5,7 @@ import { DataSourceBadge } from '@/components/ui/DataSourceBadge';
 import { ChainTable } from '@/components/issuance/ChainTable';
 import { Figure1, Figure2 } from '@/components/issuance/IssuanceFigures';
 import { TotalsTable } from '@/components/issuance/TotalsTable';
-import { NEWS_EVENTS, PRE_WEEKS, TAIL_WEEKS, eventWindow, issuanceSummary, totals } from '@/lib/issuance';
+import { NEWS_EVENTS, PRE_WEEKS, TAIL_WEEKS, eventWindow, issuanceSummary, totals, tronUsdt } from '@/lib/issuance';
 import { formatUsdCompact } from '@/lib/format';
 import { formatWeek } from '@/lib/flowStats';
 
@@ -85,8 +85,8 @@ export default function IssuancePage() {
         </h2>
         <ChainTable />
         <p className={cap}>
-          Circulating supply by chain, DefiLlama. Gross mints and redemptions above are Ethereum only, so this is where the flows would land, not where they were counted. Ondo&apos;s
-          13-chain split is on the <Link href="/" className="text-[color:var(--link)] hover:underline">home page</Link>; BUIDL has no cited per-chain count.
+          Circulating supply by chain, DefiLlama. Gross mints and redemptions above are Ethereum only, so this is where the flows would land, not where they were counted. For USDT on Tron, Tether&apos;s own Issue and Redeem events add {formatUsdCompact(tronUsdt().net)} of net issuance since January 2023, kept outside the totals above. Ondo&apos;s
+          13-chain split is on the <Link href="/" className="text-[color:var(--link)] hover:underline">home page</Link>; BUIDL is issued on eight chains per BlackRock and Securitize releases, but they publish no per-chain supply.
         </p>
       </section>
 

@@ -4,6 +4,7 @@
  */
 import { toEventSelector } from 'viem';
 import * as L from '../../src/lib/issuance';
+import * as R from '../../src/lib/regression';
 
 let uid = 0;
 
@@ -65,6 +66,51 @@ export function figGrossTable(): string {
 <thead><tr><th>Asset</th><th class="num">Minted</th><th class="num">Redeemed</th><th class="num">Net (mint − redeem)</th><th>Share of gross</th></tr></thead>
 <tbody>${rows}</tbody></table></div>
 <figcaption>Compare the bars: gross volume (mints plus redemptions) as a share of the total. Ethereum event logs only, from ${esc(L.SNAPSHOT.flowsStartWeek)} to the week of ${esc(L.LAST_WEEK)}. USDC net is negative here because USDC also lives on other chains (chapter 5). Source: <code>src/data/issuance.json</code>, snapshot ${esc(L.SNAPSHOT.flowsAsOf.slice(0, 10))}.</figcaption>
+</figure>`;
+}
+
+export function figTightening(): string {
+  const res = L.episodeResults('tightening');
+  const eps = L.episodes('tightening');
+  const sig = (z: number | null | undefined) => (z === null || z === undefined ? '<span class="na">n/a</span>' : `${z > 0 ? '+' : '−'}${Math.abs(z).toFixed(1)} σ`);
+  const rows = L.ASSETS.map((a) => {
+    const cells = eps
+      .map((e) => {
+        const r = res.find((x) => x.asset === a.id && x.episode.firstCut === e.firstCut);
+        return `<td class="num">${sig(r?.preZ)}</td><td class="num">${sig(r?.duringZ)}${r?.partial ? ' <small>partial</small>' : ''}</td>`;
+      })
+      .join('');
+    return `<tr><th scope="row">${a.id}</th>${cells}</tr>`;
+  }).join('');
+  const head = eps.map((e) => `<th class="num" colspan="2">${esc(e.label)} (${e.cuts} ${e.cuts === 1 ? 'hike' : 'hikes'}, ${e.bps} bp)</th>`).join('');
+  const sub = eps.map(() => '<th class="num">12 weeks before</th><th class="num">during</th>').join('');
+  const part = res.find((x) => x.partial);
+  return `<figure class="figure" id="fig-tightening">
+<p class="fig-title">The tightening windows are weaker evidence than the easing ones.</p>
+<div class="table-wrap"><table class="data">
+<thead><tr><th rowspan="2">Asset</th>${head}</tr><tr>${sub}</tr></thead>
+<tbody>${rows}</tbody></table></div>
+<figcaption>Mean weekly net issuance in standard deviations of each asset's own normal week, same method as the easing figure. The 2023 window overlaps the Silicon Valley Bank run (chapter 7), and the sample starts in January 2023, so there is no 12-week baseline. The September 2026 window is cut short: ${part?.weeks ?? 0} weeks, because the data end before 4 weeks after the hike. n/a means too little history for that asset.</figcaption>
+</figure>`;
+}
+
+export function figRegression(): string {
+  const rows = R.regressions();
+  const cell = (b: number, t: number, scale: number) => {
+    const v = b * scale;
+    const txt = `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
+    const body = `${txt} <small>t ${t >= 0 ? '' : '−'}${Math.abs(t).toFixed(1)}</small>`;
+    return `<td class="num">${Math.abs(t) >= 2 ? `<strong>${body}</strong>` : body}</td>`;
+  };
+  const body = rows
+    .map((r) => `<tr><th scope="row">${r.asset}</th>${cell(r.b[1], r.t[1], 0.1)}${cell(r.b[2], r.t[2], 0.1)}${cell(r.b[3], r.t[3], 0.1)}<td class="num">${r.n}</td><td class="num">${r.r2.toFixed(2)}</td></tr>`)
+    .join('');
+  return `<figure class="figure" id="fig-regression">
+<p class="fig-title">Across all weeks, a falling yield goes with more USDC and USDT issuance, but the fit is weak.</p>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Asset</th><th class="num">Same-week yield change<small>per +10 bp</small></th><th class="num">Previous week's yield change<small>per +10 bp</small></th><th class="num">Bitcoin return<small>per +10%</small></th><th class="num">Weeks</th><th class="num">R²</th></tr></thead>
+<tbody>${body}</tbody></table></div>
+<figcaption>Each row is one regression of weekly net issuance (in standard deviations of that asset's own weeks) on the change in the 3-month Treasury bill yield, last week's change and Bitcoin's weekly return. Cells are the change in σ for the stated move; <em>t</em> uses Newey–West errors with 4 lags; bold means |t| ≥ 2. Six assets and three coefficients each means a few large |t| appear by chance. Exploratory, not causal. Sources: FRED DTB3, DefiLlama coins, <code>src/lib/regression.ts</code>.</figcaption>
 </figure>`;
 }
 
@@ -458,6 +504,8 @@ export const FIGS: Record<string, () => string> = {
   pipeline: figPipeline,
   grossnet: figGrossNet,
   gross: figGrossTable,
+  tightening: figTightening,
+  regression: figRegression,
   chains: figChains,
   rates: figRates,
   transmission: figTransmission,

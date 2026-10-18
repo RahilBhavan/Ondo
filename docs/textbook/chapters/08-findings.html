@@ -2,7 +2,7 @@
 <div class="keep"><h4>Leave with</h4><ul>
 <li>{{v:gross}} gross on Ethereum, {{v:usdcShare}} of it USDC. Net issuance differs a lot by asset.</li>
 <li>2024: stablecoin issuance rose around the cuts and Treasury funds' fell. 2025: the pattern blurred.</li>
-<li>Ethereum is the home of most USDC and PYUSD but not USDT.</li>
+<li>Ethereum is the home of most USDC and PYUSD but not USDT. Tether's Tron events are read separately.</li>
 </ul></div>
 
 <div class="body">
@@ -25,6 +25,8 @@
 <div class="body">
 <p>Ethereum has most of USDC and PYUSD but a minority of USDT. That is why the log-based gross flows describe USDC and PYUSD better than USDT, and why net issuance for those three uses all-chain supply.</p>
 
+<p>Tether's own Issue and Redeem events on Tron cover part of that gap. Since January 2023 they show {{v:tronMint}} issued and {{v:tronRedeem}} redeemed, {{v:tronNet}} net. That net is within about 6% of the change in Tron's USDT supply (DefiLlama), which is the check that the log reading is right. Tron is reported beside the Ethereum totals, not added to them, so the headline stays Ethereum only. Solana, Base and other USDC chains are still not read from logs.</p>
+
 <h3>Result 4: the shock</h3>
 <p>Around SVB (chapter 7) USDC supply fell for weeks while USDT supply rose.</p>
 
@@ -33,13 +35,14 @@
 <li>{{v:gross}} was minted and redeemed on Ethereum across five issuers, mostly USDC churn.</li>
 <li>In the 2024 easing episode, the larger payment stablecoins issued more than usual and the Treasury-fund tokens less.</li>
 <li>That pattern is not repeated cleanly in 2025.</li>
+<li>Across all weeks, falling 3-month yields go with more USDC and USDT issuance, weakly (chapter 6). That is an association.</li>
 <li>Data are dated snapshots. Method and checks are documented.</li>
 </ul></div>
 <div class="callout"><h4>Do not say</h4><ul>
 <li>"Rate cuts cause stablecoin growth." Two episodes. No causal design.</li>
 <li>"Total stablecoin issuance across all chains." The logs are Ethereum only.</li>
 <li>"Nexus volumes." It is OUSG and USDY as a proxy.</li>
-<li>Anything about the September 2026 rate increase. It was not analyzed.</li>
+<li>Anything firm about rate increases. The 2023 window overlaps the SVB run and the September 2026 window is only weeks old (chapter 6).</li>
 </ul></div>
 </div>
 
