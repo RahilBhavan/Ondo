@@ -3,6 +3,7 @@ import { ASSETS } from '@/lib/issuance';
 import { explorerParams, WEEK_WINDOWS, type issuanceView } from '@/lib/issuanceExplorer';
 import { formatPercent, formatUsd, formatUsdCompact } from '@/lib/format';
 import { formatWeek } from '@/lib/flowStats';
+import { WeeklyIssuancePlot } from './WeeklyIssuancePlot';
 import styles from './issuance-explorer.module.css';
 
 type View = ReturnType<typeof issuanceView>;
@@ -12,12 +13,7 @@ const partialWeek = '2022-12-26';
 
 function WeeklyChart({ view }: { view: View }) {
   const { rows, filters, mint, redeem, net } = view;
-  const max = Math.max(1, ...rows.map((row) => Math.max(row.mint, row.redeem)));
-  const unit = 10 ** Math.floor(Math.log10(max));
-  const ceiling = Math.ceil(max / unit) * unit;
-  const longSeries = rows.length > 52;
-  const intervals = longSeries ? Math.floor(rows.length / 18) : 2;
-  const ticks = Array.from({ length: intervals + 1 }, (_, i) => Math.round(i * (rows.length - 1) / intervals));
+  const plotRows = rows.map(({ week, mint, redeem, net }) => ({ week, mint, redeem, net }));
   return (
     <figure className={styles.figure}>
       <figcaption className={styles.caption}>
@@ -36,34 +32,12 @@ function WeeklyChart({ view }: { view: View }) {
           </div>
         ))}
       </dl>
-      <p className="sr-only">Weekly mints above zero and redemptions below, from the week of {formatWeek(rows[0].week)} through the week of {formatWeek(rows[rows.length - 1].week)}.</p>
-      <div className={styles.chart}>
-        <div className={styles.scale} aria-hidden="true">
-          <span>{formatUsdCompact(ceiling)}</span>
-          <span>$0</span>
-          <span>{formatUsdCompact(-ceiling)}</span>
-        </div>
-        <div className={styles.plot} role="region" aria-label={`${filters.asset} weekly chart`} tabIndex={longSeries ? 0 : undefined}>
-          <div style={{ minWidth: longSeries ? `${rows.length * 8}px` : undefined }} aria-hidden="true">
-            <div className={styles.bars}>
-              {rows.map((row) => (
-                <div key={row.week} className={styles.week}
-                  title={`Week of ${formatWeek(row.week)} · Mints ${formatUsd(row.mint)} · Redemptions ${formatUsd(row.redeem)} · Net ${formatUsd(row.net)}`}>
-                  <div style={{ height: `${(row.mint / ceiling) * 100}%` }} />
-                  <div style={{ height: `${(row.redeem / ceiling) * 100}%` }} />
-                </div>
-              ))}
-            </div>
-            <div className={styles.dates}>
-              {ticks.map((index, i) => (
-                <span key={i} className={!longSeries && i === 1 ? 'hidden sm:inline' : undefined}>
-                  {formatWeek(rows[index].week)}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+      <WeeklyIssuancePlot
+        key={explorerParams(filters).toString()}
+        asset={filters.asset}
+        rows={plotRows}
+        partialWeek={partialWeek}
+      />
     </figure>
   );
 }
@@ -95,7 +69,6 @@ export function IssuanceExplorer({ view }: { view: View }) {
         <a href={filename}>Download CSV</a>
       </form>
       <div className={styles.evidence}>
-        {rows.length ? <WeeklyChart view={view} /> : <p className="py-6">No complete weeks in the snapshot for this asset.</p>}
         {filters.asset === 'USDC' && (
           <div className={styles.bridge}>
             <p>
@@ -107,9 +80,10 @@ export function IssuanceExplorer({ view }: { view: View }) {
             </Link>
           </div>
         )}
+        {rows.length ? <WeeklyChart view={view} /> : <p className="py-6">No complete weeks in the snapshot for this asset.</p>}
         {rows.length > 0 && (
           <details className={styles.values}>
-            <summary>View weekly values</summary>
+            <summary>View all weekly values</summary>
             <div className={styles.scroll} role="region" aria-label="Weekly values" tabIndex={0}>
               <table>
                 <caption className="sr-only">Weekly {filters.asset} flows in US dollars</caption>

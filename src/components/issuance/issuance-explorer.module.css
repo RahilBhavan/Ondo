@@ -49,7 +49,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.explorer :is(select, button, summary, a, [tabindex]):focus-visible, .scroll:focus-visible {
+.explorer :is(select, button, input, summary, a, [tabindex]):focus-visible, .scroll:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
@@ -179,6 +179,8 @@
   color: var(--mute);
 }
 
+.chartDetail { min-width: 0; }
+
 .scale {
   display: flex;
   flex-direction: column;
@@ -219,14 +221,51 @@
 .week:hover { background: var(--canvas-soft); }
 .week:hover > div { background: var(--ink); }
 
+.week[data-selected] {
+  background: color-mix(in srgb, var(--citrus) 52%, var(--canvas));
+  outline: 1px solid var(--ink);
+  outline-offset: -1px;
+}
+
 .dates {
   padding-top: .75rem;
   display: flex;
   justify-content: space-between;
 }
 
-.bridge {
+.weekInspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: .5rem 1.25rem;
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  background: var(--canvas-soft);
   border-top: 1px solid var(--hairline);
+  font-size: .875rem;
+}
+
+.weekControl { grid-column: 1 / -1; }
+.weekControl label { font-weight: 600; }
+.weekControl input {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  cursor: pointer;
+  accent-color: var(--link);
+}
+
+.inspectedDate { font-weight: 600; }
+.inspectedValues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem .875rem;
+}
+.inspectedValues dt { color: var(--mute); }
+.inspectedValues dd { font-weight: 600; overflow-wrap: anywhere; }
+
+.bridge {
+  border-bottom: 1px solid var(--hairline);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -328,6 +367,18 @@
   .totals dd { font-size: clamp(1.125rem, 5.2vw, 1.875rem); }
   .totals dt { font-size: .875rem; gap: .125rem; }
   .chart { --plot-height: 13rem; gap: .75rem .375rem; }
+  .weekInspector { grid-template-columns: minmax(0, 1fr); padding-inline: .75rem; }
+  .weekControl { grid-column: auto; }
   .bridge { display: block; padding-bottom: .375rem; }
   .bridge a { margin-top: .25rem; }
+}
+
+@media (max-width: 34rem) {
+  .inspectedValues { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .inspectedValues > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .inspectedValues dd { text-align: right; }
 }
