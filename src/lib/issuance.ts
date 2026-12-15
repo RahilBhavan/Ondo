@@ -52,6 +52,8 @@ export interface Week {
   redeem: number;
   net: number;
   gross: number;
+  bridgeMint: number;
+  bridgeRedeem: number;
 }
 
 export const SNAPSHOT = {
@@ -61,14 +63,15 @@ export const SNAPSHOT = {
   flowsStartWeek: mondayOf(issuance.rows.reduce((m, r) => (r.week < m ? r.week : m), '9999-12-31')),
 };
 
-/** Older rows (re-run assets only add the bridge fields) default to no bridged volume. */
-const ROWS: IssuanceRow[] = (issuance.rows as Array<Partial<IssuanceRow> & IssuanceRow>).map((r) => ({
+/** Bridge fields were optional in older snapshots. */
+const ROWS: IssuanceRow[] = (issuance.rows as IssuanceRow[]).map((r) => ({
   ...r,
   bridgeMintUsd: r.bridgeMintUsd ?? 0,
   bridgeRedeemUsd: r.bridgeRedeemUsd ?? 0,
 }));
+
 /** The week containing the snapshot is partial: every series stops before it. */
-const LAST_COMPLETE_WEEK = (() => {
+export const LAST_COMPLETE_WEEK = (() => {
   const d = new Date(`${mondayOf(issuance.asOf)}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() - 7);
   return d.toISOString().slice(0, 10);
@@ -90,7 +93,8 @@ export function weeklySeries(asset: AssetId): Week[] {
     const r = rows.get(w);
     const mint = r ? r.mintUsd - r.bridgeMintUsd : 0;
     const redeem = r ? r.redeemUsd - r.bridgeRedeemUsd : 0;
-    out.push({ week: w, mint, redeem, net: mint - redeem, gross: mint + redeem });
+    out.push({ week: w, mint, redeem, net: mint - redeem, gross: mint + redeem,
+      bridgeMint: r?.bridgeMintUsd ?? 0, bridgeRedeem: r?.bridgeRedeemUsd ?? 0 });
   }
   return out;
 }
@@ -111,10 +115,7 @@ export function totals(): Totals[] {
     const s = weeklySeries(asset.id);
     const mint = s.reduce((a, w) => a + w.mint, 0);
     const redeem = s.reduce((a, w) => a + w.redeem, 0);
-    const bridged = ROWS.filter((r) => r.asset === asset.id && r.week <= LAST_COMPLETE_WEEK).reduce(
-      (a, r) => a + r.bridgeMintUsd + r.bridgeRedeemUsd,
-      0
-    );
+    const bridged = s.reduce((sum, week) => sum + week.bridgeMint + week.bridgeRedeem, 0);
     return { asset, mint, redeem, net: mint - redeem, gross: mint + redeem, bridged, firstWeek: s[0]?.week ?? '' };
   });
 }

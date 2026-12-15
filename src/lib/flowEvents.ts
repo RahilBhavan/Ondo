@@ -201,8 +201,13 @@ interface Load {
 
 async function getPage(url: string, revalidate: number, load: Load): Promise<LogsPage> {
   for (let attempt = 0; ; attempt++) {
-    load.calls++;
-    const res = await limited(() => fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(TIMEOUT_MS) }));
+    const res = await limited(() => {
+      // Count time spent paginating and waiting for a shared fetch slot.
+      const remaining = load.deadline - Date.now();
+      if (remaining <= 0) throw new Error('Blockscout logs: request budget spent');
+      load.calls++;
+      return fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(Math.min(TIMEOUT_MS, remaining)) });
+    });
     if (res.status === 429) {
       const backoff = BACKOFF_MS[Math.min(attempt, BACKOFF_MS.length - 1)];
       const wait = Math.min(hintedWaitMs(res) ?? backoff, load.deadline - Date.now());

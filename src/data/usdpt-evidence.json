@@ -1,0 +1,23 @@
+{
+  "mint": "HVWf8JmLoHs99Lw8Psf3fyqAtA4crWxCPkrmSdNjhNH3",
+  "supply": {
+    "observedAt": "2026-12-15T18:09:13.206011Z",
+    "finalizedSlot": 481901567,
+    "amountAtomic": "10211528811497",
+    "decimals": 6
+  },
+  "reports": [
+    {
+      "date": "2026-10-31",
+      "redeemableTokens": 19219793,
+      "reserveDollars": 19330930,
+      "url": "https://learn.anchorage.com/10.31.26_USDPT-Stablecoin-Attestation-Report.pdf"
+    },
+    {
+      "date": "2026-09-30",
+      "redeemableTokens": 22400125,
+      "reserveDollars": 22505889,
+      "url": "https://learn.anchorage.com/09.30.26_USDPT-Stablecoin-Attestation-Report-signed.pdf"
+    }
+  ]
+}

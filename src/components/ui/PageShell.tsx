@@ -12,11 +12,11 @@ export function PageShell({ brand, links, children }: PageShellProps) {
   return (
     <div className="min-h-[100dvh] bg-[var(--canvas-soft)] font-sans text-[color:var(--body)]">
       <header className="border-b border-[color:var(--hairline)] bg-[var(--canvas)]">
-        <nav className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 md:px-6">
+        <nav className="mx-auto flex min-h-16 max-w-[1200px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 md:px-6">
           <Link href={brand.href} className="whitespace-nowrap text-sm font-medium text-[color:var(--ink)]">
             {brand.label}
           </Link>
-          <div className="flex items-center gap-4 whitespace-nowrap text-sm text-[color:var(--body)]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:gap-x-4 text-[color:var(--body)]">
             {links.map((l) =>
               l.href.startsWith('#') ? (
                 <a key={l.href} href={l.href} className="hover:text-[color:var(--ink)]">

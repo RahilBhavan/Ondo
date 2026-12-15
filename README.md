@@ -7,11 +7,16 @@
 
 ![The /summary page: Fed rate cuts lined up with stronger USDC and USDT issuance and weaker BUIDL and OUSG issuance in 2024, but the 2025 easing episode only partly repeated the pattern](docs/img/summary.png)
 
-A Next.js dashboard that decodes Ondo's OUSG and USDY InstantManager events on Ethereum and charts weekly mint volume, redeem volume, net flow and unique wallets. The `/issuance` page puts the same measurement on six assets from five issuers: USDC (Circle), USDT (Tether), PYUSD (PayPal), BUIDL (BlackRock) and OUSG and USDY (Ondo). It also shows where each stablecoin's supply sits by chain and how net issuance moved around the Fed's rate cuts. Every number on the page carries a **live**, **estimated** or **last good** badge. A last good value is a real earlier read, shown with its date. The dashboard shows no mocked numbers.
+A Next.js dashboard that decodes Ondo's OUSG and USDY InstantManager events on Ethereum and charts weekly mint volume, redeem volume, net flow and unique wallets. The `/issuance` page puts the same measurement on six assets from five issuers: USDC (Circle), USDT (Tether), PYUSD (PayPal), BUIDL (BlackRock) and OUSG and USDY (Ondo). It also shows where each stablecoin's supply sits by chain and how net issuance moved around the Fed's rate cuts. The holdings dashboard labels its live, estimated and cached readings. The issuance explorer uses a dated snapshot so filters and CSV exports reproduce the same calculations.
+
+## Explore the evidence
+
+- **`/issuance`** lets you inspect any of the six assets across complete weekly windows, share the selected URL and export the exact underlying CSV. The USDC view shows how much Circle CCTP movement is removed from the issuance measure and lets you inspect the unadjusted series.
+- **`/usdpt`** pairs a dated Solana mint-supply reading with source-linked USDPT reserve reports from Anchorage. Each reserve calculation uses numbers from the same attestation date. The mint reading and issuer report have separate definitions and timestamps.
 
 ## Results
 
-From the dated snapshot in `src/data/issuance.json` (event logs read 2026-10-24, Ethereum only, weeks of 26 Dec 2022 through 12 Oct 2026):
+From the dated snapshot in `src/data/issuance.json` (snapshot exported 2026-10-25, Ethereum only, weeks of 26 Dec 2022 through 12 Oct 2026):
 
 | Asset | Mints | Redemptions | Net |
 |-------|------:|------------:|----:|
@@ -47,7 +52,7 @@ npm test
 npm run dev        # serves on port 3000; the deployed copy is ondo-nexus.vercel.app
 ```
 
-`npm test` runs the seven self-check scripts in `src/lib/*.check.ts` with `tsx` (pinned in `package.json`). They need no network. All seven passed on 2026-10-26. `issuance.check.ts` reconciles the committed snapshots. CI runs lint, the type check, `npm test` and `npm run build`.
+`npm test` runs the self-check scripts in `src/lib/*.check.ts` with `tsx` (pinned in `package.json`). They need no network. `issuance.check.ts` reconciles the committed snapshots. CI runs lint, the type check, `npm test` and `npm run build`.
 
 To refresh the stablecoin snapshots (about 25 minutes on the free public RPC), then rebuild the study guide:
 
@@ -63,7 +68,7 @@ The USDC share card (`docs/img/usdc-share-card.svg` and `.png`, 1024px wide, nav
 ## Repository layout
 
 ```
-src/app/          Pages (/, /flows, /issuance, /summary) and /api/metrics
+src/app/          Pages (/, /flows, /issuance, /summary, /usdpt) and API routes
 src/components/   Dashboard charts, issuance figures and UI atoms
 src/lib/          Data getters, types, last-good fallbacks and *.check.ts self-checks
 src/data/         Dated snapshots: the stablecoin flows tracker and the last good values

@@ -1,6 +1,6 @@
 /** Self-check for log decoding and weekly aggregation. No network. Run: npx tsx src/lib/flowEvents.check.ts */
 import assert from 'node:assert/strict';
-import { aggregateWeekly, decodeFlowLog, topic0, type BlockscoutLog } from './flowEvents';
+import { aggregateWeekly, decodeFlowLog, fetchFlowEvents, RETRY_BUDGET_MS, topic0, type BlockscoutLog } from './flowEvents';
 import type { FlowEvent } from './types';
 
 // topic0 of our ABI matches the constants in queries/mint_redeem_volume.sql and the legacy selectors.
@@ -139,4 +139,29 @@ assert.equal(rows[0].mintCount, 0);
 assert.equal(rows[0].netFlowUsd, -5);
 assert.equal(rows[2].uniqueWallets, 1);
 
-console.log(`flowEvents check ok (${rows.length} rows)`);
+async function checkPaginationDeadline() {
+  const realFetch = globalThis.fetch;
+  const realNow = Date.now;
+  let now = realNow();
+  let requests = 0;
+  try {
+    Date.now = () => now;
+    globalThis.fetch = async () => {
+      requests++;
+      now += RETRY_BUDGET_MS;
+      return Response.json({ items: [], next_page_params: { block_number: 1, index: 1 } });
+    };
+    await assert.rejects(fetchFlowEvents(), /request budget spent/);
+    assert.equal(requests, 1);
+  } finally {
+    globalThis.fetch = realFetch;
+    Date.now = realNow;
+  }
+}
+
+checkPaginationDeadline().then(() => {
+  console.log(`flowEvents check ok (${rows.length} rows and pagination deadline)`);
+}).catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

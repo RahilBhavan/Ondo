@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageShell } from '@/components/ui/PageShell';
-import { DataSourceBadge } from '@/components/ui/DataSourceBadge';
+import { IssuanceExplorer } from '@/components/issuance/IssuanceExplorer';
+import { issuanceView, type ExplorerQuery } from '@/lib/issuanceExplorer';
 import { ChainTable } from '@/components/issuance/ChainTable';
 import { Figure1, Figure2 } from '@/components/issuance/IssuanceFigures';
 import { TotalsTable } from '@/components/issuance/TotalsTable';
@@ -16,41 +17,46 @@ export const metadata: Metadata = {
 
 const LINKS = [
   { label: 'Ondo flows', href: '/flows' },
-  { label: 'One-page summary', href: '/summary' },
-  { label: 'Methodology', href: '#methodology' },
+  { label: 'Summary', href: '/summary' },
+  { label: 'USDPT', href: '/usdpt' },
 ];
 
 const h2 = 'text-2xl font-semibold tracking-[-0.96px] text-[color:var(--ink)]';
 const cap = 'max-w-[720px] text-sm leading-relaxed text-[color:var(--mute)]';
 const money = (v: number | null) => (v === null ? 'n/a' : formatUsdCompact(v));
 
-export default function IssuancePage() {
+export default async function IssuancePage({ searchParams }: { searchParams: Promise<ExplorerQuery> }) {
   const s = issuanceSummary();
+  const view = issuanceView(await searchParams);
   return (
     <PageShell brand={{ label: 'Stablecoin flows', href: '/issuance' }} links={LINKS}>
       <section className="space-y-4 pt-10 md:pt-16">
         <h1 className="max-w-[880px] text-[32px] font-semibold leading-[1.15] tracking-[-1.28px] text-[color:var(--ink)] md:text-[48px] md:leading-[48px] md:tracking-[-2.4px]">
-          About $1T minted and redeemed across five issuers.
+          Stablecoin issuance and redemptions
         </h1>
         <p className="max-w-[680px] text-lg text-[color:var(--body)]">
-          Circle, Tether, PayPal, BlackRock and Ondo, on Ethereum since January 2023. Where the money sits by chain, and what
-          weekly issuance did around the Fed&apos;s rate cuts.
+          {formatTrillions(s.grossUsd)} minted and redeemed across six stablecoins and tokenized funds on Ethereum.
+          Explore the weekly contract events or compare supply across chains.
         </p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[color:var(--mute)]">
-          <DataSourceBadge source="cached" asOf={s.asOf} />
-          <span>Event logs read {formatWeek(s.asOf)}, through the week of {formatWeek(s.lastWeek)}</span>
+          <span>Snapshot through the week of {formatWeek(s.lastWeek)}. Logs read {formatWeek(s.asOf)}.</span>
+          <a href="#methodology" className="underline underline-offset-4 hover:text-[color:var(--ink)]">Methodology</a>
         </p>
       </section>
+
+      <IssuanceExplorer view={view} />
 
       <section className="space-y-5" aria-labelledby="totals-heading">
         <h2 id="totals-heading" className={h2}>
           Mints and redemptions by asset
         </h2>
-        <TotalsTable rows={totals()} />
+        <div role="region" aria-label="Lifetime mint and redemption totals" tabIndex={0}
+          className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--link)]">
+          <TotalsTable rows={totals()} />
+        </div>
         <p className={cap}>
           Ethereum event logs. The total is {formatTrillions(s.grossUsd)} because Circle CCTP transfers ({formatUsdCompact(s.cctpBridgedUsd)} of USDC mints and burns) are excluded: moving USDC between chains is not
-          issuance. Counting them gives {formatTrillions(s.grossWithCctpUsd)}. USDC is {Math.round(s.usdcShareOfGross * 100)}% of the total and is mostly market-maker churn; its net is negative on Ethereum because holders
-          redeem there and mint natively elsewhere, while its circulating supply on all chains grew.
+          issuance. Counting them gives {formatTrillions(s.grossWithCctpUsd)}. USDC accounts for {Math.round(s.usdcShareOfGross * 100)}% of this Ethereum total. Its all-chain circulating supply is measured separately.
         </p>
       </section>
 

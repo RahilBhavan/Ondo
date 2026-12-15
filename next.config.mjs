@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Weekly flows may wait up to 60s on Blockscout 429s before falling back to mock data
-  // (src/lib/flowEvents.ts); at the 60s default the build would fail instead.
+  // Leave room for the 60s Blockscout pagination budget before weekly flows
+  // fall back to their dated snapshot (src/lib/flowEvents.ts).
   staticPageGenerationTimeout: 120,
 };
 
