@@ -1,97 +1,159 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { PageShell } from '@/components/ui/PageShell';
 import { Figure1, Figure2 } from '@/components/issuance/IssuanceFigures';
 import { TotalsTable } from '@/components/issuance/TotalsTable';
-import { chainShares, eventWindow, issuanceSummary, totals, zDuring } from '@/lib/issuance';
-import { formatTrillions, formatUsdCompact } from '@/lib/format';
+import { ASSETS, chainShares, eventWindow, issuanceSummary, PRE_WEEKS, TAIL_WEEKS, totals, zDuring } from '@/lib/issuance';
+import { formatPercent, formatTrillions, formatUsdCompact } from '@/lib/format';
 import { formatWeek } from '@/lib/flowStats';
+import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Stablecoin and Treasury-fund issuance around Fed rate cuts',
-  description: 'One-page summary: about $1 trillion of mints and redemptions across five issuers on Ethereum (Circle CCTP transfers excluded), by chain and around rate cuts.',
+  description: 'A one-page comparison of weekly issuance around the 2024 and 2025 Fed rate cuts across six assets.',
 };
 
-const sd = (v: number | null) => (v === null ? 'n/a' : `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}σ`);
-const perWeek = (v: number | null) => (v === null ? 'n/a' : `${formatUsdCompact(v)} a week`);
+const sd = (v: number | null) => v === null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(2)}σ`;
+const money = (v: number | null) => v === null ? '—' : formatUsdCompact(v);
+const share = (data: ReturnType<typeof chainShares>, name: string) => {
+  const row = data.chains.find((x) => x.chain === name);
+  return row ? formatPercent(row.share) : 'unavailable';
+};
 
 export default function SummaryPage() {
   const s = issuanceSummary();
-  const r = s.episodeResults;
-  const [e1, e2] = s.episodes;
+  const [first, second] = s.episodes;
   const usdc = chainShares('USDC');
   const usdt = chainShares('USDT');
-  const svbUsdc = eventWindow('USDC', '2023-03-11');
-  const svbUsdt = eventWindow('USDT', '2023-03-11');
-  const share = (c: { chains: { chain: string; share: number }[] }, name: string) => Math.round((c.chains.find((x) => x.chain === name)?.share ?? 0) * 100);
-  const pctile = (asset: string, ep: number) => r.find((x) => x.asset === asset && x.episode.firstCut === s.episodes[ep].firstCut)?.percentile ?? null;
+  const rank = s.episodeResults.find((r) => r.asset === 'USDC' && r.episode.firstCut === first.firstCut)?.percentile;
+  const events = [
+    { label: 'USDC depeg', date: '2023-03-11' },
+    { label: 'GENIUS Act signed', date: '2025-07-18' },
+  ];
 
   return (
-    <div className="min-h-screen bg-[var(--canvas-soft)] py-6 print:bg-white print:py-0">
-      <style>{`@page { size: A4; margin: 11mm 12mm; } @media print { html, body { background: #fff !important; } .sheet { box-shadow: none !important; border: 0 !important; } .no-print { display: none !important; } }`}</style>
-      <p className="no-print mx-auto mb-3 max-w-[794px] px-2 text-xs text-[color:var(--mute)]">
-        One A4 page. Print or save as PDF from the browser (Ctrl+P, background graphics on).{' '}
-        <Link href="/issuance" className="text-[color:var(--link)] hover:underline">Interactive version</Link>
-      </p>
-      <article className="sheet mx-auto w-[794px] max-w-full border border-[color:var(--hairline)] bg-[var(--canvas)] px-9 py-8 text-[10.5px] leading-[1.45] text-[color:var(--body)] shadow-[var(--elevation)] print:w-full print:p-0">
-        <header className="border-b border-[color:var(--ink)] pb-3">
-          <h1 className="text-[21px] font-semibold leading-[1.15] tracking-[-0.6px] text-[color:var(--ink)]">
-            Fed cuts split stablecoin and Treasury-fund issuance in 2024; 2025 blurred it
-          </h1>
-          <p className="mt-1.5 text-[10px] text-[color:var(--mute)]">
-            Rahil Bhavan · {formatWeek(s.asOf)} · Weekly mints and redemptions of USDC, USDT, PYUSD, BUIDL, OUSG and USDY, January 2023 to {formatWeek(s.lastWeek)}
+    <PageShell brand={{ label: 'Summary', href: '/summary' }}>
+      <article className={styles.sheet}>
+        <header>
+          <div className={styles.byline}>
+            <strong>Rahil Bhavan Research</strong>
+            <span className="print:hidden">Print or save as PDF · A4</span>
+            <span>Snapshot · {formatWeek(s.asOf)}</span>
+          </div>
+          <h1 className="font-display">USDT issuance ran above average in both rate-cut periods</h1>
+          <p className={styles.lead}>
+            Weekly net USDT issuance averaged {sd(zDuring(s.episodeResults, 'USDT', 0))} in the 2024 Fed easing period and {sd(zDuring(s.episodeResults, 'USDT', 1))} in 2025 relative to its own history.
+            In 2024, USDC also grew faster than usual while BUIDL and OUSG lagged their averages.
+            In 2025, USDC and OUSG returned close to average. BUIDL had its weakest comparable stretch.
+            Two episodes cannot establish that rate cuts caused these changes.
           </p>
         </header>
 
-        <p className="mt-3 text-[11.5px] leading-[1.5] text-[color:var(--ink)]">
-          <strong>Five issuers, about $1T of mints and redemptions on Ethereum.</strong>{' '}
-          That is {formatTrillions(s.grossUsd)} after removing {formatUsdCompact(s.cctpBridgedUsd)} of Circle CCTP transfers, which only move USDC between chains; counting them gives {formatTrillions(s.grossWithCctpUsd)}. In the Fed&apos;s two easing episodes the two largest stablecoins
-          grew faster than their own norm in 2024 (USDC {sd(zDuring(r, 'USDC', 0))}, USDT {sd(zDuring(r, 'USDT', 0))}) while the Treasury-backed funds ran below theirs (BUIDL {sd(zDuring(r, 'BUIDL', 0))}, OUSG {sd(zDuring(r, 'OUSG', 0))}). 2025 only
-          half repeated it: BUIDL fell further ({sd(zDuring(r, 'BUIDL', 1))}, the weakest window in its history) and USDT stayed above average ({sd(zDuring(r, 'USDT', 1))}), but USDC fell back to average and OUSG recovered. With two episodes, this
-          is a pattern to watch, not evidence of cause.
-        </p>
-
-        <div className="mt-3 grid grid-cols-[1fr] gap-1">
-          <p className="text-[10px] font-semibold text-[color:var(--ink)]">
-            1. Cumulative net issuance since January 2023, each on its own scale. Shaded: easing episodes; ticks: cuts.
-          </p>
+        <section className={styles.history}>
+          <h2>Cumulative net issuance</h2>
+          <p>January 2023 through the week of {formatWeek(s.lastWeek)}. Stablecoins use all-chain supply changes. Funds use Ethereum flows. Dollar scales vary by asset. Shading marks easing periods, with ticks at each cut.</p>
           <Figure1 compact />
+        </section>
+
+        <div className={styles.columns}>
+          <section>
+            <h2>Weekly net issuance around cuts</h2>
+            <p>Distance from each asset’s full-sample mean in standard deviations (σ). Zero means average issuance.</p>
+            <div className={styles.dots}><Figure2 compact /></div>
+            <table className={styles.mobileRates}>
+              <caption className="caption-bottom pt-2 text-left">Dashes indicate insufficient history.</caption>
+              <thead><tr><th>Asset</th><th>Year</th><th>Before</th><th>During</th></tr></thead>
+              <tbody>
+                {s.episodeResults.map((r) => (
+                  <tr key={r.asset + r.episode.firstCut}>
+                    <th scope="row">{r.asset}</th><td>{r.episode.firstCut.slice(0, 4)}</td>
+                    <td>{sd(r.preZ)}</td><td>{sd(r.duringZ)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <table className={styles.printRates}>
+              <thead>
+                <tr>
+                  <th scope="col" rowSpan={2}>Asset</th>
+                  <th scope="colgroup" colSpan={2}>2024</th>
+                  <th scope="colgroup" colSpan={2}>2025</th>
+                </tr>
+                <tr><th scope="col">Before</th><th scope="col">During</th><th scope="col">Before</th><th scope="col">During</th></tr>
+              </thead>
+              <tbody>
+                {ASSETS.map(({ id }) => (
+                  <tr key={id}>
+                    <th scope="row">{id}</th>
+                    {[first, second].flatMap(({ firstCut }) => {
+                      const row = s.episodeResults.find((result) => result.asset === id && result.episode.firstCut === firstCut);
+                      return [
+                        <td key={`${firstCut}-before`}>{sd(row?.preZ ?? null)}</td>,
+                        <td key={`${firstCut}-during`}>{sd(row?.duringZ ?? null)}</td>,
+                      ];
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p>
+              {first.label} ({first.bps} bp) and {second.label} ({second.bps} bp).
+              {rank != null && ` USDC’s 2024 mean exceeded ${formatPercent(rank)} of comparable windows.`}
+              {' '}No comparable BUIDL window had a lower mean than 2025. These same-length windows overlap.
+            </p>
+          </section>
+          <section>
+            <h2>Ethereum mints and redemptions</h2>
+            <p>
+              <strong>{formatTrillions(s.grossUsd)} gross</strong> across five issuers. Counting {formatUsdCompact(s.cctpBridgedUsd)} of Circle CCTP transfers between chains would raise that to {formatTrillions(s.grossWithCctpUsd)}.
+            </p>
+            <div className={styles.totals}><TotalsTable rows={totals()} compact /></div>
+            <p>
+              USDC accounted for {formatPercent(s.usdcShareOfGross)} of gross volume. Repeated minting and redemption can raise volume without increasing supply.
+            </p>
+          </section>
         </div>
 
-        <div className="mt-3 grid grid-cols-[1.2fr_1fr] gap-5">
-          <div>
-            <p className="text-[10px] font-semibold text-[color:var(--ink)]">
-              2. Mean weekly net issuance before and during each easing episode, in standard deviations of the asset&apos;s own norm.
-            </p>
-            <Figure2 compact />
-          </div>
-          <div className="space-y-2.5">
-            <div>
-              <p className="mb-1 text-[10px] font-semibold text-[color:var(--ink)]">Mints and redemptions, Ethereum</p>
-              <TotalsTable rows={totals()} compact />
-            </div>
+        <div className={styles.columns}>
+          <section>
+            <h2>Supply by chain</h2>
             <p>
-              <strong className="text-[color:var(--ink)]">Chains.</strong> USDC: {share(usdc, 'Ethereum')}% on Ethereum, {share(usdc, 'Hyperliquid L1')}% Hyperliquid, {share(usdc, 'Solana')}% Solana. USDT: {share(usdt, 'Tron')}% on Tron, {share(usdt, 'Ethereum')}% Ethereum.
-              Ethereum counts therefore understate Tether&apos;s issuance; the net comparison uses supply on every chain.
+              On {formatWeek(usdc.week)}, Ethereum held {share(usdc, 'Ethereum')} of USDC, Hyperliquid L1 {share(usdc, 'Hyperliquid L1')} and Solana {share(usdc, 'Solana')}.
+              {' '}Tron held {share(usdt, 'Tron')} of USDT and Ethereum {share(usdt, 'Ethereum')}. Ethereum alone misses much of Tether’s supply.
             </p>
-            <p>
-              <strong className="text-[color:var(--ink)]">News.</strong> After USDC&apos;s March 2023 depeg its supply fell {perWeek(svbUsdc.after === null ? null : -svbUsdc.after)} for four weeks (it had been growing {perWeek(svbUsdc.before)}) while USDT grew {perWeek(svbUsdt.after)}. After the July 2025 GENIUS Act, USDT growth held ({perWeek(eventWindow('USDT', '2025-07-18').after)}) and USDC slowed ({perWeek(eventWindow('USDC', '2025-07-18').before)} to {perWeek(eventWindow('USDC', '2025-07-18').after)}).
-            </p>
-          </div>
+          </section>
+          <section>
+            <h2>Weekly net issuance around events</h2>
+            <p>Four weeks before the event week, then four weeks starting with it.</p>
+            <table className={styles.events}>
+              <thead><tr><th>Event</th><th>Asset</th><th>Before</th><th>From event</th></tr></thead>
+              {events.map(({ label, date }) => (
+                <tbody key={date}>
+                  {(['USDC', 'USDT'] as const).map((asset, i) => {
+                    const event = eventWindow(asset, date);
+                    return (
+                      <tr key={date + asset}>
+                        {i === 0 && <th rowSpan={2} scope="rowgroup">{label}<br />{formatWeek(date)}</th>}
+                        <th scope="row">{asset}</th><td>{money(event.before)}</td><td>{money(event.after)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              ))}
+            </table>
+          </section>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-5 border-t border-[color:var(--hairline)] pt-2.5 text-[9.5px] leading-[1.4] text-[color:var(--mute)]">
+        <footer className={styles.columns}>
           <p>
-            <strong className="text-[color:var(--body)]">Method.</strong> A mint is supply created, a redemption supply destroyed, from each token&apos;s Ethereum events (USDC Mint/Burn, USDT Issue/Redeem, PYUSD and BUIDL transfers and issues, OUSG
-            and USDY InstantManager). Circle CCTP transfers ({formatUsdCompact(s.cctpBridgedUsd)}) and Paxos&apos;s mistaken 300 trillion PYUSD mint are excluded. Net issuance: change in supply on all chains (DefiLlama) for the three stablecoins; Ethereum mints less
-            redemptions for the funds. Easing episodes group FRED target cuts under 120 days apart: {e1.label} ({e1.bps} bp) and {e2.label} ({e2.bps} bp); compared with the 12 weeks before.
+            <strong>Net issuance.</strong> DefiLlama’s Monday-to-Monday change in circulating supply across chains for USDC, USDT and PYUSD. Ethereum mints less redemptions for BUIDL, OUSG and USDY.
+            FRED target cuts less than 120 days apart form one episode. Compare the {PRE_WEEKS} weeks before the first cut with its week through {TAIL_WEEKS} weeks after the last cut.
           </p>
           <p>
-            <strong className="text-[color:var(--body)]">Limits.</strong> Two episodes and six assets: the percentile of each window against all same-length windows is in the chart tooltips (BUIDL 2025: lowest of its windows ({Math.round((pctile('BUIDL', 1) ?? 0) * 100)}th percentile), USDC 2024: {Math.round((pctile('USDC', 0) ?? 0) * 100)}th),
-            but windows overlap in time and other drivers moved together. USDC gross volume is mostly market-maker churn ({Math.round(s.usdcShareOfGross * 100)}% of the total). BUIDL mints include about 1% dividend issuance. USDY starts December 2025. Data are dated snapshots; code and
-            definitions at github.com/RahilBhavan/Ondo (docs/METHODOLOGY.md, Pillar 5).
+            <strong>Ethereum logs.</strong> USDC Mint/Burn, USDT Issue/Redeem, PYUSD transfers to or from zero, BUIDL Issue/Burn and Ondo InstantManager events. Excludes CCTP and Paxos’s erroneous 300 trillion PYUSD mint and burn. About 1% of BUIDL mints are dividends. USDY starts December 2025.{' '}
+            <a href="https://github.com/RahilBhavan/Ondo/blob/main/docs/METHODOLOGY.md">github.com/RahilBhavan/Ondo · Methods, Pillar 5</a>
           </p>
-        </div>
+        </footer>
       </article>
-    </div>
+    </PageShell>
   );
 }

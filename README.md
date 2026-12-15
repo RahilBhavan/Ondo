@@ -1,17 +1,12 @@
-# Ondo flows dashboard: OUSG, USDY and stablecoin mints and redemptions from Ethereum logs
+# Onchain flows
 
-[![CI](https://github.com/RahilBhavan/Ondo/actions/workflows/ci.yml/badge.svg)](https://github.com/RahilBhavan/Ondo/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+Independent research by Rahil Bhavan. The dashboard decodes OUSG and USDY InstantManager events and compares weekly issuance and redemptions across six Ethereum assets. It also shows source-linked USDPT evidence from Solana and Anchorage.
 
-**Live:** [ondo-nexus.vercel.app](https://ondo-nexus.vercel.app)
-
-![The /summary page: Fed rate cuts lined up with stronger USDC and USDT issuance and weaker BUIDL and OUSG issuance in 2024, but the 2025 easing episode only partly repeated the pattern](docs/img/summary.png)
-
-A Next.js dashboard that decodes Ondo's OUSG and USDY InstantManager events on Ethereum and charts weekly mint volume, redeem volume, net flow and unique wallets. The `/issuance` page puts the same measurement on six assets from five issuers: USDC (Circle), USDT (Tether), PYUSD (PayPal), BUIDL (BlackRock) and OUSG and USDY (Ondo). It also shows where each stablecoin's supply sits by chain and how net issuance moved around the Fed's rate cuts. The holdings dashboard labels its live, estimated and cached readings. The issuance explorer uses a dated snapshot so filters and CSV exports reproduce the same calculations.
+[Public dashboard](https://ondo-nexus.vercel.app) · [Methodology](docs/METHODOLOGY.md) · [Design](DESIGN.md)
 
 ## Explore the evidence
 
-- **`/issuance`** lets you inspect any of the six assets across complete weekly windows, share the selected URL and export the exact underlying CSV. The USDC view shows how much Circle CCTP movement is removed from the issuance measure and lets you inspect the unadjusted series.
+- **`/issuance`** lets you inspect any of the six assets by weekly observation window, share the selected URL and export the exact underlying CSV. The USDC view shows how much Circle CCTP movement is removed from the issuance measure and lets you inspect the unadjusted series.
 - **`/usdpt`** pairs a dated Solana mint-supply reading with source-linked USDPT reserve reports from Anchorage. Each reserve calculation uses numbers from the same attestation date. The mint reading and issuer report have separate definitions and timestamps.
 
 ## Results
@@ -28,15 +23,15 @@ From the dated snapshot in `src/data/issuance.json` (snapshot exported 2026-10-2
 | USDY | $250.1M | $68.8M | $181.3M |
 | **Five issuers** | **$526.3B** | **$490.5B** | **$35.8B** |
 
-- The snapshot holds 3,212,656 decoded event logs (the `audit` counts in `src/data/issuance.json`). USDC is 3.17M of them.
+- The snapshot holds 3,217,426 decoded event logs (the `audit` counts in `src/data/issuance.json`). USDC is 3.18M of them.
 - The five issuers total about $1T of mints and redemptions: $1.02T after removing $192.1B of Circle CCTP transfers, $1.21T if they were counted (`grossUsd` and `grossWithCctpUsd` in `src/lib/issuance.ts`). The tracker excludes CCTP because moving USDC between chains is not new money. It also excludes Paxos's mistaken 300 trillion PYUSD mint and its burn on 2025-10-15.
 - In the 2024 easing episode (Sep to Dec 2024, 100 bp), USDC and USDT net issuance ran above their own norm (+0.5σ each), and BUIDL and OUSG ran below theirs (−0.2σ and −0.3σ). The 2025 episode (Sep to Dec 2025, 75 bp) only partly repeated it. With two episodes this is descriptive, not evidence of cause. `/summary` renders these figures from `src/lib/issuance.ts`.
-- Ethereum log-derived net issuance matched DefiLlama's Ethereum supply change within 17% for USDC and 7% for PYUSD (`src/lib/issuance.check.ts`, run 2026-10-24).
+- Ethereum log-derived net issuance differed from DefiLlama’s Ethereum supply change by about 17% for USDC and 7% for PYUSD (`src/lib/issuance.check.ts`).
 
 ## How it works
 
 - **Ondo flows (`/`, `/flows`).** `src/lib/flowEvents.ts` pages the InstantManager logs from Blockscout's keyless v2 API, decodes them with viem and groups them by Monday-UTC week. It reads three contracts: the current OUSG manager, the legacy OUSG manager (Apr 2024 to Apr 2025) and the USDY manager. Log pages older than a fixed block cache for a week. Newer pages refresh hourly. `queries/mint_redeem_volume.sql` holds the same definition in Dune SQL as a written reference.
-- **Home page pillars.** `src/lib/chainSupply.ts` reads total supply on 13 chains and prices it with the Ethereum `OndoOracle`. `src/lib/topHolders.ts` reads Ethereum holders from Blockscout and Stellar USDY holders from stellar.expert. `src/lib/benchmark.ts` reads BUIDL from DefiLlama's stablecoin series and the Ondo row from the on-chain total; Superstate and OpenEden TVL have no free live source and stay labeled snapshots. When a source fails, each getter returns its last good rows from `src/data/last-good.json`, labeled **last good** with the date of the original read. A row with no stored value is left out. `scripts/snapshot-last-good.ts` refreshes that file from the live sources; `scripts/verify-supply.ts` compares the supply reads with independent explorers.
+- **Supply and holdings.** `src/lib/chainSupply.ts` reads total supply on 13 chains and prices it with the Ethereum `OndoOracle`. `src/lib/topHolders.ts` reads Ethereum holders from Blockscout and Stellar USDY holders from stellar.expert. `src/lib/benchmark.ts` reads BUIDL from DefiLlama's stablecoin series and the Ondo row from the on-chain total; Superstate and OpenEden TVL have no free live source and stay labeled snapshots. When a source fails, each getter returns its last good rows from `src/data/last-good.json`, labeled **last good** with the date of the original read. A row with no stored value is left out. `scripts/snapshot-last-good.ts` refreshes that file from the live sources; `scripts/verify-supply.ts` compares the supply reads with independent explorers.
 - **Stablecoin flows (`/issuance`, `/summary`).** `scripts/backfill-issuance.mjs` reads `eth_getLogs` from Tenderly's public mainnet gateway in 100,000-block windows. `scripts/backfill-context.mjs` adds DefiLlama supply by chain and the FRED `DFEDTARU` rate. Both scripts write `src/data/*.json`. The pages read these snapshots through `src/lib/issuance.ts`, not on each request.
 - `/api/metrics` returns the same data as JSON.
 
@@ -94,7 +89,7 @@ docs/             Methodology, contract research, decisions and the study guide
 - **Chain supply and price.** public RPCs and chain APIs on 13 chains, priced with `OndoOracle` on Ethereum. The per-chain table is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 - **Holders.** Blockscout token holders API for Ethereum (OUSG, USDY) and the stellar.expert asset holders API for Stellar USDY.
 - **Benchmark.** [DefiLlama](https://defillama.com) TVL per product, plus redemption terms quoted from each issuer's docs.
-- **Stablecoin flows.** Ethereum event logs through Tenderly's public gateway, DefiLlama stablecoin supply and FRED `DFEDTARU`. The backfill scripts freeze these as dated JSON in `src/data/`, with `asOf` 2026-10-24.
+- **Stablecoin flows.** Ethereum event logs through Tenderly's public gateway, DefiLlama stablecoin supply and FRED `DFEDTARU`. The backfill scripts freeze these as dated JSON in `src/data/`, with an event snapshot dated Oct 25, 2026 and separate supply and rates snapshots dated Oct 24.
 - **Last good values.** `src/data/last-good.json` holds real reads from the sources above, written on 2026-10-26 (Superstate USTB and OpenEden TBILL rows date from 2026-09-24).
 
 ## Scope and limits
@@ -103,7 +98,7 @@ docs/             Methodology, contract research, decisions and the study guide
 - Ondo Nexus has no contracts of its own. The dashboard uses OUSG and USDY InstantManager activity as its on-chain proxy ([ADR-003](docs/DECISIONS.md)).
 - It counts instant mints and redemptions only. Secondary transfers, DEX trades and bridged balances are out of scope.
 - Gross flows are Ethereum only. Tron holds about half of USDT supply, so Ethereum logs understate USDT and USDC issuance. Net issuance for the three stablecoins uses all-chain supply instead.
-- The stablecoin data are a snapshot from 2026-10-24. It is stale until someone reruns the backfill scripts.
+- The issuance snapshot was exported Oct 25, 2026. The charts run through the week of Oct 12.
 - The rate-cut comparison covers two easing episodes, so it is descriptive only.
 - On 2026-10-21, DefiLlama's `/tvl/<slug>` endpoint returned `0` for all four benchmark products. The USTB and TBILL rows therefore show their 2026-09-24 last good value, labeled **last good**.
 

@@ -8,8 +8,7 @@
  * - competitorBenchmark: DefiLlama, Ondo row on-chain when every chain row is live (src/lib/benchmark.ts)
  * - issuance: USDC, USDT, PYUSD, BUIDL, OUSG, USDY totals and easing-episode results (src/lib/issuance.ts)
  *
- * Every row carries its own dataSource / asOf / source; a failed source falls back to its
- * labeled mock rows.
+ * Rows carry source and observation date. Failed reads use dated last-good rows where available.
  */
 
 import { NextResponse } from 'next/server';

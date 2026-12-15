@@ -1,5 +1,3 @@
-'use client';
-
 import type { CompetitorMetric } from '@/lib/types';
 import { DataSourceBadge } from '@/components/ui/DataSourceBadge';
 import { formatUsdCompact, formatDate } from '@/lib/format';
@@ -10,31 +8,27 @@ interface CompetitiveBenchmarkProps {
 
 export function CompetitiveBenchmark({ data }: CompetitiveBenchmarkProps) {
   const sorted = [...data].sort((a, b) => b.tvlUsd - a.tvlUsd);
-  const maxTvl = sorted[0]?.tvlUsd ?? 1;
-  const asOf = data.reduce((latest, r) => (r.asOf > latest ? r.asOf : latest), '') || new Date().toISOString();
+  const maxTvl = sorted[0]?.tvlUsd || 1;
   // withOnchainOndo (src/lib/benchmark.ts) replaces the DefiLlama source on the Ondo row.
   const ondoOnchain = data.some((r) => r.protocol === 'nexus' && !r.source.includes('defillama.com'));
 
   return (
-    <div className="rounded-[8px] border border-[color:var(--hairline)] bg-[var(--canvas)] p-5 shadow-[var(--elevation)]">
+    <section aria-labelledby="treasury-products" className="min-w-0 border-t border-[color:var(--hairline)] pt-5">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-base font-semibold tracking-[-0.32px] text-[color:var(--ink)]">
-            Competitive benchmark
-          </h3>
-          <p className="text-sm text-[color:var(--mute)] mt-1">
-            Tokenized Treasury protocols
-          </p>
+          <h2 id="treasury-products" className="font-display text-2xl font-extrabold tracking-tight text-[color:var(--ink)]">
+            Treasury product comparison
+          </h2>
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+      <div role="region" aria-label="Treasury product comparison table" tabIndex={0} className="overflow-x-auto">
+        <table className="w-full min-w-[32rem] text-sm">
           <thead>
             <tr className="border-b border-[color:var(--hairline)]">
               <th className="text-left text-[color:var(--mute)] font-medium pb-2 pr-4">Protocol</th>
-              <th className="text-right text-[color:var(--mute)] font-medium pb-2 pr-4">TVL</th>
-              <th className="text-center text-[color:var(--mute)] font-medium pb-2 pr-4">Chains</th>
+              <th className="text-right text-[color:var(--mute)] font-medium pb-2 pr-4">Reported value</th>
+              <th className="text-center text-[color:var(--mute)] font-medium pb-2 pr-4">Issuer-listed chains</th>
               <th className="text-left text-[color:var(--mute)] font-medium pb-2 pr-4">Redemption</th>
               <th className="text-center text-[color:var(--mute)] font-medium pb-2">Source</th>
             </tr>
@@ -57,10 +51,10 @@ export function CompetitiveBenchmark({ data }: CompetitiveBenchmarkProps) {
                   </td>
                   <td className="py-3 pr-4 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <div className="w-16 h-1.5 bg-[var(--hairline)] rounded-full overflow-hidden">
+                      <div aria-hidden="true" className="hidden h-1.5 w-20 overflow-hidden bg-[var(--hairline)] md:block">
                         <div
-                          className="h-full rounded-full bg-[var(--link)]"
-                          style={{ width: `${barWidth}%`, opacity: isNexus ? 1 : 0.5 }}
+                          className={`h-full ${isNexus ? 'bg-[var(--series-mint)]' : 'bg-[var(--series-redeem)]'}`}
+                          style={{ width: `${barWidth}%` }}
                         />
                       </div>
                       <span className="font-mono text-[13px] tabular-nums text-[color:var(--ink)] w-16 text-right">
@@ -75,8 +69,9 @@ export function CompetitiveBenchmark({ data }: CompetitiveBenchmarkProps) {
                     <Cited href={row.redemptionSource}>{row.redemptionSpeed}</Cited>
                   </td>
                   <td className="py-3 text-center">
-                    <a href={row.source} title={`TVL: ${row.source}`}>
-                      <DataSourceBadge source={row.dataSource} asOf={row.asOf} />
+                    <a href={row.source} title={`Value source: ${row.source}`}>
+                      <DataSourceBadge source={row.dataSource} />
+                      <span className="block text-[11px] text-[color:var(--mute)]">{formatDate(row.asOf)}</span>
                     </a>
                   </td>
                 </tr>
@@ -88,11 +83,10 @@ export function CompetitiveBenchmark({ data }: CompetitiveBenchmarkProps) {
 
       <p className="text-xs text-[color:var(--mute)] mt-3">
         {ondoOnchain
-          ? 'Ondo TVL is on-chain supply × oracle price, same as Total TVL; others from DefiLlama'
-          : 'TVL from DefiLlama'}{' '}
-        as of {formatDate(asOf)}. Chain counts and redemption terms link to the issuer&apos;s docs.
+          ? 'Ondo uses tracked supply × oracle price. BUIDL uses DefiLlama’s circulating USD value'
+          : 'BUIDL uses DefiLlama’s circulating USD value'}. Issuer documents supply chain counts and redemption terms.
       </p>
-    </div>
+    </section>
   );
 }
 

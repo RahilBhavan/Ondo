@@ -19,12 +19,12 @@ const L = 84; // label gutter
 const R = 14;
 const TOP = 34;
 
-const sd = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}σ`;
+const sd = (v: number, precision = 2) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(precision)}σ`;
 
 /**
  * Chart 2: for each asset and easing episode, mean weekly net issuance before the first cut (open dot) and from the first
  * cut to 4 weeks after the last (solid dot), in standard deviations of that asset's own weekly net issuance. One x axis for
- * every row. Missing history is left blank, not zero.
+ * every row. Missing history receives a text label.
  */
 export function EpisodeDumbbell({ assets, episodes, results, limit, preWeeks, compact }: Props) {
   const W = compact ? 440 : 560;
@@ -45,7 +45,7 @@ export function EpisodeDumbbell({ assets, episodes, results, limit, preWeeks, co
         <g key={t}>
           <line x1={X(t)} x2={X(t)} y1={TOP - 8} y2={H - 4} stroke={t === 0 ? 'var(--mute)' : 'var(--hairline)'} strokeWidth={t === 0 ? 0.75 : 0.5} />
           <text x={X(t)} y={TOP - 12} fontSize="9" textAnchor="middle" fill="var(--mute)" fontFamily="var(--font-geist-mono), monospace">
-            {sd(t)}
+            {sd(t, 1)}
           </text>
         </g>
       ))}
@@ -81,8 +81,8 @@ export function EpisodeDumbbell({ assets, episodes, results, limit, preWeeks, co
                       )}
                     </>
                   ) : (
-                    <text x={X(0)} y={cy + 3} fontSize="8.5" textAnchor="middle" fill="var(--mute)">
-                      {r?.duringZ !== null && r?.duringZ !== undefined ? 'no pre-period' : 'not issuing yet'}
+                    <text x={X(0) + 7} y={cy + 3} fontSize="8.5" fill="var(--mute)">
+                      insufficient history
                     </text>
                   )}
                 </g>

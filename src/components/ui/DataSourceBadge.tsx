@@ -1,5 +1,3 @@
-'use client';
-
 import type { DataSource } from '@/lib/types';
 import { formatDate } from '@/lib/format';
 
@@ -9,7 +7,7 @@ const LABELS: Record<DataSource, string> = {
   cached: 'Last good',
 };
 
-/** Reads the --badge-* tokens (globals.css) so labels pass AA in light and dark. */
+/** Reads the --badge-* tokens (globals.css) for color and contrast. */
 const TONE: Record<DataSource, string> = {
   live: 'text-[color:var(--badge-live-fg)] bg-[var(--badge-live-bg)]',
   estimated: 'text-[color:var(--badge-estimated-fg)] bg-[var(--badge-estimated-bg)]',
@@ -28,9 +26,8 @@ export function DataSourceBadge({ source, asOf, className = '' }: DataSourceBadg
   return (
     <span
       title={source === 'cached' ? 'The live source was unavailable. This is the last good value.' : undefined}
-      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] text-xs font-sans font-medium ${TONE[source]} ${className}`}
+      className={`inline-flex px-1.5 py-0.5 text-xs font-semibold ${TONE[source]} ${className}`}
     >
-      <span className="inline-block w-1.5 h-1.5 rounded-full bg-current" />
       {LABELS[source]}
       {dated}
     </span>

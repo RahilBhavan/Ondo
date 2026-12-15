@@ -1,17 +1,6 @@
-# Component Conventions
+# UI components
 
-## Design System
-- Follow `/DESIGN.md`. Use the CSS tokens in `src/app/globals.css` (light + dark); never hardcode hex.
-- Shared page frame: `src/components/ui/PageShell.tsx`. Sans for text, mono only for small labels and numbers.
-- Institutional, not consumer crypto
-
-## Data Integrity
-- Every metric rendered with `DataSourceBadge` component
-- Three states: Live (green), Estimated (yellow), Mocked (gray)
-- Mocked values prefixed with "~"
-
-## Component Structure (Phase 2)
-- `/dashboard` — full-width chart/table components (one per pillar)
-- `/ui` — reusable atoms (DataSourceBadge, LoadingSkeleton, Tooltip)
-- All data comes via props from page.tsx — components don't fetch directly
-- Types imported from `@/lib/types`
+Use Proofline roles in `src/app/globals.css` and the project’s `DESIGN.md`.
+Keep source, date, units and coverage visible where readers interpret a number.
+Live, estimated and last-good states describe the provenance of public readings.
+Use comparison charts with labeled scales and provide data tables for lookup.

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageShell } from '@/components/ui/PageShell';
 import { formatPercent, formatUsd } from '@/lib/format';
 import { usdptEvidence } from '@/lib/usdpt';
+import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'USDPT supply and reserve reports',
@@ -11,64 +12,78 @@ export const metadata: Metadata = {
 const utcDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 const date = (value: string) => utcDate.format(new Date(value));
 const tokens = new Intl.NumberFormat('en-US', { maximumFractionDigits: 6 });
-const heading = 'text-2xl font-semibold tracking-tight text-[color:var(--ink)]';
-const link = 'text-[color:var(--ink)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--link)]';
 
 export default function UsdptPage() {
   const { mint, supply, reports } = usdptEvidence();
+  const [whole, fraction] = tokens.format(supply.tokenAmount).split('.');
+  const observations = reports.sort((a, b) => b.date.localeCompare(a.date));
+
   return (
-    <PageShell brand={{ label: 'Stablecoin flows', href: '/issuance' }} links={[{ label: 'Ondo flows', href: '/flows' }]}>
-      <header className="space-y-4 pt-10 md:pt-16">
-        <h1 className="text-4xl font-semibold tracking-tight text-[color:var(--ink)] md:text-5xl">USDPT supply and reserves</h1>
-        <p className="max-w-[44rem] text-lg">
-          USDPT is Western Union’s dollar stablecoin on Solana, issued by Anchorage Digital Bank.
-          The mint and reserve reports answer different questions and have their own observation dates.
-        </p>
-        <a className={link} href="https://www.westernunion.com/global/en/digital-assets-stablecoin.html">Western Union’s USDPT overview</a>
-      </header>
+    <PageShell brand={{ label: 'USDPT', href: '/usdpt' }}>
+      <article className={styles.record}>
+        <header className={styles.intro}>
+          <h1 className="font-display">USDPT supply and reserves</h1>
+          <p>
+            Anchorage Digital Bank issues <a href="https://www.westernunion.com/global/en/digital-assets-stablecoin.html">Western Union’s dollar stablecoin</a> on Solana.
+            The mint counts tokens. Only the reserve reports compare dollars held with tokens eligible for redemption.
+          </p>
+        </header>
 
-      <section aria-labelledby="mint-heading" className="space-y-4 border-y border-[color:var(--hairline)] py-6">
-        <h2 id="mint-heading" className={heading}>Minted supply on Solana</h2>
-        <p className="break-all font-mono text-xl font-medium text-[color:var(--ink)] sm:text-3xl">{tokens.format(supply.tokenAmount)} USDPT</p>
-        <p className="max-w-[44rem] text-sm text-[color:var(--mute)]">
-          Snapshot observed on {date(supply.observedAt)} at finalized slot {tokens.format(supply.finalizedSlot)}.
-          The mint reports how many tokens exist. Cash pickups, payment volume and reserve balances require other sources.
-        </p>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <a className={link} href={`https://explorer.solana.com/address/${mint}`}>Open the mint in Solana Explorer</a>
-          <a className={link} href="https://solana.com/developers/docs/rpc/http/gettokensupply">Solana supply method</a>
-        </div>
-      </section>
+        <section className={styles.entry} aria-labelledby="mint-heading">
+          <div>
+            <h2 id="mint-heading">Minted supply on Solana</h2>
+            <time dateTime={supply.observedAt}>{date(supply.observedAt)} · {supply.observedAt.slice(11, 19)} UTC</time>
+          </div>
+          <div>
+            <p className={`${styles.amount} font-display`}>
+              {whole}{fraction && <span>.{fraction}</span>} <span>USDPT</span>
+            </p>
+            <p>Finalized slot {tokens.format(supply.finalizedSlot)}. This snapshot measures supply only. It cannot show cash pickups or payment volume.</p>
+            <div className={styles.sources}>
+              <a href={`https://explorer.solana.com/address/${mint}`}>View mint in Solana Explorer</a>
+              <a href="https://solana.com/developers/docs/rpc/http/gettokensupply">Solana supply method</a>
+            </div>
+          </div>
+        </section>
 
-      <section aria-labelledby="reserves-heading" className="space-y-4 pb-12">
-        <h2 id="reserves-heading" className={heading}>Anchorage reserve reports</h2>
-        <p className="max-w-[44rem] text-sm text-[color:var(--mute)]">
-          Each row compares reported reserve dollars with reported redeemable tokens on the same date at $1 per token.
-          These historical reports cannot establish current reserve coverage.
-        </p>
-        <div className="grid gap-4 md:grid-cols-2">
-          {reports.map((report) => (
-            <article key={report.date} className="space-y-4 rounded-lg border border-[color:var(--hairline)] bg-[var(--canvas)] p-4 sm:p-5">
-              <h3 className="font-semibold text-[color:var(--ink)]">{date(report.date)}</h3>
-              <dl className="divide-y divide-[color:var(--hairline)] border-y border-[color:var(--hairline)] text-sm">
+        <section className={styles.entry} aria-labelledby="reserves-heading">
+          <div>
+            <h2 id="reserves-heading">Anchorage reserve reports</h2>
+            <a href="https://www.anchorage.com/platform/usdpt-reserve-attestations-anchorage-digital">Anchorage report archive</a>
+          </div>
+          <div>
+            <p>Each attestation compares reserves with redeemable USDPT on the same day at $1 per token. <strong>These reports cannot establish current coverage.</strong></p>
+            <table>
+              <caption className="sr-only">USDPT reserves and redeemable tokens by attestation date</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Attestation</th>
+                  {observations.map(({ date: day, url }) => (
+                    <th key={day} scope="col">
+                      <a href={url} aria-label={`Read the ${date(day)} attestation (PDF)`}>
+                        <time dateTime={day}>{date(day)}</time> <span>PDF</span>
+                      </a>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
                 {[
-                  { label: 'Redeemable tokens', value: tokens.format(report.redeemableTokens) },
-                  { label: 'Reported reserves', value: formatUsd(report.reserveDollars) },
-                  { label: 'Difference at $1 per token', value: formatUsd(report.differenceDollarsAtPar) },
-                  { label: 'Coverage at $1 per token', value: formatPercent(report.coverageRatioAtPar) },
-                ].map(({ label, value }) => (
-                  <div key={label} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-2">
-                    <dt>{label}</dt>
-                    <dd className="font-mono text-[color:var(--ink)]">{value}</dd>
-                  </div>
+                  { label: 'Reported reserves', values: observations.map((r) => formatUsd(r.reserveDollars)) },
+                  { label: 'Redeemable USDPT', values: observations.map((r) => tokens.format(r.redeemableTokens)) },
+                  { label: 'Difference at $1', values: observations.map((r) => formatUsd(r.differenceDollarsAtPar)) },
+                  { label: 'Coverage at $1', values: observations.map((r) => formatPercent(r.coverageRatioAtPar)) },
+                ].map(({ label, values }) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th>
+                    {values.map((value, i) => <td key={observations[i].date}>{value}</td>)}
+                  </tr>
                 ))}
-              </dl>
-              <a className={`${link} text-sm`} href={report.url}>Read the {date(report.date)} attestation</a>
-            </article>
-          ))}
-        </div>
-        <a className={`${link} text-sm`} href="https://www.anchorage.com/platform/usdpt-reserve-attestations-anchorage-digital">See Anchorage’s report archive</a>
-      </section>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
     </PageShell>
   );
 }

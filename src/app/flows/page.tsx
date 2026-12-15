@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { getWeeklyFlows } from '@/lib/weeklyFlows';
 import { formatWeek } from '@/lib/flowStats';
-import { DataSourceBadge } from '@/components/ui/DataSourceBadge';
 import { FlowsExplorer } from '@/components/flows/FlowsExplorer';
 import { FlowsMethodology } from '@/components/flows/FlowsMethodology';
 import { FlowsShell } from '@/components/flows/FlowsShell';
@@ -14,47 +13,25 @@ export const metadata: Metadata = {
 };
 
 export default async function FlowsPage() {
-  // Direct call, no fetch-to-self (see src/app/page.tsx).
   const { rows, dataSource, queryUrl } = await getWeeklyFlows();
   const asOf = rows.reduce((max, r) => (r.asOf > max ? r.asOf : max), '');
 
   return (
     <FlowsShell>
-      <section className="space-y-4 pt-10 md:pt-16">
-        <h1 className="max-w-[880px] text-[32px] font-semibold leading-[1.15] tracking-[-1.28px] text-[color:var(--ink)] md:text-[48px] md:leading-[48px] md:tracking-[-2.4px]">
-          How much moves through Ondo&apos;s instant mint and redeem each week.
-        </h1>
-        <p className="max-w-[640px] text-lg text-[color:var(--body)]">
-          OUSG and USDY on Ethereum, from InstantManager Subscription and Redemption events.
-        </p>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[color:var(--mute)]">
-          <DataSourceBadge source={dataSource} asOf={asOf} />
-          {asOf && <span>as of {formatWeek(asOf)}</span>}
-          {dataSource === 'live' && queryUrl && (
-            <a href={queryUrl} className="text-[color:var(--link)] hover:underline">
-              Event logs
-            </a>
-          )}
-        </p>
-      </section>
-
-      {rows.length === 0 ? (
-        <p className="rounded-[8px] border border-[color:var(--hairline)] bg-[var(--canvas)] px-6 py-10 text-sm text-[color:var(--body)]">
-          Unavailable: the event-log source did not respond and no last good series is stored.
-        </p>
+      {asOf ? (
+        <div className="space-y-6">
+          <p className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm text-[var(--mute)]">
+            <span>Blockscout · {dataSource === 'cached' ? 'Last good reading' : 'Read'} {formatWeek(asOf)} UTC</span>
+            {queryUrl && <a className="underline underline-offset-4 hover:text-[var(--link)]" href={queryUrl}>OUSG event logs</a>}
+          </p>
+          <FlowsExplorer rows={rows} dataSource={dataSource} />
+        </div>
       ) : (
-        <FlowsExplorer rows={rows} dataSource={dataSource} />
+        <p className="border-t border-[var(--hairline)] py-6">
+          Blockscout event logs are unavailable. No earlier readings are stored.
+        </p>
       )}
-
       <FlowsMethodology />
-
-      <footer className="border-t border-[color:var(--hairline)] py-8 text-sm text-[color:var(--mute)]">
-        Data from Ethereum event logs via Blockscout. Source on{' '}
-        <a href="https://github.com/RahilBhavan/Ondo" className="text-[color:var(--link)] hover:underline">
-          GitHub
-        </a>
-        .
-      </footer>
     </FlowsShell>
   );
 }

@@ -24,14 +24,14 @@ interface ChartRow extends WeeklyFlow {
 
 const TICK = {
   fill: 'var(--mute)',
-  fontSize: 12,
-  fontFamily: 'var(--font-geist-mono), monospace',
+  fontSize: 14,
+  fontFamily: 'inherit',
 };
 
 const LEGEND = [
-  { label: 'Mint', swatch: 'h-2.5 w-2.5 rounded-[2px] bg-[var(--series-mint)]' },
-  { label: 'Redeem', swatch: 'h-2.5 w-2.5 rounded-[2px] bg-[var(--series-redeem)]' },
-  { label: 'Net flow', swatch: 'h-0.5 w-3.5 rounded-full bg-[var(--series-net)]' },
+  { label: 'Mint (+)', swatch: 'h-3 w-3 bg-[var(--citrus)] border border-[var(--ink)]' },
+  { label: 'Redeem (−)', swatch: 'h-3 w-3 bg-[var(--series-redeem)]' },
+  { label: 'Net flow', swatch: 'h-0.5 w-4 bg-[var(--ink)]' },
 ];
 
 /** Vertical crosshair; handles both the band (x/width) and line (points) cursor shapes. */
@@ -56,7 +56,7 @@ function Crosshair(props: {
     bottom = y + height;
   }
   if (cx === undefined || top === undefined || bottom === undefined) return null;
-  return <line x1={cx} x2={cx} y1={top} y2={bottom} stroke="var(--mute)" strokeWidth={1} strokeDasharray="3 3" />;
+  return <line x1={cx} x2={cx} y1={top} y2={bottom} stroke="var(--mute)" strokeWidth={1} />;
 }
 
 function FlowTooltip({
@@ -79,7 +79,7 @@ function FlowTooltip({
     ['Wallets', `${prefix}${row.uniqueWallets}`],
   ];
   return (
-    <div className="min-w-[180px] rounded-[8px] border border-[color:var(--hairline)] bg-[var(--canvas)] px-3 py-2 text-[13px] shadow-[var(--elevation)]">
+    <div className="min-w-[180px] border border-[color:var(--hairline)] bg-[var(--canvas)] px-3 py-2 text-sm">
       <p className="mb-1.5 font-medium text-[color:var(--ink)]">
         Week of {formatWeek(row.week)}
         {!isCompleteWeek(row.week, asOf) && <span className="font-normal text-[color:var(--mute)]"> (partial)</span>}
@@ -87,7 +87,7 @@ function FlowTooltip({
       {lines.map(([label, value]) => (
         <div key={label} className="flex justify-between gap-6">
           <span className="text-[color:var(--body)]">{label}</span>
-          <span className="font-mono tabular-nums text-[color:var(--ink)]">{value}</span>
+          <span className="font-semibold tabular-nums text-[color:var(--ink)]">{value}</span>
         </div>
       ))}
     </div>
@@ -97,17 +97,29 @@ function FlowTooltip({
 interface FlowChartsProps {
   token: WeeklyFlow['token'];
   data: WeeklyFlow[];
+  limits: { mint: number; redeem: number; wallets: number };
   asOf: string;
   /** '~' when the data is a last good value, else '' */
   prefix: string;
 }
 
-export function FlowCharts({ token, data, asOf, prefix }: FlowChartsProps) {
+export function FlowCharts({ token, data, asOf, prefix, limits }: FlowChartsProps) {
   const rows = useMemo<ChartRow[]>(
     () => data.map((d) => ({ ...d, redeemNegUsd: -d.redeemVolumeUsd })),
     [data]
   );
   const syncId = `flows-${token}`;
+  const finalWeek = rows.at(-1)?.week;
+  const partialMarker = finalWeek && !isCompleteWeek(finalWeek, asOf) ? (
+    <ReferenceLine
+      x={finalWeek}
+      stroke="var(--ink)"
+      strokeWidth={2}
+      strokeDasharray="5 4"
+      pointerEvents="none"
+      zIndex={600}
+    />
+  ) : null;
   const tooltip = (
     <Tooltip
       cursor={<Crosshair />}
@@ -119,16 +131,22 @@ export function FlowCharts({ token, data, asOf, prefix }: FlowChartsProps) {
   return (
     <div className="space-y-6">
       <div>
-        <ul className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[color:var(--body)]">
+        <ul className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[color:var(--body)]">
           {LEGEND.map((l) => (
             <li key={l.label} className="flex items-center gap-1.5">
               <span aria-hidden className={l.swatch} />
               {l.label}
             </li>
           ))}
+          {partialMarker && (
+            <li className="flex items-center gap-1.5">
+              <span aria-hidden className="h-4 border-l-2 border-dashed border-[var(--ink)]" />
+              Partial week
+            </li>
+          )}
         </ul>
         <div
-          role="img"
+          role="group"
           aria-label={`${token} weekly mint volume above zero, redeem volume below zero, net flow line`}
         >
           <ResponsiveContainer width="100%" height={260}>
@@ -136,19 +154,20 @@ export function FlowCharts({ token, data, asOf, prefix }: FlowChartsProps) {
               data={rows}
               syncId={syncId}
               stackOffset="sign"
-              barCategoryGap="30%"
-              margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+              barCategoryGap="20%"
+              margin={{ top: 10, right: 4, bottom: 0, left: 0 }}
             >
               <CartesianGrid vertical={false} stroke="var(--hairline)" />
               <XAxis
                 dataKey="week"
-                tickFormatter={formatWeekShort}
+                tickFormatter={rows.length > 52 ? (week: string) => week.slice(0, 7) : formatWeekShort}
                 tick={TICK}
                 tickLine={false}
                 axisLine={false}
                 minTickGap={24}
               />
               <YAxis
+                domain={[-limits.redeem, limits.mint]}
                 tickFormatter={(v: number) => formatUsdCompact(v)}
                 tick={TICK}
                 tickLine={false}
@@ -156,14 +175,16 @@ export function FlowCharts({ token, data, asOf, prefix }: FlowChartsProps) {
                 width={64}
               />
               <ReferenceLine y={0} stroke="var(--mute)" strokeWidth={1} />
+              {partialMarker}
               {tooltip}
               <Bar
                 dataKey="mintVolumeUsd"
                 name="Mint"
                 stackId="flow"
-                fill="var(--series-mint)"
-                radius={[4, 4, 0, 0]}
-                maxBarSize={14}
+                fill="var(--citrus)"
+                stroke="var(--series-mint)"
+                strokeWidth={1}
+                maxBarSize={32}
                 isAnimationActive={false}
               />
               <Bar
@@ -171,18 +192,17 @@ export function FlowCharts({ token, data, asOf, prefix }: FlowChartsProps) {
                 name="Redeem"
                 stackId="flow"
                 fill="var(--series-redeem)"
-                radius={[0, 0, 4, 4]}
-                maxBarSize={14}
+                maxBarSize={32}
                 isAnimationActive={false}
               />
               <Line
                 dataKey="netFlowUsd"
                 name="Net flow"
                 type="linear"
-                stroke="var(--series-net)"
-                strokeWidth={2}
-                dot={false}
-                activeDot={{ r: 3, fill: 'var(--series-net)', stroke: 'var(--canvas)' }}
+                stroke="var(--ink)"
+                strokeWidth={2.5}
+                dot={rows.length <= 12 ? { r: 3, fill: 'var(--ink)' } : false}
+                activeDot={{ r: 3, fill: 'var(--ink)', stroke: 'var(--canvas)' }}
                 isAnimationActive={false}
               />
             </ComposedChart>
@@ -191,14 +211,14 @@ export function FlowCharts({ token, data, asOf, prefix }: FlowChartsProps) {
       </div>
 
       <div>
-        <p className="mb-2 text-[13px] font-medium text-[color:var(--ink)]">Unique wallets</p>
-        <div role="img" aria-label={`${token} unique wallets per week`}>
+        <p className="mb-2 text-sm font-semibold text-[color:var(--ink)]">Distinct wallets per week</p>
+        <div role="group" aria-label={`${token} unique wallets per week`}>
           <ResponsiveContainer width="100%" height={120}>
             <BarChart
               data={rows}
               syncId={syncId}
-              barCategoryGap="30%"
-              margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+              barCategoryGap="20%"
+              margin={{ top: 10, right: 4, bottom: 0, left: 0 }}
             >
               <CartesianGrid vertical={false} stroke="var(--hairline)" />
               <XAxis dataKey="week" hide />
@@ -207,16 +227,17 @@ export function FlowCharts({ token, data, asOf, prefix }: FlowChartsProps) {
                 tickLine={false}
                 axisLine={false}
                 width={64}
+                domain={[0, limits.wallets]}
                 allowDecimals={false}
                 tickCount={3}
               />
+              {partialMarker}
               {tooltip}
               <Bar
                 dataKey="uniqueWallets"
                 name="Unique wallets"
                 fill="var(--series-wallets)"
-                radius={[4, 4, 0, 0]}
-                maxBarSize={14}
+                maxBarSize={32}
                 isAnimationActive={false}
               />
             </BarChart>
