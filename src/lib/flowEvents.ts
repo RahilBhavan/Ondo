@@ -91,6 +91,31 @@ export interface BlockscoutLog {
   block_timestamp: string;
   index: number;
   transaction_hash: string;
+  block_hash?: string;
+}
+
+/**
+ * Drop repeated deliveries of the same log. Pages are cached for different times, so they can overlap.
+ * Pass logs from one contract only: transaction hash + log index then identifies an event, and two
+ * equal amounts from one wallet still count twice. Throws when two copies disagree, or when one
+ * transaction appears in two blocks (pages read on both sides of a chain reorganization): there is no
+ * way to tell here which is right, so the caller shows the last good series instead.
+ */
+export function uniqueLogs(logs: BlockscoutLog[]): BlockscoutLog[] {
+  const seen = new Map<string, string>();
+  const blocks = new Map<string, string>();
+  return logs.filter((l) => {
+    const tx = l.transaction_hash.toLowerCase();
+    const block = `${l.block_number}|${l.block_hash?.toLowerCase() ?? ''}`;
+    if ((blocks.get(tx) ?? block) !== block) throw new Error(`transaction ${tx} appears in two blocks`);
+    blocks.set(tx, block);
+    const key = `${tx}|${l.index}`;
+    const payload = JSON.stringify([l.topics, l.data, l.block_timestamp]).toLowerCase();
+    const earlier = seen.get(key);
+    if (earlier !== undefined && earlier !== payload) throw new Error(`conflicting copies of log ${key}`);
+    seen.set(key, payload);
+    return earlier === undefined;
+  });
 }
 
 /** Decode one log into a FlowEvent. Throws on an unknown topic or malformed log. */
@@ -237,7 +262,7 @@ async function fetchSeries(address: string, topic: Hex, historyOnly: boolean, lo
     url = page.next ? at(page.next) : null;
   }
   // Blockscout's `topic=` matches any topic position; keep only this event's logs.
-  return logs.filter((l) => l.topics[0]?.toLowerCase() === topic.toLowerCase());
+  return uniqueLogs(logs.filter((l) => l.topics[0]?.toLowerCase() === topic.toLowerCase()));
 }
 
 export interface FlowEventsLoad {

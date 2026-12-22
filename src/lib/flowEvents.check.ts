@@ -1,6 +1,6 @@
 /** Self-check for log decoding and weekly aggregation. No network. Run: npx tsx src/lib/flowEvents.check.ts */
 import assert from 'node:assert/strict';
-import { aggregateWeekly, decodeFlowLog, topic0, type BlockscoutLog } from './flowEvents';
+import { aggregateWeekly, decodeFlowLog, fetchFlowEvents, HISTORY_END_BLOCK, topic0, uniqueLogs, type BlockscoutLog } from './flowEvents';
 import type { FlowEvent } from './types';
 
 // topic0 of our ABI matches the constants in queries/mint_redeem_volume.sql and the legacy selectors.
@@ -139,4 +139,46 @@ assert.equal(rows[0].mintCount, 0);
 assert.equal(rows[0].netFlowUsd, -5);
 assert.equal(rows[2].uniqueWallets, 1);
 
-console.log(`flowEvents check ok (${rows.length} rows)`);
+// Event identity. One recorded log, delivered twice, is one event; a second log in the same transaction is another.
+const second = { ...ousgSubscription, index: 119 };
+assert.equal(uniqueLogs([ousgSubscription, { ...ousgSubscription }]).length, 1);
+assert.equal(uniqueLogs([ousgSubscription, second]).length, 2);
+assert.throws(() => uniqueLogs([ousgSubscription, { ...ousgSubscription, data: usdyRedemption.data }]), /conflicting copies/);
+assert.throws(() => uniqueLogs([ousgSubscription, { ...second, block_number: 22190949 }]), /two blocks/);
+assert.throws(
+  () => uniqueLogs([{ ...ousgSubscription, block_hash: '0xaa' }, { ...ousgSubscription, block_hash: '0xbb' }]),
+  /two blocks/
+);
+
+// The normal fetch path, with synthetic pages: page 2 repeats the last log of page 1.
+async function overlappingPages(repeat: BlockscoutLog) {
+  const recent = { ...ousgSubscription, block_number: HISTORY_END_BLOCK + 10 };
+  const next = { block_number: recent.block_number, index: recent.index };
+  const real = globalThis.fetch;
+  globalThis.fetch = (async (input: string | URL | Request) => {
+    const url = new URL(String(input));
+    const ours = url.searchParams.get('topic') === topic0('Subscription') && url.pathname.includes('0x93358db7');
+    const cursor = url.searchParams.get('block_number');
+    if (!ours || cursor === String(HISTORY_END_BLOCK + 1)) return Response.json({ items: [], next_page_params: null });
+    return cursor === null
+      ? Response.json({ items: [{ ...recent, index: 119 }, recent], next_page_params: next })
+      : Response.json({ items: [{ ...recent, ...repeat }], next_page_params: null });
+  }) as typeof fetch;
+  try {
+    return aggregateWeekly((await fetchFlowEvents()).events, meta);
+  } finally {
+    globalThis.fetch = real;
+  }
+}
+
+async function checkFetchPath() {
+  const same = { block_number: HISTORY_END_BLOCK + 10 } as BlockscoutLog;
+  const [row] = await overlappingPages(same);
+  assert.deepEqual([row.mintCount, row.mintVolumeUsd, row.uniqueMinters], [2, 10000, 1]);
+  await assert.rejects(overlappingPages({ ...same, data: usdyRedemption.data }), /conflicting copies/);
+  console.log(`flowEvents check ok (${rows.length} rows)`);
+}
+checkFetchPath().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
