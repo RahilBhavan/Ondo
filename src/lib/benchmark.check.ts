@@ -38,7 +38,7 @@ assert.equal(live.source, 'https://defillama.com/protocol/invesco-ustb');
 assert.equal(mapBenchmarkRow(tbill, 1, asOf).chainCount, 3);
 assert.equal(mapBenchmarkRow(buidl, 1, asOf).chainCount, null);
 
-// Bad TVL throws so the caller falls back to the mock row.
+// Bad TVL throws so the caller falls back to the last good row.
 for (const bad of [0, -5, NaN, '123', null, { tvl: 1 }]) {
   assert.throws(() => mapBenchmarkRow(ondo, bad, asOf), /bad tvl/);
 }

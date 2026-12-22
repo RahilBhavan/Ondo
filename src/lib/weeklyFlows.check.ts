@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { LAST_GOOD, asCached } from './lastGood';
 import { fourWeekStats, growth12w, isCompleteWeek, mondayOf, weeklySeries } from './flowStats';
+import { closedWeeks, joinFlows } from './weeklyFlows';
 import type { WeeklyFlow } from './types';
 
 const row: WeeklyFlow = {
@@ -32,6 +33,35 @@ for (const f of stored) {
 assert.deepEqual([...new Set(stored.map((f) => f.token))].sort(), ['OUSG', 'USDY']);
 const cachedFlows = asCached(stored);
 assert.ok(cachedFlows.every((f, i) => f.dataSource === 'cached' && f.asOf === stored[i].asOf));
+
+// Stored closed weeks + live weeks. The stored partial week is dropped and read again.
+const kept = closedWeeks([
+  { ...row, week: '2026-03-30', asOf: '2026-04-09T00:00:00Z' },
+  { ...row, week: '2026-04-06', asOf: '2026-04-09T00:00:00Z' },
+]);
+assert.deepEqual([kept?.rows.map((r) => r.week), kept?.nextMonday], [['2026-03-30'], '2026-04-06']);
+assert.equal(closedWeeks([]), null);
+const joined = joinFlows(
+  kept!.rows,
+  [{ token: 'USDY', kind: 'mint', wallet: '0x1', usd: 5, week: '2026-04-06' }],
+  '2026-04-15T00:00:00Z'
+);
+assert.deepEqual(
+  joined.map((r) => [r.week, r.token, r.dataSource, r.asOf.slice(0, 10), r.mintCount]),
+  [
+    ['2026-03-30', 'OUSG', 'cached', '2026-04-09', 9],
+    ['2026-04-06', 'USDY', 'live', '2026-04-15', 1],
+    ['2026-04-13', 'OUSG', 'live', '2026-04-15', 0],
+    ['2026-04-13', 'USDY', 'live', '2026-04-15', 0],
+  ]
+);
+// A read that ended before the stored weeks did (cached head) adds nothing over them.
+assert.deepEqual(
+  joinFlows([row, { ...row, token: 'USDY' }], [], '2026-04-05T23:45:00Z').map((r) => [r.week, r.token, r.mintCount]),
+  [['2026-03-30', 'OUSG', 9], ['2026-03-30', 'USDY', 9]]
+);
+// The quiet token's gap week is filled with zero, not cut off at its last event.
+assert.deepEqual(weeklySeries(joined, 'OUSG').map((r) => [r.week, r.mintCount]), [['2026-03-30', 9], ['2026-04-06', 0], ['2026-04-13', 0]]);
 
 // Week math (UTC Mondays).
 assert.equal(mondayOf('2026-04-09'), '2026-04-06');

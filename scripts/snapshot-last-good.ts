@@ -4,7 +4,8 @@
  *
  * It calls the same getters the pages use and keeps a part only if every row came back live.
  * A part that did not is left as it was, and the script exits 1. USTB and TBILL rows have no free
- * live source, so they carry over from the file with their original dates.
+ * live source, so they carry over from the file with their original dates. Flow weeks are stored for good,
+ * so they are kept only if a second node returned the same logs.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -21,14 +22,15 @@ const next: LastGood = { ...prev, generatedAt: new Date().toISOString() };
 const failed: string[] = [];
 
 async function main() {
-  const [chain, holders, flows, bench] = await Promise.all([getChainTVL(), getTopHolders(), getWeeklyFlows(), getBenchmark()]);
+  const [chain, holders, flows, bench] = await Promise.all([getChainTVL(), getTopHolders(), getWeeklyFlows(true), getBenchmark()]);
   const allLive = (rows: { dataSource: string }[]) => rows.length > 0 && rows.every((r) => r.dataSource === 'live');
 
   if (allLive(chain)) next.chainTvl = chain;
   else failed.push('chainTvl');
   if (allLive(holders.rows)) next.topHolders = holders.rows;
   else failed.push('topHolders');
-  if (flows.dataSource === 'live' && allLive(flows.rows)) next.weeklyFlows = flows.rows;
+  // Closed weeks stored earlier come back 'cached' with their own read date; every row in this file was a live read.
+  if (flows.dataSource === 'live') next.weeklyFlows = flows.rows.map((r) => ({ ...r, dataSource: 'live' as const }));
   else failed.push('weeklyFlows');
 
   const benchRows = allLive(chain) ? withOnchainOndo(bench.rows, chain) : bench.rows;

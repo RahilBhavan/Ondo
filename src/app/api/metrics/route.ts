@@ -2,14 +2,14 @@
  * Aggregated metrics endpoint.
  * GET /api/metrics — the same data the home page renders, from the same getters:
  *
- * - weeklyFlows: InstantManager event logs via Blockscout (src/lib/flowEvents.ts)
+ * - weeklyFlows: InstantManager event logs from a public node, closed weeks from the stored series (src/lib/flowEvents.ts)
  * - chainBreakdown + totalTvlUsd: on-chain supply × OndoOracle price (src/lib/chainSupply.ts)
  * - topHolders: Blockscout, Ethereum only (src/lib/topHolders.ts)
  * - competitorBenchmark: DefiLlama, Ondo row on-chain when every chain row is live (src/lib/benchmark.ts)
  * - issuance: USDC, USDT, PYUSD, BUIDL, OUSG, USDY totals and easing-episode results (src/lib/issuance.ts)
  *
  * Every row carries its own dataSource / asOf / source; a failed source falls back to its
- * labeled mock rows.
+ * last good rows (real earlier reads, labeled `cached` with their original asOf).
  */
 
 import { NextResponse } from 'next/server';
