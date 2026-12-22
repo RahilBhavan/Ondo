@@ -1,7 +1,9 @@
 /** Self-check for log decoding and weekly aggregation. No network. Run: npx tsx src/lib/flowEvents.check.ts */
 import assert from 'node:assert/strict';
-import { aggregateWeekly, decodeFlowLog, fetchFlowEvents, topic0, uniqueLogs, WINDOW, type FlowLog } from './flowEvents';
+import { aggregateWeekly, decodeFlowLog, fetchFlowEvents, LOGS_RPC, topic0, uniqueLogs, WINDOW, type FlowLog } from './flowEvents';
+import { isCompleteWeek } from './flowStats';
 import type { FlowEvent } from './types';
+import { joinFlows } from './weeklyFlows';
 
 // topic0 of our ABI matches the constants in queries/mint_redeem_volume.sql and the legacy selectors.
 assert.equal(topic0('Subscription'), '0x5c88561b046569d4773b016d48f154d22685738bfb692bb0f8478ec2ef36b79f');
@@ -104,7 +106,7 @@ assert.throws(() => decodeFlowLog({ ...legacyMint, block_timestamp: 'nope' }, 'O
 const A = '0x000000000000000000000000000000000000000A';
 const B = '0x000000000000000000000000000000000000000b';
 const ev = (e: Partial<FlowEvent>): FlowEvent => ({ token: 'OUSG', kind: 'mint', wallet: A, usd: 100, week: '2026-09-14', ...e });
-const meta = { asOf: '2026-09-24T00:00:00.000Z', source: 'test' };
+const AS_OF = '2026-09-24T00:00:00.000Z';
 const rows = aggregateWeekly(
   [
     ev({}),
@@ -114,7 +116,7 @@ const rows = aggregateWeekly(
     ev({ token: 'USDY', usd: 7 }),
     ev({ week: '2026-09-07', kind: 'redeem', usd: 5 }),
   ],
-  meta
+  AS_OF
 );
 assert.deepEqual(
   rows.map((r) => [r.week, r.token]),
@@ -134,10 +136,13 @@ assert.equal(w.uniqueMinters, 1);
 assert.equal(w.uniqueRedeemers, 2);
 assert.equal(w.uniqueWallets, 2); // A on both sides + B, not 1 + 2
 assert.equal(w.dataSource, 'live');
-assert.equal(w.asOf, meta.asOf);
+assert.equal(w.asOf, AS_OF);
 assert.equal(rows[0].mintCount, 0);
 assert.equal(rows[0].netFlowUsd, -5);
 assert.equal(rows[2].uniqueWallets, 1);
+// Each token cites its own contract.
+assert.match(rows[1].source, /0x93358db73B6cd4b98D89c8F5f230E81a95c2643a/);
+assert.match(rows[2].source, /0xa42613C243b67BF6194Ac327795b926B4b491f15/);
 
 // Event identity. One recorded log, delivered twice, is one event; a second log in the same transaction is another.
 const second = { ...ousgSubscription, index: 119 };
@@ -154,8 +159,9 @@ assert.throws(
 const MONDAY = '2026-12-14';
 const HEAD = 26_690_000;
 const mondayS = Date.parse(`${MONDAY}T00:00:00Z`) / 1000;
+const HEAD_S = mondayS + 6 * 86_400 + 23 * 3600 + 45 * 60; // Sunday 23:45 UTC
 type Rpc = { method: string; params: [{ fromBlock: string; toBlock: string }] };
-async function read(opts: { startsLate?: boolean; noTime?: boolean; error?: boolean; copies?: { data: string }[] } = {}) {
+async function read(opts: { startsLate?: boolean; noTime?: boolean; error?: boolean; copies?: { data: string }[]; confirm?: boolean; drops?: boolean } = {}) {
   const ranges: [number, number][] = [];
   const target = 26_650_005;
   const log = (seconds: number, index: number, data = ousgSubscription.data) => ({
@@ -169,31 +175,42 @@ async function read(opts: { startsLate?: boolean; noTime?: boolean; error?: bool
     transactionHash: `0x${(seconds % 97).toString(16)}`,
   });
   const real = globalThis.fetch;
-  globalThis.fetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
     const { method, params } = JSON.parse(String(init?.body)) as Rpc;
-    if (method === 'eth_blockNumber') return Response.json({ result: `0x${HEAD.toString(16)}` });
+    if (method === 'eth_getBlockByNumber' && String(params[0]) === 'finalized') {
+      return Response.json({ result: { number: `0x${HEAD.toString(16)}`, timestamp: `0x${HEAD_S.toString(16)}` } });
+    }
     if (method === 'eth_getBlockByNumber') {
       return Response.json({ result: { timestamp: `0x${(mondayS + (opts.startsLate ? 12 : -12)).toString(16)}` } });
     }
     if (opts.error) return Response.json({ error: { message: 'range too large' } });
     const [from, to] = [Number(params[0].fromBlock), Number(params[0].toBlock)];
-    ranges.push([from, to]);
+    const first = String(url) === LOGS_RPC;
+    if (first) ranges.push([from, to]);
     if (target < from || target > to) return Response.json({ result: [] });
     const copies = (opts.copies ?? [{ data: ousgSubscription.data }]).map((c) => log(mondayS, 1, c.data));
+    // The first node answers 200 but leaves a log out.
+    if (opts.drops && first) return Response.json({ result: [log(mondayS - 1, 0), ...copies] });
     // One event a second before the week starts, then the week's own events.
     return Response.json({ result: [log(mondayS - 1, 0), ...copies, log(mondayS + 60, 2)] });
   }) as typeof fetch;
   try {
-    return { events: (await fetchFlowEvents(MONDAY)).events, ranges };
+    const { events, asOf } = await fetchFlowEvents(MONDAY, opts.confirm);
+    return { events, asOf, ranges };
   } finally {
     globalThis.fetch = real;
   }
 }
 
 async function checkFetchPath() {
-  const { events, ranges } = await read();
+  const { events, asOf, ranges } = await read();
   assert.equal(events.length, 2); // the event before Monday is left out
   assert.ok(events.every((e) => e.week === MONDAY && e.token === 'OUSG'));
+  // Rows are dated by the last block read. The clock may be past Monday while the chain is not:
+  // the week stays open and no row appears for the next one.
+  assert.equal(asOf, '2026-12-20T23:45:00.000Z');
+  assert.equal(isCompleteWeek(MONDAY, asOf), false);
+  assert.ok(joinFlows([], events, asOf).every((r) => r.week === MONDAY));
   // Windows touch, never overlap, and end at the head.
   const sorted = [...ranges].sort((a, b) => a[0] - b[0]);
   sorted.forEach(([from, to], i) => {
@@ -206,6 +223,9 @@ async function checkFetchPath() {
   const data = ousgSubscription.data;
   assert.equal((await read({ copies: [{ data }, { data }] })).events.length, 2);
   await assert.rejects(read({ copies: [{ data }, { data: usdyRedemption.data }] }), /conflicting copies/);
+  // Storing a week needs a second node to return the same logs.
+  assert.equal((await read({ confirm: true })).events.length, 2);
+  await assert.rejects(read({ confirm: true, drops: true }), /disagree on 1 logs/);
   await assert.rejects(read({ startsLate: true }), /would be incomplete/);
   await assert.rejects(read({ noTime: true }), /without blockTimestamp/);
   await assert.rejects(read({ error: true }), /range too large/);

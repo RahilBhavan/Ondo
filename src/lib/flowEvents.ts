@@ -13,9 +13,14 @@
  * and are skipped. Week = Monday 00:00 UTC of the block time.
  *
  * Only weeks after the stored series are read. Closed weeks never change, and the full history
- * would take hundreds of calls. Windows are fixed 10,000-block ranges, so a finished window
- * caches for a week and only the newest one is read again each hour. Any failure throws and the
- * caller falls back to the last good series.
+ * would take hundreds of calls. Reads stop at the finalized block, and that block's time (not the
+ * clock) dates the rows, so a week counts as complete only once the chain has finalized past it.
+ * Windows are fixed 10,000-block ranges, so a finished window caches for a week and only the newest
+ * one is read again each hour. Any failure throws and the caller falls back to the last good series.
+ *
+ * A node can answer 200 and leave logs out, which one source cannot reveal. Pages show the live
+ * weeks from one node; before scripts/snapshot-last-good.ts stores a week for good, `confirm`
+ * reads the same blocks from a second node and throws unless both returned the same logs.
  */
 
 import { decodeEventLog, getAddress, parseAbi, toEventSelector, type Hex } from 'viem';
@@ -29,8 +34,9 @@ export const LOGS_RPC = 'https://ethereum.reth.rs/rpc';
 const TIMEOUT_MS = 20_000;
 /** Largest range the node was checked at. */
 export const WINDOW = 10_000;
-/** A window this far behind the head can no longer be reorganized. */
-const FINAL_DEPTH = 100;
+/** Second node for `confirm`, and the largest range it was checked at. */
+export const CONFIRM_RPC = 'https://ethereum.public.blockpi.network/v1/rpc/public';
+const CONFIRM_WINDOW = 5_000;
 const FINAL_REVALIDATE_S = 7 * 24 * 3600;
 const LATEST_REVALIDATE_S = 3600;
 /** Block 26,000,000 was mined on 2026-09-17; used only to estimate where a week starts. */
@@ -79,8 +85,11 @@ export const FLOW_CONTRACTS: FlowContract[] = [
   { token: 'USDY', address: '0xa42613C243b67BF6194Ac327795b926B4b491f15', events: ['Subscription', 'Redemption'] },
 ];
 
-/** Source link for live rows: the current OUSG InstantManager's events on Etherscan. */
-export const FLOWS_SOURCE_URL = `https://etherscan.io/address/${FLOW_CONTRACTS[0].address}#events`;
+/** Source link for a token's live rows: its current InstantManager's events on Etherscan. */
+export function flowsSourceUrl(token: Token): string {
+  const contract = FLOW_CONTRACTS.find((c) => c.token === token && !c.retired)!;
+  return `https://etherscan.io/address/${contract.address}#events`;
+}
 
 /** One event log (fields used here). */
 export interface FlowLog {
@@ -140,7 +149,7 @@ export function decodeFlowLog(log: FlowLog, token: Token): FlowEvent {
 }
 
 /** Group events by (week, token), as the SQL does. Pure: covered by weeklyFlows.check.ts. */
-export function aggregateWeekly(events: FlowEvent[], meta: { asOf: string; source: string }): WeeklyFlow[] {
+export function aggregateWeekly(events: FlowEvent[], asOf: string): WeeklyFlow[] {
   const groups = new Map<string, { row: WeeklyFlow; minters: Set<string>; redeemers: Set<string> }>();
   for (const e of events) {
     const key = `${e.week}|${e.token}`;
@@ -159,7 +168,8 @@ export function aggregateWeekly(events: FlowEvent[], meta: { asOf: string; sourc
           uniqueRedeemers: 0,
           uniqueWallets: 0,
           dataSource: 'live',
-          ...meta,
+          asOf,
+          source: flowsSourceUrl(e.token),
         },
         minters: new Set(),
         redeemers: new Set(),
@@ -201,9 +211,9 @@ interface RpcLog {
 /** Window fetches in flight at once, per process. */
 const MAX_CONCURRENT = 4;
 
-async function rpc<T>(method: string, params: unknown[], revalidate: number): Promise<T> {
+async function rpc<T>(url: string, method: string, params: unknown[], revalidate: number): Promise<T> {
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(LOGS_RPC, {
+    const res = await fetch(url, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
@@ -250,62 +260,86 @@ function startBlock(monday: string): number {
 
 export interface FlowEventsLoad {
   events: FlowEvent[];
+  /** Time of the finalized block the read stopped at, ISO 8601 */
+  asOf: string;
   /** Log windows read */
   calls: number;
 }
 
-async function loadFlowEvents(monday: string): Promise<FlowEventsLoad> {
-  const head = Number(await rpc<string>('eth_blockNumber', [], LATEST_REVALIDATE_S));
-  const start = startBlock(monday);
-  const first = await rpc<{ timestamp: string }>('eth_getBlockByNumber', [hex(start), false], FINAL_REVALIDATE_S);
-  if (Number(first.timestamp) * 1000 > Date.parse(`${monday}T00:00:00Z`)) {
-    throw new Error(`block ${start} is after ${monday}, so the first week would be incomplete`);
-  }
-
+/** Every counted contract's logs in [start, end], read in fixed windows of `size` blocks. */
+async function readLogs(url: string, size: number, start: number, end: number): Promise<RpcLog[]> {
   const contracts = FLOW_CONTRACTS.filter((c) => !c.retired);
   const filter = {
     address: contracts.map((c) => c.address),
     topics: [[...new Set(contracts.flatMap((c) => c.events))].map(topic0)],
   };
   const starts: number[] = [];
-  for (let b = start; b <= head; b += WINDOW) starts.push(b);
+  for (let b = start; b <= end; b += size) starts.push(b);
   const parts: RpcLog[][] = starts.map(() => []);
   let next = 0;
   await Promise.all(
     Array.from({ length: MAX_CONCURRENT }, async () => {
       while (next < starts.length) {
         const i = next++;
-        const to = starts[i] + WINDOW - 1;
-        const final = to <= head - FINAL_DEPTH;
+        const to = starts[i] + size - 1;
         parts[i] = await rpc<RpcLog[]>(
+          url,
           'eth_getLogs',
-          [{ ...filter, fromBlock: hex(starts[i]), toBlock: hex(Math.min(to, head)) }],
-          final ? FINAL_REVALIDATE_S : LATEST_REVALIDATE_S
+          [{ ...filter, fromBlock: hex(starts[i]), toBlock: hex(Math.min(to, end)) }],
+          to <= end ? FINAL_REVALIDATE_S : LATEST_REVALIDATE_S
         );
       }
     })
   );
+  return parts.flat();
+}
 
-  const logs = parts.flat();
-  const events = contracts.flatMap((c) =>
+/** One log's place on the chain and content, for comparing two nodes. */
+const logKey = (l: RpcLog) =>
+  JSON.stringify([l.address, l.blockHash, l.transactionHash, Number(l.logIndex), l.topics, l.data]).toLowerCase();
+
+async function loadFlowEvents(monday: string, confirm: boolean): Promise<FlowEventsLoad> {
+  const head = await rpc<{ number: string; timestamp: string }>(
+    LOGS_RPC,
+    'eth_getBlockByNumber',
+    ['finalized', false],
+    LATEST_REVALIDATE_S
+  );
+  const end = Number(head.number);
+  const start = startBlock(monday);
+  const first = await rpc<{ timestamp: string }>(LOGS_RPC, 'eth_getBlockByNumber', [hex(start), false], FINAL_REVALIDATE_S);
+  if (Number(first.timestamp) * 1000 > Date.parse(`${monday}T00:00:00Z`)) {
+    throw new Error(`block ${start} is after ${monday}, so the first week would be incomplete`);
+  }
+
+  const logs = await readLogs(LOGS_RPC, WINDOW, start, end);
+  if (confirm) {
+    const mine = new Set(logs.map(logKey));
+    const theirs = new Set((await readLogs(CONFIRM_RPC, CONFIRM_WINDOW, start, end)).map(logKey));
+    const differ = [...mine].filter((k) => !theirs.has(k)).length + [...theirs].filter((k) => !mine.has(k)).length;
+    if (differ > 0) throw new Error(`the two nodes disagree on ${differ} logs in blocks ${start} to ${end}`);
+  }
+  const events = FLOW_CONTRACTS.filter((c) => !c.retired).flatMap((c) =>
     uniqueLogs(logs.filter((l) => l.address.toLowerCase() === c.address.toLowerCase()).map(toFlowLog))
       .map((l) => decodeFlowLog(l, c.token))
       .filter((e) => e.week >= monday)
   );
-  return { events, calls: starts.length };
+  return { events, asOf: new Date(Number(head.timestamp) * 1000).toISOString(), calls: Math.ceil((end - start + 1) / WINDOW) };
 }
 
 const inflight = new Map<string, Promise<FlowEventsLoad>>();
 
 /**
- * Every counted event from `monday` (YYYY-MM-DD, UTC) to now. Concurrent callers in one process
- * (a build prerenders several routes) share one in-flight load; the memo clears when it settles.
+ * Every counted event from `monday` (YYYY-MM-DD, UTC) to the finalized block. Concurrent callers in
+ * one process (a build prerenders several routes) share one in-flight load; the memo clears when it
+ * settles. `confirm` also requires a second node to return the same logs.
  */
-export function fetchFlowEvents(monday: string): Promise<FlowEventsLoad> {
-  let load = inflight.get(monday);
+export function fetchFlowEvents(monday: string, confirm = false): Promise<FlowEventsLoad> {
+  const key = `${monday}|${confirm}`;
+  let load = inflight.get(key);
   if (!load) {
-    load = loadFlowEvents(monday).finally(() => inflight.delete(monday));
-    inflight.set(monday, load);
+    load = loadFlowEvents(monday, confirm).finally(() => inflight.delete(key));
+    inflight.set(key, load);
   }
   return load;
 }

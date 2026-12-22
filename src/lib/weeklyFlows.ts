@@ -7,7 +7,7 @@
  * stored series alone and logs why. With no stored series the rows are empty and the page says so.
  */
 
-import { aggregateWeekly, fetchFlowEvents, FLOWS_SOURCE_URL } from './flowEvents';
+import { aggregateWeekly, fetchFlowEvents, flowsSourceUrl } from './flowEvents';
 import { isCompleteWeek, mondayOf } from './flowStats';
 import { asCached, LAST_GOOD } from './lastGood';
 import type { DataSource, FlowEvent, WeeklyFlow } from './types';
@@ -36,10 +36,11 @@ export function closedWeeks(stored: WeeklyFlow[]): { rows: WeeklyFlow[]; nextMon
 
 /**
  * Stored closed weeks plus the live weeks after them. A token with no event this week gets a zero
- * row, so both tokens' series run through the same read date.
+ * row, so both tokens' series run through the same read date. `asOf` is the time of the last block
+ * read, never the clock: it decides which weeks later count as closed.
  */
 export function joinFlows(closed: WeeklyFlow[], events: FlowEvent[], asOf: string): WeeklyFlow[] {
-  const live = aggregateWeekly(events, { asOf, source: FLOWS_SOURCE_URL });
+  const live = aggregateWeekly(events, asOf);
   const week = mondayOf(asOf);
   for (const token of ['OUSG', 'USDY'] as const) {
     if (live.some((r) => r.token === token && r.week === week)) continue;
@@ -56,20 +57,21 @@ export function joinFlows(closed: WeeklyFlow[], events: FlowEvent[], asOf: strin
       uniqueWallets: 0,
       dataSource: 'live',
       asOf,
-      source: FLOWS_SOURCE_URL,
+      source: flowsSourceUrl(token),
     });
   }
   return [...asCached(closed), ...live].sort((a, b) => a.week.localeCompare(b.week) || a.token.localeCompare(b.token));
 }
 
-export async function getWeeklyFlows(): Promise<WeeklyFlowsResult> {
+/** `confirm` (used by the snapshot script) also requires a second node to return the same logs. */
+export async function getWeeklyFlows(confirm = false): Promise<WeeklyFlowsResult> {
   const closed = closedWeeks(LAST_GOOD.weeklyFlows);
   if (!closed) return lastGoodResult('no closed weeks stored to extend');
   try {
     const started = Date.now();
-    const { events, calls } = await fetchFlowEvents(closed.nextMonday);
+    const { events, asOf, calls } = await fetchFlowEvents(closed.nextMonday, confirm);
     console.info(`[weeklyFlows] ${events.length} events since ${closed.nextMonday}, ${calls} log windows, ${Date.now() - started}ms`);
-    return { rows: joinFlows(closed.rows, events, new Date().toISOString()), dataSource: 'live', queryUrl: FLOWS_SOURCE_URL };
+    return { rows: joinFlows(closed.rows, events, asOf), dataSource: 'live', queryUrl: flowsSourceUrl('OUSG') };
   } catch (err) {
     return lastGoodResult(`event logs failed: ${err instanceof Error ? err.message : String(err)}`);
   }

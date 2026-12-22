@@ -195,7 +195,11 @@ Why the dashboard is built the way it is: each record gives the context, the dec
   (week, token) rows from 2026-09-28 to 2026-10-19.
 **Consequences:**
   - The live range grows by about 5 windows a week until the snapshot script runs again
-  - One node, no second source. If it fails or drops block times, the page shows the last good series
+  - The live weeks come from one node. If it fails or drops block times, the page shows the last good series,
+    but an answer that leaves logs out would show as a low live week
+  - The snapshot script reads the same blocks from a second node (BlockPI, 5,000-block windows) and stores
+    a week only if both returned the same logs
+  - Reads stop at the finalized block, about 15 minutes behind, and rows carry that block's time
   - Dropped candidates: dRPC (100-block limit without a key), PublicNode (no old logs without a token)
   - Two nodes (this one and PublicNode) returned the same number of logs, 206, for the newest 10,000 blocks
   - Top holders are not fixed: Blockscout (403) and stellar.expert (402) both refuse, so they stay on their
