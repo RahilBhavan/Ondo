@@ -16,7 +16,7 @@
  * never change and they cache for a week; only the pages newer than it revalidate hourly.
  * Each call times out after 10s. A 429 waits (retry-after or x-ratelimit-reset, else 5s, 15s,
  * 30s) within a 60s budget per load; at most 4 pages are in flight per process. Any other
- * failure throws and the caller falls back to mock data.
+ * failure throws and the caller falls back to the last good series.
  */
 
 import { decodeEventLog, getAddress, parseAbi, toEventSelector, type Hex } from 'viem';
@@ -167,7 +167,7 @@ interface LogsPage {
   next: { block_number: number; index: number } | null;
 }
 
-/** Total time one load may spend waiting out 429s before it gives up (caller falls back to mock). */
+/** Total time one load may spend waiting out 429s before it gives up (caller falls back to last good). */
 export const RETRY_BUDGET_MS = 60_000;
 const BACKOFF_MS = [5_000, 15_000, 30_000];
 /** Page fetches in flight at once, per process. */

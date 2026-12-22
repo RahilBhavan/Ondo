@@ -1,7 +1,7 @@
 /**
  * Core data types for the Ondo Nexus Adoption Intelligence Dashboard.
  * Derived from contract research (docs/CONTRACT_RESEARCH.md).
- * All live data, mock data, and API responses conform to these shapes.
+ * All live data, last good data, and API responses conform to these shapes.
  */
 
 // --- Data Source Taxonomy ---

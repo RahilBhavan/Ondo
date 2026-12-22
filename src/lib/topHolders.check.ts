@@ -62,7 +62,7 @@ assert.equal(
 );
 assert.equal(publicTag({ metadata: { tags: gateTags } }), 'Gate.io: Deposit Address');
 
-// Malformed items throw (caller falls back to mock), and zero is never live.
+// Malformed items throw (caller falls back to last good), and zero is never live.
 const ok = '0xa5b614026dcb1ef6e0e39aa53351b4f4bd225302';
 assert.throws(() => mapHolderItem(null, 'OUSG', 1, asOf), /address\.hash/);
 assert.throws(() => mapHolderItem({ value: '1' }, 'OUSG', 1, asOf), /address\.hash/);
