@@ -55,6 +55,11 @@ assert.deepEqual(
     ['2026-04-13', 'USDY', 'live', '2026-04-15', 0],
   ]
 );
+// A read that ended before the stored weeks did (cached head) adds nothing over them.
+assert.deepEqual(
+  joinFlows([row, { ...row, token: 'USDY' }], [], '2026-04-05T23:45:00Z').map((r) => [r.week, r.token, r.mintCount]),
+  [['2026-03-30', 'OUSG', 9], ['2026-03-30', 'USDY', 9]]
+);
 // The quiet token's gap week is filled with zero, not cut off at its last event.
 assert.deepEqual(weeklySeries(joined, 'OUSG').map((r) => [r.week, r.mintCount]), [['2026-03-30', 9], ['2026-04-06', 0], ['2026-04-13', 0]]);
 

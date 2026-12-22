@@ -43,7 +43,8 @@ export function joinFlows(closed: WeeklyFlow[], events: FlowEvent[], asOf: strin
   const live = aggregateWeekly(events, asOf);
   const week = mondayOf(asOf);
   for (const token of ['OUSG', 'USDY'] as const) {
-    if (live.some((r) => r.token === token && r.week === week)) continue;
+    // A cached read can end before the stored weeks do; a stored week is never replaced by a zero row.
+    if ([...closed, ...live].some((r) => r.token === token && r.week >= week)) continue;
     live.push({
       week,
       token,
