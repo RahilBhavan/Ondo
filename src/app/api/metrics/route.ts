@@ -9,7 +9,7 @@
  * - issuance: USDC, USDT, PYUSD, BUIDL, OUSG, USDY totals and easing-episode results (src/lib/issuance.ts)
  *
  * Every row carries its own dataSource / asOf / source; a failed source falls back to its
- * labeled mock rows.
+ * last good rows (real earlier reads, labeled `cached` with their original asOf).
  */
 
 import { NextResponse } from 'next/server';

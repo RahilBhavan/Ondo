@@ -7,8 +7,8 @@
 
 ## Data Integrity
 - Every metric rendered with `DataSourceBadge` component
-- Three states: Live (green), Estimated (yellow), Mocked (gray)
-- Mocked values prefixed with "~"
+- Three states: `live`, `estimated` and `cached` (shown as "Last good" with its date). There is no mocked state (ADR-010)
+- Cached values prefixed with "~"
 
 ## Component Structure (Phase 2)
 - `/dashboard` — full-width chart/table components (one per pillar)
