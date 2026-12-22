@@ -28,7 +28,8 @@ async function main() {
   else failed.push('chainTvl');
   if (allLive(holders.rows)) next.topHolders = holders.rows;
   else failed.push('topHolders');
-  if (flows.dataSource === 'live' && allLive(flows.rows)) next.weeklyFlows = flows.rows;
+  // Closed weeks stored earlier come back 'cached' with their own read date; every row in this file was a live read.
+  if (flows.dataSource === 'live') next.weeklyFlows = flows.rows.map((r) => ({ ...r, dataSource: 'live' as const }));
   else failed.push('weeklyFlows');
 
   const benchRows = allLive(chain) ? withOnchainOndo(bench.rows, chain) : bench.rows;

@@ -53,7 +53,7 @@ export default async function DashboardPage() {
           OUSG and USDY analytics from Ondo Finance: TVL, chains, liquidity, flows, and competitors.
         </p>
         <p className="text-sm text-[color:var(--mute)]">
-          Live data from Blockscout, DefiLlama and on-chain reads. Each section shows its own date.
+          Data from on-chain reads, DefiLlama and Blockscout. Each section shows its own date.
         </p>
       </section>
 

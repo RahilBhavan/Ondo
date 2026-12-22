@@ -182,3 +182,21 @@ Why the dashboard is built the way it is: each record gives the context, the dec
   - No number on the dashboard is invented. A stale number is labeled with its date.
   - `last-good.json` goes stale until someone reruns the snapshot script. It adds no scheduled job.
   - USTB and TBILL have no free live source, so they always show their 2026-09-24 value as Last good.
+
+## ADR-011: Weekly Flows from a Public Node, on Top of Stored Closed Weeks
+**Date:** 2026-12-22
+**Status:** Accepted, replaces the source in ADR-008
+**Context:** Blockscout's keyless API now answers with a browser challenge (HTTP 403), so weekly flows had
+  shown the October 26 read since then. Reading the full history from a node at render time would take
+  hundreds of calls.
+**Decision:** Keep closed weeks in `src/data/last-good.json` and read only later weeks, with `eth_getLogs`
+  from ethereum.reth.rs in fixed 10,000-block windows. Weeks, events, USD fields and wallet counting do not change.
+**Checks (2026-12-22):** the node returned the same counts, wallets and volumes as Blockscout for all 8
+  (week, token) rows from 2026-09-28 to 2026-10-19.
+**Consequences:**
+  - The live range grows by about 5 windows a week until the snapshot script runs again
+  - One node, no second source. If it fails or drops block times, the page shows the last good series
+  - Dropped candidates: dRPC (100-block limit without a key), PublicNode (no old logs without a token)
+  - Two nodes (this one and PublicNode) returned the same number of logs, 206, for the newest 10,000 blocks
+  - Top holders are not fixed: Blockscout (403) and stellar.expert (402) both refuse, so they stay on their
+    October 26 values. A node cannot list holders

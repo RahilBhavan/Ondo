@@ -76,11 +76,7 @@ export function FlowsMethodology() {
 
         <dt className="font-medium text-[color:var(--ink)]">Source</dt>
         <dd>
-          Event logs from the{' '}
-          <a href="https://eth.blockscout.com/api-docs" className="text-[color:var(--link)] hover:underline">
-            Blockscout logs API
-          </a>
-          , decoded and grouped by week in <code className={code}>src/lib/flowEvents.ts</code>. The same
+          Event logs from a public Ethereum node, with closed weeks stored from earlier reads, decoded and grouped by week in <code className={code}>src/lib/flowEvents.ts</code>. The same
           definition in SQL is <code className={code}>queries/mint_redeem_volume.sql</code>.
         </dd>
       </dl>

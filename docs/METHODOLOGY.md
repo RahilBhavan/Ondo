@@ -66,9 +66,9 @@ The `DataSourceBadge` component renders this label inline with every metric. The
 
 **Scope:** Instant mint and redeem only. Not secondary transfers, DEX trades, bridged balances, or other chains (ADR-005).
 
-**Source:** event logs from Blockscout's keyless v2 logs API (`/api/v2/addresses/<contract>/logs?topic=<topic0>`, one series per contract and event), decoded with viem and grouped by week in `src/lib/flowEvents.ts` (ADR-008). The definition is written out in SQL in `queries/mint_redeem_volume.sql`, saved on Dune as [query 8822192](https://dune.com/queries/8822192); the app no longer calls Dune. The on-chain rows matched every Dune row through the week of 2026-09-14. Output: `week, token, mint_volume_usd, redeem_volume_usd, net_flow_usd, mint_count, redeem_count, unique_minters, unique_redeemers, unique_wallets`.
+**Source:** event logs read with `eth_getLogs` from a keyless public node, decoded with viem and grouped by week in `src/lib/flowEvents.ts` (ADR-011). Weeks that had closed at the last snapshot come from `src/data/last-good.json` and are not read again. The definition is written out in SQL in `queries/mint_redeem_volume.sql`, saved on Dune as [query 8822192](https://dune.com/queries/8822192); the app no longer calls Dune. The on-chain rows matched every Dune row through the week of 2026-09-14. Output: `week, token, mint_volume_usd, redeem_volume_usd, net_flow_usd, mint_count, redeem_count, unique_minters, unique_redeemers, unique_wallets`.
 
-**Data source label:** **Live** when every log read succeeds and returns events. Otherwise **Last good**: the stored series from `src/data/last-good.json` with its original read date, and a server log line giving the reason. `asOf` is when the logs were read; the home page shows it as "as of <date>" on the flows section and the net flow KPI.
+**Data source label:** **Live** when every log read succeeds. Closed weeks keep the date they were read in the API rows. Otherwise **Last good**: the stored series from `src/data/last-good.json` with its original read date, and a server log line giving the reason. `asOf` is when the logs were read; the home page shows it as "as of <date>" on the flows section and the net flow KPI.
 
 **Home page KPIs:** 4-week volume, net flow and average transaction size sum the last 4 complete weeks of both tokens. The trend compares volume to the 4 complete weeks before; a change that rounds to 0.0% is shown as flat.
 
@@ -185,7 +185,7 @@ InstantManager contracts (mint/redeem events) exist **only on Ethereum**. All ot
 
 | Data Type | Source | Chains |
 |-----------|--------|--------|
-| Mint/Redeem events | Blockscout logs API, InstantManager events | Ethereum only |
+| Mint/Redeem events | Public Ethereum node, InstantManager events | Ethereum only |
 | Supply / TVL | Direct RPC and API reads (table above) | All 13 chains |
 | Top holders | Blockscout | Ethereum only |
 | Competitor TVL | DefiLlama | As DefiLlama counts them |
@@ -194,7 +194,7 @@ InstantManager contracts (mint/redeem events) exist **only on Ethereum**. All ot
 
 ## Caching Strategy
 
-Each source is cached for 1 hour: chain supply and the oracle price in memory, Blockscout and DefiLlama in the Next fetch cache. Flow log pages at or below a fixed past block (`HISTORY_END_BLOCK`) start from a fixed cursor and never change, so they cache for a week; only the pages newer than that block refresh hourly. A cold load is about 51 calls and 12 seconds; a warm one is 5 calls. The home page and `/flows` re-render hourly (ISR). Chain supply caches only a fully live read, so a partial failure retries on the next render.
+Each source is cached for 1 hour: chain supply and the oracle price in memory, Blockscout and DefiLlama in the Next fetch cache. Flow logs are read in fixed 10,000-block windows: finished windows cache for a week and the newest refreshes hourly. The home page and `/flows` re-render hourly (ISR). Chain supply caches only a fully live read, so a partial failure retries on the next render.
 
 ---
 
@@ -203,7 +203,8 @@ Each source is cached for 1 hour: chain supply and the oracle price in memory, B
 All data sources are cited inline in the dashboard via the `MethodologyDrawer` component and each row's badge link. Primary sources:
 - On-chain reads: public RPCs and chain APIs listed in Pillar 3
 - OndoOracle on Ethereum for prices
-- Blockscout (eth.blockscout.com) for Ethereum holders and InstantManager event logs (mint and redeem flows)
+- Blockscout (eth.blockscout.com) for Ethereum holders
+- ethereum.reth.rs, a public Ethereum node, for InstantManager event logs (mint and redeem flows)
 - stellar.expert for Stellar USDY holders
 - DefiLlama (api.llama.fi) for competitor TVL
 - Ondo Finance official documentation (docs.ondo.finance) and competitor docs

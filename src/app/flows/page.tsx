@@ -49,7 +49,7 @@ export default async function FlowsPage() {
       <FlowsMethodology />
 
       <footer className="border-t border-[color:var(--hairline)] py-8 text-sm text-[color:var(--mute)]">
-        Data from Ethereum event logs via Blockscout. Source on{' '}
+        Data from Ethereum event logs, read from a public node. Source on{' '}
         <a href="https://github.com/RahilBhavan/Ondo" className="text-[color:var(--link)] hover:underline">
           GitHub
         </a>

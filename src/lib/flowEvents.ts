@@ -2,21 +2,20 @@
  * Weekly instant mint/redeem flows (Pillar 2) from InstantManager event logs on Ethereum.
  *
  * Same definition as queries/mint_redeem_volume.sql (the original Dune query), computed here
- * from Blockscout's v2 address logs API (no key, 180 calls a minute, 50 logs a page, newest
- * first). Not the Etherscan-style /api getLogs: keyless, that allows about 10 calls and then
- * blocks the IP for up to an hour (ADR-008).
+ * from eth_getLogs on a keyless public node (ADR-011: Blockscout's API now answers with a
+ * browser challenge).
  *   - OUSG InstantManager and USDY InstantManager: Subscription / Redemption,
  *     USD value = depositUSDValue / redemptionUSDValue (1e18)
  *   - Legacy OUSG InstantManager: InstantMint[Rebasing]OUSG / InstantRedemption[Rebasing]OUSG,
- *     USD value = USDC amount in/out (1e6, USDC at $1)
+ *     USD value = USDC amount in/out (1e6, USDC at $1). No events since Apr 2025, so its weeks
+ *     come only from the stored series.
  * The rebasing events on the current contracts fire alongside Subscription / Redemption
  * and are skipped. Week = Monday 00:00 UTC of the block time.
  *
- * Pages at or below HISTORY_END_BLOCK start from a fixed cursor, so their URLs and contents
- * never change and they cache for a week; only the pages newer than it revalidate hourly.
- * Each call times out after 10s. A 429 waits (retry-after or x-ratelimit-reset, else 5s, 15s,
- * 30s) within a 60s budget per load; at most 4 pages are in flight per process. Any other
- * failure throws and the caller falls back to the last good series.
+ * Only weeks after the stored series are read. Closed weeks never change, and the full history
+ * would take hundreds of calls. Windows are fixed 10,000-block ranges, so a finished window
+ * caches for a week and only the newest one is read again each hour. Any failure throws and the
+ * caller falls back to the last good series.
  */
 
 import { decodeEventLog, getAddress, parseAbi, toEventSelector, type Hex } from 'viem';
@@ -25,16 +24,17 @@ import type { FlowEvent, WeeklyFlow } from './types';
 
 type Token = FlowEvent['token'];
 
-const BLOCKSCOUT_V2 = 'https://eth.blockscout.com/api/v2';
-const TIMEOUT_MS = 10_000;
-/**
- * Last block of the long-cached history (mined 2026-09-17).
- * ponytail: fixed boundary, so the hourly pages grow by ~1 page per series every few weeks.
- * Bump it when they do; any past block works.
- */
-export const HISTORY_END_BLOCK = 26_000_000;
-const HISTORY_REVALIDATE_S = 7 * 24 * 3600;
+/** Keyless, serves logs older than 128 blocks, and stamps each log with its block time. */
+export const LOGS_RPC = 'https://ethereum.reth.rs/rpc';
+const TIMEOUT_MS = 20_000;
+/** Largest range the node was checked at. */
+export const WINDOW = 10_000;
+/** A window this far behind the head can no longer be reorganized. */
+const FINAL_DEPTH = 100;
+const FINAL_REVALIDATE_S = 7 * 24 * 3600;
 const LATEST_REVALIDATE_S = 3600;
+/** Block 26,000,000 was mined on 2026-09-17; used only to estimate where a week starts. */
+const ANCHOR = { block: 26_000_000, ms: Date.parse('2026-09-17T00:00:00Z') };
 
 export const FLOW_ABI = parseAbi([
   'event Subscription(address indexed subscriber, bytes32 indexed subscriberId, uint256 rwaAmount, address depositToken, uint256 depositAmount, uint256 depositUSDValue, uint256 fee)',
@@ -64,7 +64,7 @@ interface FlowContract {
   token: Token;
   address: `0x${string}`;
   events: EventName[];
-  /** No events since Apr 2025: read the history range only. */
+  /** No events since Apr 2025: only in the stored series, never read. */
   retired?: boolean;
 }
 
@@ -82,8 +82,8 @@ export const FLOW_CONTRACTS: FlowContract[] = [
 /** Source link for live rows: the current OUSG InstantManager's events on Etherscan. */
 export const FLOWS_SOURCE_URL = `https://etherscan.io/address/${FLOW_CONTRACTS[0].address}#events`;
 
-/** One item of Blockscout's /api/v2/addresses/{address}/logs (fields used here). */
-export interface BlockscoutLog {
+/** One event log (fields used here). */
+export interface FlowLog {
   topics: (string | null)[];
   data: string;
   block_number: number;
@@ -95,13 +95,13 @@ export interface BlockscoutLog {
 }
 
 /**
- * Drop repeated deliveries of the same log. Pages are cached for different times, so they can overlap.
+ * Drop repeated deliveries of the same log. Windows are read at different times, so guard against overlap.
  * Pass logs from one contract only: transaction hash + log index then identifies an event, and two
  * equal amounts from one wallet still count twice. Throws when two copies disagree, or when one
- * transaction appears in two blocks (pages read on both sides of a chain reorganization): there is no
+ * transaction appears in two blocks (windows read on both sides of a chain reorganization): there is no
  * way to tell here which is right, so the caller shows the last good series instead.
  */
-export function uniqueLogs(logs: BlockscoutLog[]): BlockscoutLog[] {
+export function uniqueLogs(logs: FlowLog[]): FlowLog[] {
   const seen = new Map<string, string>();
   const blocks = new Map<string, string>();
   return logs.filter((l) => {
@@ -119,7 +119,7 @@ export function uniqueLogs(logs: BlockscoutLog[]): BlockscoutLog[] {
 }
 
 /** Decode one log into a FlowEvent. Throws on an unknown topic or malformed log. */
-export function decodeFlowLog(log: BlockscoutLog, token: Token): FlowEvent {
+export function decodeFlowLog(log: FlowLog, token: Token): FlowEvent {
   const topics = log.topics.filter((t): t is string => typeof t === 'string') as [Hex, ...Hex[]];
   const { eventName, args } = decodeEventLog({ abi: FLOW_ABI, topics, data: log.data as Hex, strict: true });
   const rule = RULES[eventName];
@@ -187,112 +187,125 @@ export function aggregateWeekly(events: FlowEvent[], meta: { asOf: string; sourc
     .sort((a, b) => a.week.localeCompare(b.week) || a.token.localeCompare(b.token));
 }
 
-interface LogsPage {
-  items: BlockscoutLog[];
-  next: { block_number: number; index: number } | null;
+interface RpcLog {
+  address: string;
+  topics: string[];
+  data: string;
+  blockNumber: string;
+  blockHash: string;
+  blockTimestamp?: string;
+  logIndex: string;
+  transactionHash: string;
 }
 
-/** Total time one load may spend waiting out 429s before it gives up (caller falls back to last good). */
-export const RETRY_BUDGET_MS = 60_000;
-const BACKOFF_MS = [5_000, 15_000, 30_000];
-/** Page fetches in flight at once, per process. */
+/** Window fetches in flight at once, per process. */
 const MAX_CONCURRENT = 4;
 
-let active = 0;
-const queue: (() => void)[] = [];
-async function limited<T>(fn: () => Promise<T>): Promise<T> {
-  if (active >= MAX_CONCURRENT) await new Promise<void>((resolve) => queue.push(resolve));
-  active++;
-  try {
-    return await fn();
-  } finally {
-    active--;
-    queue.shift()?.();
-  }
-}
-
-/** Wait hinted by a 429: retry-after (seconds) or x-ratelimit-reset (ms until reset, as Blockscout sends it). */
-function hintedWaitMs(res: Response): number | null {
-  const retryAfter = Number(res.headers.get('retry-after'));
-  if (retryAfter > 0) return retryAfter * 1000;
-  const reset = Number(res.headers.get('x-ratelimit-reset'));
-  return reset > 0 ? reset : null;
-}
-
-interface Load {
-  deadline: number;
-  calls: number;
-}
-
-async function getPage(url: string, revalidate: number, load: Load): Promise<LogsPage> {
+async function rpc<T>(method: string, params: unknown[], revalidate: number): Promise<T> {
   for (let attempt = 0; ; attempt++) {
-    load.calls++;
-    const res = await limited(() => fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(TIMEOUT_MS) }));
-    if (res.status === 429) {
-      const backoff = BACKOFF_MS[Math.min(attempt, BACKOFF_MS.length - 1)];
-      const wait = Math.min(hintedWaitMs(res) ?? backoff, load.deadline - Date.now());
-      if (wait <= 0) throw new Error(`Blockscout logs: HTTP 429, retry budget spent, for ${url}`);
-      console.warn(`[flowEvents] HTTP 429, retrying in ${Math.round(wait / 1000)}s`);
-      await new Promise((resolve) => setTimeout(resolve, wait));
+    const res = await fetch(LOGS_RPC, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+      next: { revalidate },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (res.status === 429 && attempt < 2) {
+      await new Promise((resolve) => setTimeout(resolve, 5_000 * (attempt + 1)));
       continue;
     }
-    if (!res.ok) throw new Error(`Blockscout logs: HTTP ${res.status} for ${url}`);
-    const body = (await res.json()) as { items?: unknown; next_page_params?: LogsPage['next'] };
-    if (!Array.isArray(body.items)) throw new Error(`Blockscout logs: no items for ${url}`);
-    return { items: body.items as BlockscoutLog[], next: body.next_page_params ?? null };
+    if (!res.ok) throw new Error(`${method}: HTTP ${res.status}`);
+    const body = (await res.json()) as { result?: T; error?: { message?: string } };
+    if (body.error || body.result === undefined || body.result === null) {
+      throw new Error(`${method}: ${body.error?.message ?? 'no result'}`);
+    }
+    return body.result;
   }
 }
 
-/** Every log of one event on one contract. Pages run newest first; a cursor returns logs older than it. */
-async function fetchSeries(address: string, topic: Hex, historyOnly: boolean, load: Load): Promise<BlockscoutLog[]> {
-  const base = `${BLOCKSCOUT_V2}/addresses/${address}/logs?topic=${topic}`;
-  const at = (p: { block_number: number; index: number }) => `${base}&block_number=${p.block_number}&index=${p.index}`;
-  const logs: BlockscoutLog[] = [];
-  // Newer than HISTORY_END_BLOCK: from the head down, hourly.
-  for (let url: string | null = historyOnly ? null : base; url; ) {
-    const page = await getPage(url, LATEST_REVALIDATE_S, load);
-    const fresh = page.items.filter((l) => l.block_number > HISTORY_END_BLOCK);
-    logs.push(...fresh);
-    url = fresh.length === page.items.length && page.next ? at(page.next) : null;
-  }
-  // History: a fixed starting cursor, so every page URL is stable.
-  for (let url: string | null = at({ block_number: HISTORY_END_BLOCK + 1, index: 0 }); url; ) {
-    const page = await getPage(url, HISTORY_REVALIDATE_S, load);
-    logs.push(...page.items);
-    url = page.next ? at(page.next) : null;
-  }
-  // Blockscout's `topic=` matches any topic position; keep only this event's logs.
-  return uniqueLogs(logs.filter((l) => l.topics[0]?.toLowerCase() === topic.toLowerCase()));
+const hex = (n: number) => `0x${n.toString(16)}`;
+
+function toFlowLog(l: RpcLog): FlowLog {
+  // Without a block time the event cannot be put in a week.
+  if (!l.blockTimestamp) throw new Error(`log without blockTimestamp in ${l.transactionHash}`);
+  return {
+    topics: l.topics,
+    data: l.data,
+    block_number: Number(l.blockNumber),
+    block_hash: l.blockHash,
+    block_timestamp: new Date(Number(l.blockTimestamp) * 1000).toISOString(),
+    index: Number(l.logIndex),
+    transaction_hash: l.transactionHash,
+  };
+}
+
+/**
+ * A window start at or before the first block of `monday`. Slots are 12s and some are missed, so
+ * the time estimate runs ahead of the real block; 2% slack covers that and the caller checks it.
+ */
+function startBlock(monday: string): number {
+  const blocks = (Date.parse(`${monday}T00:00:00Z`) - ANCHOR.ms) / 12_000;
+  return Math.floor((ANCHOR.block + blocks - Math.abs(blocks) * 0.02 - WINDOW) / WINDOW) * WINDOW;
 }
 
 export interface FlowEventsLoad {
   events: FlowEvent[];
-  /** Page requests made, retries included */
+  /** Log windows read */
   calls: number;
 }
 
-async function loadFlowEvents(): Promise<FlowEventsLoad> {
-  const load: Load = { deadline: Date.now() + RETRY_BUDGET_MS, calls: 0 };
-  // One sequential chain per (contract, event); `limited` caps pages in flight across all chains.
-  const series = FLOW_CONTRACTS.flatMap((c) =>
-    c.events.map(async (name) =>
-      (await fetchSeries(c.address, topic0(name), c.retired ?? false, load)).map((l) => decodeFlowLog(l, c.token))
-    )
+async function loadFlowEvents(monday: string): Promise<FlowEventsLoad> {
+  const head = Number(await rpc<string>('eth_blockNumber', [], LATEST_REVALIDATE_S));
+  const start = startBlock(monday);
+  const first = await rpc<{ timestamp: string }>('eth_getBlockByNumber', [hex(start), false], FINAL_REVALIDATE_S);
+  if (Number(first.timestamp) * 1000 > Date.parse(`${monday}T00:00:00Z`)) {
+    throw new Error(`block ${start} is after ${monday}, so the first week would be incomplete`);
+  }
+
+  const contracts = FLOW_CONTRACTS.filter((c) => !c.retired);
+  const filter = {
+    address: contracts.map((c) => c.address),
+    topics: [[...new Set(contracts.flatMap((c) => c.events))].map(topic0)],
+  };
+  const starts: number[] = [];
+  for (let b = start; b <= head; b += WINDOW) starts.push(b);
+  const parts: RpcLog[][] = starts.map(() => []);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: MAX_CONCURRENT }, async () => {
+      while (next < starts.length) {
+        const i = next++;
+        const to = starts[i] + WINDOW - 1;
+        const final = to <= head - FINAL_DEPTH;
+        parts[i] = await rpc<RpcLog[]>(
+          'eth_getLogs',
+          [{ ...filter, fromBlock: hex(starts[i]), toBlock: hex(Math.min(to, head)) }],
+          final ? FINAL_REVALIDATE_S : LATEST_REVALIDATE_S
+        );
+      }
+    })
   );
-  const events = (await Promise.all(series)).flat();
-  return { events, calls: load.calls };
+
+  const logs = parts.flat();
+  const events = contracts.flatMap((c) =>
+    uniqueLogs(logs.filter((l) => l.address.toLowerCase() === c.address.toLowerCase()).map(toFlowLog))
+      .map((l) => decodeFlowLog(l, c.token))
+      .filter((e) => e.week >= monday)
+  );
+  return { events, calls: starts.length };
 }
 
-let inflight: Promise<FlowEventsLoad> | null = null;
+const inflight = new Map<string, Promise<FlowEventsLoad>>();
 
 /**
- * Every counted event across the three contracts, full history. Concurrent callers in one
- * process (a build prerenders several routes) share one in-flight load; the memo clears
- * when it settles, so later calls fetch again (through the fetch cache).
+ * Every counted event from `monday` (YYYY-MM-DD, UTC) to now. Concurrent callers in one process
+ * (a build prerenders several routes) share one in-flight load; the memo clears when it settles.
  */
-export function fetchFlowEvents(): Promise<FlowEventsLoad> {
-  inflight ??= loadFlowEvents().finally(() => {
-    inflight = null;
-  });
-  return inflight;
+export function fetchFlowEvents(monday: string): Promise<FlowEventsLoad> {
+  let load = inflight.get(monday);
+  if (!load) {
+    load = loadFlowEvents(monday).finally(() => inflight.delete(monday));
+    inflight.set(monday, load);
+  }
+  return load;
 }

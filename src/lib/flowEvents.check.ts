@@ -1,6 +1,6 @@
 /** Self-check for log decoding and weekly aggregation. No network. Run: npx tsx src/lib/flowEvents.check.ts */
 import assert from 'node:assert/strict';
-import { aggregateWeekly, decodeFlowLog, fetchFlowEvents, HISTORY_END_BLOCK, topic0, uniqueLogs, type BlockscoutLog } from './flowEvents';
+import { aggregateWeekly, decodeFlowLog, fetchFlowEvents, topic0, uniqueLogs, WINDOW, type FlowLog } from './flowEvents';
 import type { FlowEvent } from './types';
 
 // topic0 of our ABI matches the constants in queries/mint_redeem_volume.sql and the legacy selectors.
@@ -12,7 +12,7 @@ assert.equal(topic0('InstantRedemptionOUSG'), '0xf471bbdc6d946fd3498685d6ca86100
 assert.equal(topic0('InstantRedemptionRebasingOUSG'), '0xd3ed0395236352d610099f7cc105ececd13c154191e7df31ebd3ff4d573743f4');
 
 // Real logs from eth.blockscout.com/api/v2/addresses/<InstantManager>/logs (fetched 2026-09-24).
-const ousgSubscription: BlockscoutLog = {
+const ousgSubscription: FlowLog = {
   topics: [
     '0x5c88561b046569d4773b016d48f154d22685738bfb692bb0f8478ec2ef36b79f',
     '0x0000000000000000000000003d85c41e1a24a970a93436bf6379f53317272d6c',
@@ -25,7 +25,7 @@ const ousgSubscription: BlockscoutLog = {
   index: 118,
   transaction_hash: '0xe6de9837e9a26af4c2098fe54853bb39051f14d078505fd1a792bb2d98048878',
 };
-const usdyRedemption: BlockscoutLog = {
+const usdyRedemption: FlowLog = {
   topics: [
     '0x7023b7bcd020761014c9e1590603f4effceabc102cf0b8023c3f2b14db9ffb6e',
     '0x000000000000000000000000db63429afd672b774a1c99b9e8e78229c676c878',
@@ -38,7 +38,7 @@ const usdyRedemption: BlockscoutLog = {
   index: 373,
   transaction_hash: '0xf8d7d4e011a774d261f8efb1c53f9a837e299ccbc8a6e21cc5939fc2f2e3af31',
 };
-const legacyMint: BlockscoutLog = {
+const legacyMint: FlowLog = {
   topics: [
     '0xa7e0c0d5dafad919bcce949a69b87d1e7113191e82bdff004aee60113360e8a1',
     '0x0000000000000000000000007fbe0de6ffa86f4b9528aa27029595429b0c74a9',
@@ -51,7 +51,7 @@ const legacyMint: BlockscoutLog = {
   index: 115,
   transaction_hash: '0x8cd66176f27281fe6de8fc5eb64a6b0613a062e4df656862a338ab3504747b86',
 };
-const legacyRebasingRedeem: BlockscoutLog = {
+const legacyRebasingRedeem: FlowLog = {
   topics: [
     '0xd3ed0395236352d610099f7cc105ececd13c154191e7df31ebd3ff4d573743f4',
     '0x0000000000000000000000007fbe0de6ffa86f4b9528aa27029595429b0c74a9',
@@ -150,32 +150,65 @@ assert.throws(
   /two blocks/
 );
 
-// The normal fetch path, with synthetic pages: page 2 repeats the last log of page 1.
-async function overlappingPages(repeat: BlockscoutLog) {
-  const recent = { ...ousgSubscription, block_number: HISTORY_END_BLOCK + 10 };
-  const next = { block_number: recent.block_number, index: recent.index };
+// The normal fetch path against a synthetic node. `extra` edits the logs each window returns.
+const MONDAY = '2026-12-14';
+const HEAD = 26_690_000;
+const mondayS = Date.parse(`${MONDAY}T00:00:00Z`) / 1000;
+type Rpc = { method: string; params: [{ fromBlock: string; toBlock: string }] };
+async function read(opts: { startsLate?: boolean; noTime?: boolean; error?: boolean; copies?: { data: string }[] } = {}) {
+  const ranges: [number, number][] = [];
+  const target = 26_650_005;
+  const log = (seconds: number, index: number, data = ousgSubscription.data) => ({
+    address: '0x93358DB73B6CD4B98D89C8F5F230E81A95C2643A'.toLowerCase(),
+    topics: ousgSubscription.topics.filter((t) => t !== null),
+    data,
+    blockNumber: `0x${target.toString(16)}`,
+    blockHash: '0xaa',
+    ...(opts.noTime ? {} : { blockTimestamp: `0x${seconds.toString(16)}` }),
+    logIndex: `0x${index.toString(16)}`,
+    transactionHash: `0x${(seconds % 97).toString(16)}`,
+  });
   const real = globalThis.fetch;
-  globalThis.fetch = (async (input: string | URL | Request) => {
-    const url = new URL(String(input));
-    const ours = url.searchParams.get('topic') === topic0('Subscription') && url.pathname.includes('0x93358db7');
-    const cursor = url.searchParams.get('block_number');
-    if (!ours || cursor === String(HISTORY_END_BLOCK + 1)) return Response.json({ items: [], next_page_params: null });
-    return cursor === null
-      ? Response.json({ items: [{ ...recent, index: 119 }, recent], next_page_params: next })
-      : Response.json({ items: [{ ...recent, ...repeat }], next_page_params: null });
+  globalThis.fetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+    const { method, params } = JSON.parse(String(init?.body)) as Rpc;
+    if (method === 'eth_blockNumber') return Response.json({ result: `0x${HEAD.toString(16)}` });
+    if (method === 'eth_getBlockByNumber') {
+      return Response.json({ result: { timestamp: `0x${(mondayS + (opts.startsLate ? 12 : -12)).toString(16)}` } });
+    }
+    if (opts.error) return Response.json({ error: { message: 'range too large' } });
+    const [from, to] = [Number(params[0].fromBlock), Number(params[0].toBlock)];
+    ranges.push([from, to]);
+    if (target < from || target > to) return Response.json({ result: [] });
+    const copies = (opts.copies ?? [{ data: ousgSubscription.data }]).map((c) => log(mondayS, 1, c.data));
+    // One event a second before the week starts, then the week's own events.
+    return Response.json({ result: [log(mondayS - 1, 0), ...copies, log(mondayS + 60, 2)] });
   }) as typeof fetch;
   try {
-    return aggregateWeekly((await fetchFlowEvents()).events, meta);
+    return { events: (await fetchFlowEvents(MONDAY)).events, ranges };
   } finally {
     globalThis.fetch = real;
   }
 }
 
 async function checkFetchPath() {
-  const same = { block_number: HISTORY_END_BLOCK + 10 } as BlockscoutLog;
-  const [row] = await overlappingPages(same);
-  assert.deepEqual([row.mintCount, row.mintVolumeUsd, row.uniqueMinters], [2, 10000, 1]);
-  await assert.rejects(overlappingPages({ ...same, data: usdyRedemption.data }), /conflicting copies/);
+  const { events, ranges } = await read();
+  assert.equal(events.length, 2); // the event before Monday is left out
+  assert.ok(events.every((e) => e.week === MONDAY && e.token === 'OUSG'));
+  // Windows touch, never overlap, and end at the head.
+  const sorted = [...ranges].sort((a, b) => a[0] - b[0]);
+  sorted.forEach(([from, to], i) => {
+    assert.equal(from % WINDOW, 0);
+    if (i > 0) assert.equal(from, sorted[i - 1][1] + 1);
+    assert.ok(to - from < WINDOW);
+  });
+  assert.equal(sorted[sorted.length - 1][1], HEAD);
+
+  const data = ousgSubscription.data;
+  assert.equal((await read({ copies: [{ data }, { data }] })).events.length, 2);
+  await assert.rejects(read({ copies: [{ data }, { data: usdyRedemption.data }] }), /conflicting copies/);
+  await assert.rejects(read({ startsLate: true }), /would be incomplete/);
+  await assert.rejects(read({ noTime: true }), /without blockTimestamp/);
+  await assert.rejects(read({ error: true }), /range too large/);
   console.log(`flowEvents check ok (${rows.length} rows)`);
 }
 checkFetchPath().catch((err) => {

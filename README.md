@@ -30,7 +30,7 @@ From the dated snapshot in `src/data/issuance.json` (event logs read 2026-10-24,
 
 ## How it works
 
-- **Ondo flows (`/`, `/flows`).** `src/lib/flowEvents.ts` pages the InstantManager logs from Blockscout's keyless v2 API, decodes them with viem and groups them by Monday-UTC week. It reads three contracts: the current OUSG manager, the legacy OUSG manager (Apr 2024 to Apr 2025) and the USDY manager. Log pages older than a fixed block cache for a week. Newer pages refresh hourly. `queries/mint_redeem_volume.sql` holds the same definition in Dune SQL as a written reference.
+- **Ondo flows (`/`, `/flows`).** `src/lib/flowEvents.ts` reads the InstantManager logs from a keyless public node, decodes them with viem and groups them by Monday-UTC week. It reads three contracts: the current OUSG manager, the legacy OUSG manager (Apr 2024 to Apr 2025) and the USDY manager. Weeks that had closed at the last snapshot come from `src/data/last-good.json`; later weeks are read live and refresh hourly. `queries/mint_redeem_volume.sql` holds the same definition in Dune SQL as a written reference.
 - **Home page pillars.** `src/lib/chainSupply.ts` reads total supply on 13 chains and prices it with the Ethereum `OndoOracle`. `src/lib/topHolders.ts` reads Ethereum holders from Blockscout and Stellar USDY holders from stellar.expert. `src/lib/benchmark.ts` reads BUIDL from DefiLlama's stablecoin series and the Ondo row from the on-chain total; Superstate and OpenEden TVL have no free live source and stay labeled snapshots. When a source fails, each getter returns its last good rows from `src/data/last-good.json`, labeled **last good** with the date of the original read. A row with no stored value is left out. `scripts/snapshot-last-good.ts` refreshes that file from the live sources; `scripts/verify-supply.ts` compares the supply reads with independent explorers.
 - **Stablecoin flows (`/issuance`, `/summary`).** `scripts/backfill-issuance.mjs` reads `eth_getLogs` from Tenderly's public mainnet gateway in 100,000-block windows. `scripts/backfill-context.mjs` adds DefiLlama supply by chain and the FRED `DFEDTARU` rate. Both scripts write `src/data/*.json`. The pages read these snapshots through `src/lib/issuance.ts`, not on each request.
 - `/api/metrics` returns the same data as JSON.
@@ -79,13 +79,13 @@ docs/             Methodology, contract research, decisions and the study guide
 
 - [docs/METHODOLOGY.md](docs/METHODOLOGY.md): how each number is sourced, computed and labeled, pillar by pillar.
 - [docs/CONTRACT_RESEARCH.md](docs/CONTRACT_RESEARCH.md): Ondo contract addresses, event schemas and why Ondo Nexus has no contracts of its own.
-- [docs/DECISIONS.md](docs/DECISIONS.md): architecture decision records, from Dune to Blockscout logs to precomputed snapshots.
+- [docs/DECISIONS.md](docs/DECISIONS.md): architecture decision records, from Dune to event logs to precomputed snapshots.
 - [docs/BLOCKERS.md](docs/BLOCKERS.md): open blockers and how past ones were resolved.
 - [docs/textbook/index.html](docs/textbook/index.html): a printable study guide to the stablecoin flows tracker, built from the same snapshots.
 
 ## Sources
 
-- **Ondo flows.** InstantManager event logs from [Blockscout](https://eth.blockscout.com) (v2 API, keyless), read at render time and cached for one hour. Full history from Apr 2024 (OUSG) and Dec 2025 (USDY).
+- **Ondo flows.** InstantManager event logs from a [public Ethereum node](https://ethereum.reth.rs/rpc) (keyless), read at render time and cached for one hour, on top of a stored series of closed weeks. Full history from Apr 2024 (OUSG) and Dec 2025 (USDY).
 - **Chain supply and price.** public RPCs and chain APIs on 13 chains, priced with `OndoOracle` on Ethereum. The per-chain table is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 - **Holders.** Blockscout token holders API for Ethereum (OUSG, USDY) and the stellar.expert asset holders API for Stellar USDY.
 - **Benchmark.** [DefiLlama](https://defillama.com) TVL per product, plus redemption terms quoted from each issuer's docs.
