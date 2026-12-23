@@ -12,19 +12,19 @@
     "card:usdc-share:fresh": "tsx scripts/usdc-share-card.ts --refresh"
   },
   "dependencies": {
-    "next": "^16.5.1",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.3",
-    "viem": "^2.58.13"
+    "viem": "^2.58.14"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
-    "eslint-config-next": "^16.5.1",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.16",
