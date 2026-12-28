@@ -19,7 +19,7 @@ interface Props {
   compact?: boolean;
 }
 
-const PAD = { l: 42, r: 54, t: 22, b: 18 };
+const PAD = { l: 53, r: 58, t: 22, b: 18 };
 
 const ms = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 
@@ -33,7 +33,7 @@ export function NetShareMultiples({ panels, episodes, cuts, tailWeeks, start, en
   const years = [2023, 2024, 2025, 2026].filter((y) => ms(`${y}-01-01`) >= x0 && ms(`${y}-01-01`) <= x1);
 
   return (
-    <div className={`grid gap-x-4 gap-y-1 ${compact ? 'grid-cols-3' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
+    <div className={`grid gap-x-4 gap-y-1 ${compact ? 'grid-cols-1 sm:grid-cols-2 print:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
       {panels.map(({ asset, points }) => {
         const defined = points;
         const hi = Math.max(0, ...points.map((p) => p.value));
@@ -44,7 +44,7 @@ export function NetShareMultiples({ panels, episodes, cuts, tailWeeks, start, en
         const last = defined[defined.length - 1];
         return (
           <figure key={asset.id} className="m-0">
-            <svg viewBox={`0 0 ${W} ${H}`} role="img" className="h-auto w-full" aria-label={`${asset.id} cumulative net issuance`}>
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" className="h-auto w-full" aria-label={`${asset.id} cumulative net issuance, ending at ${last ? formatUsdCompact(last.value) : "unknown"}`}>
               <text x={PAD.l} y={12} fontSize="12" fontWeight="600" fill="var(--ink)">
                 {asset.id}
                 <tspan fontWeight="400" fill="var(--mute)"> {asset.issuer}</tspan>
@@ -58,7 +58,7 @@ export function NetShareMultiples({ panels, episodes, cuts, tailWeeks, start, en
                 <g key={v}>
                   <line x1={PAD.l} x2={W - PAD.r} y1={Y(v)} y2={Y(v)} stroke={v === 0 ? 'var(--mute)' : 'var(--hairline)'} strokeWidth={v === 0 ? 0.75 : 0.5} />
                   {v === 0 && (Math.abs(Y(0) - Y(lo)) < 11 || Math.abs(Y(0) - Y(hi)) < 11) ? null : (
-                  <text x={PAD.l - 4} y={Y(v) + 3} fontSize="9" textAnchor="end" fill="var(--mute)" fontFamily="var(--font-geist-mono), monospace">
+                  <text x={PAD.l - 4} y={Y(v) + 3} fontSize={compact ? 10 : 11} textAnchor="end" fill="var(--mute)" fontFamily="var(--font-geist-mono), monospace">
                     {v === 0 ? '0' : formatUsdCompact(v)}
                   </text>
                   )}
@@ -68,7 +68,7 @@ export function NetShareMultiples({ panels, episodes, cuts, tailWeeks, start, en
                 <line key={c} x1={X(c)} x2={X(c)} y1={PAD.t} y2={H - PAD.b} stroke="var(--link)" strokeWidth={0.75} opacity={0.55} />
               ))}
               {years.map((y) => (
-                <text key={y} x={X(`${y}-01-01`)} y={H - 5} fontSize="9" fill="var(--mute)" fontFamily="var(--font-geist-mono), monospace">
+                <text key={y} x={X(`${y}-01-01`)} y={H - 5} fontSize={compact ? 10 : 11} fill="var(--mute)" fontFamily="var(--font-geist-mono), monospace">
                   {y}
                 </text>
               ))}

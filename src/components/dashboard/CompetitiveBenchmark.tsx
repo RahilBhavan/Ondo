@@ -2,16 +2,16 @@
 
 import type { CompetitorMetric } from '@/lib/types';
 import { DataSourceBadge } from '@/components/ui/DataSourceBadge';
-import { formatUsdCompact, formatDate } from '@/lib/format';
+import { formatUsdCompact } from '@/lib/format';
 
 interface CompetitiveBenchmarkProps {
   data: CompetitorMetric[];
 }
 
 export function CompetitiveBenchmark({ data }: CompetitiveBenchmarkProps) {
-  const sorted = [...data].sort((a, b) => b.tvlUsd - a.tvlUsd);
-  const maxTvl = sorted[0]?.tvlUsd ?? 1;
-  const asOf = data.reduce((latest, r) => (r.asOf > latest ? r.asOf : latest), '') || new Date().toISOString();
+  const comparable = data.length > 1 && new Set(data.map(r => r.asOf.slice(0,10))).size === 1 && data.every(r => r.dataSource !== 'estimated');
+  const sorted = [...data].sort((a,b) => comparable ? b.tvlUsd-a.tvlUsd : a.protocolName.localeCompare(b.protocolName));
+  const maxTvl = Math.max(1,...data.map(r=>r.tvlUsd));
   // withOnchainOndo (src/lib/benchmark.ts) replaces the DefiLlama source on the Ondo row.
   const ondoOnchain = data.some((r) => r.protocol === 'nexus' && !r.source.includes('defillama.com'));
 
@@ -23,12 +23,12 @@ export function CompetitiveBenchmark({ data }: CompetitiveBenchmarkProps) {
             Competitive benchmark
           </h3>
           <p className="text-sm text-[color:var(--mute)] mt-1">
-            Tokenized Treasury protocols
+            {comparable ? 'Same-day observations' : 'Different observation dates. Listed alphabetically. Compare definitions before comparing amounts.'}
           </p>
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Product balances and dates">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-[color:var(--hairline)]">
@@ -57,12 +57,12 @@ export function CompetitiveBenchmark({ data }: CompetitiveBenchmarkProps) {
                   </td>
                   <td className="py-3 pr-4 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <div className="w-16 h-1.5 bg-[var(--hairline)] rounded-full overflow-hidden">
+                      {comparable && <div className="w-16 h-1.5 bg-[var(--hairline)] rounded-full overflow-hidden">
                         <div
                           className="h-full rounded-full bg-[var(--link)]"
                           style={{ width: `${barWidth}%`, opacity: isNexus ? 1 : 0.5 }}
                         />
-                      </div>
+                      </div>}
                       <span className="font-mono text-[13px] tabular-nums text-[color:var(--ink)] w-16 text-right">
                         {isCached ? '~' : ''}{formatUsdCompact(row.tvlUsd)}
                       </span>
@@ -90,7 +90,7 @@ export function CompetitiveBenchmark({ data }: CompetitiveBenchmarkProps) {
         {ondoOnchain
           ? 'Ondo TVL is on-chain supply × oracle price, same as Total TVL; others from DefiLlama'
           : 'TVL from DefiLlama'}{' '}
-        as of {formatDate(asOf)}. Chain counts and redemption terms link to the issuer&apos;s docs.
+        with dates shown on each row. Chain counts and redemption terms link to the issuer&apos;s docs.
       </p>
     </div>
   );

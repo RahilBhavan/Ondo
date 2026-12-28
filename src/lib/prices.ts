@@ -26,8 +26,9 @@ export interface TokenPrices {
 
 let cached: { data: TokenPrices; timestamp: number } | null = null;
 
-export async function getTokenPrices(): Promise<TokenPrices> {
+async function readPrices(): Promise<TokenPrices> {
   if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) return cached.data;
+  if (process.env.ONDO_DIAGNOSTICS==='1') console.info('[prices] oracle request', {worker:process.pid,at:new Date().toISOString()});
   const client = createPublicClient({ chain: mainnet, transport: http(ETHEREUM_RPC, { timeout: 8_000, retryCount: 0 }) });
   const read = (token: `0x${string}`) =>
     client.readContract({ address: ONDO_ORACLE, abi, functionName: 'getAssetPrice', args: [token] });
@@ -38,6 +39,14 @@ export async function getTokenPrices(): Promise<TokenPrices> {
     asOf: new Date().toISOString(),
     source: `https://etherscan.io/address/${ONDO_ORACLE}#readContract`,
   };
+  if (![data.OUSG, data.USDY].every(p => Number.isFinite(p) && p > 0)) throw new Error('Invalid oracle price');
   cached = { data, timestamp: Date.now() };
   return data;
 }
+
+/** Share concurrent calls only. Rejections must never poison the next read. */
+export function singleFlight<T>(load: () => Promise<T>) {
+  let pending: Promise<T> | undefined;
+  return () => pending ??= load().finally(() => { pending = undefined; });
+}
+export const getTokenPrices = singleFlight(readPrices);

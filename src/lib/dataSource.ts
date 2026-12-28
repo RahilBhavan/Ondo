@@ -2,8 +2,9 @@ import type { DataSource, Sourced } from './types';
 
 /** One badge for many rows: live if all live, cached if all cached, else estimated. */
 export function combinedSource(rows: Sourced[]): DataSource {
-  if (rows.length > 0 && rows.every((r) => r.dataSource === 'live')) return 'live';
-  if (rows.every((r) => r.dataSource === 'cached')) return 'cached';
+  if (!rows.length) return 'unavailable';
+  if (rows.every(r=>r.dataSource===rows[0].dataSource)) return rows[0].dataSource;
+  if (rows.some(r=>r.dataSource==='partial'||r.dataSource==='unavailable')) return 'partial';
   return 'estimated';
 }
 

@@ -1,7 +1,7 @@
 <!--ch|5|Measuring flows without fooling yourself|Gross vs net, double counting, standard deviations and windows-->
 <div class="keep"><h4>Leave with</h4><ul>
 <li>Gross flow is plumbing traffic. Net issuance is growth. The "$1 trillion" is gross.</li>
-<li>Logs can double count (cross-chain moves) and miss (other chains). The study fixes both on purpose.</li>
+<li>Logs can double count (cross-chain moves) and miss (other chains). The study separates bridge events and compares reported balances across chains.</li>
 <li>A "standard deviation" puts a small fund and a huge stablecoin on one axis. Two episodes still prove nothing.</li>
 </ul></div>
 
@@ -10,18 +10,18 @@
 </div>
 {{fig:grossnet}}
 <div class="body">
-<p>A market maker mints $100 on Monday and burns $100 on Wednesday. Gross activity is $200. Net new money is zero. Large stablecoins have a lot of this round-tripping, which is why <strong>{{v:usdcShare}} of the {{v:gross}} gross total is USDC</strong> even though USDC's net on Ethereum is {{net:USDC}}.</p>
+<p>A market maker mints $100 on Monday and burns $100 on Wednesday. Gross activity is $200. Net new money is zero. In the observed data, trader identities are unknown. <strong>{{v:usdcShare}} of the {{v:gross}} gross total is USDC</strong> even though USDC's net on Ethereum is {{net:USDC}}.</p>
 <p>When you say the headline number, say what it is: "gross mints and redemptions on Ethereum." It is a true statement about how much passed through the issuers' windows. It is not a statement about how much money entered crypto.</p>
 
 <h3>Double counting: the cross-chain trap</h3>
 </div>
 {{fig:cctp}}
 <div class="body">
-<p>Moving USDC from Ethereum to another chain burns it on Ethereum and mints it on the other. An Ethereum-only count would call that a redemption. The tracker finds mints and burns by Circle's cross-chain minter contracts and sets them aside ({{v:cctp}} in total). They are real events but they are not issuance.</p>
+<p>Moving USDC from Ethereum to another chain burns it on Ethereum and mints it on the other. An Ethereum-only count would call that a redemption. The tracker finds mints and burns by Circle's cross-chain minter contracts and sets them aside ({{v:cctp}} in total). They change chain-level supply without creating new global supply.</p>
 
 <h3>Under-counting: the missing chains</h3>
-<p>A log-based net for USDT on Ethereum would show almost only mints, because Tether redeems rarely on Ethereum, and it would miss Tron entirely. So for USDC, USDT and PYUSD the rate study uses the <strong>change in circulating supply on all chains</strong> from DefiLlama. For BUIDL, OUSG and USDY, which are issued on Ethereum, it uses Ethereum mints minus redemptions.</p>
-<p>That is two data sources inside one comparison. Say so when asked. The reconciliation check (16% for USDC, 5% for PYUSD) is the evidence that they agree where they overlap.</p>
+<p>Ethereum logs omit Tron activity. So for USDC, USDT and PYUSD the rate study uses the <strong>change in circulating supply across reporting chains</strong> from DefiLlama. For BUIDL, OUSG and USDY, which are issued on Ethereum, it uses Ethereum mints minus redemptions.</p>
+<p>Compare like with like. For USDT, subtracting $694.73M in balance destruction from $56.70B of Issue less Redeem matches the $56.01B increase in contract supply. DefiLlama’s Ethereum circulating estimate grew by $45.26B. The $10.74B difference remains unexplained. See <code>public/research/source/usdt-bridge.csv</code>.</p>
 
 <h3>Standard deviations: putting assets on one axis</h3>
 <p>USDC changes by billions a week. OUSG changes by millions. A chart in dollars would show only USDC. Instead, for each asset we take its own average weekly net issuance over the whole sample, and its own <strong>standard deviation</strong> (a typical size of deviation from that average). Then:</p>
@@ -50,7 +50,7 @@
 
 <div class="check"><h3>Check yourself</h3>
 <details><summary>State the headline number in one honest sentence.</summary><p>"{{v:gross}} of gross mints and redemptions on Ethereum across five issuers, {{v:usdcShare}} of it USDC, with a separate net-issuance study around two Fed easing episodes."</p></details>
-<details><summary>Why does USDC show a negative net on Ethereum when its supply grew overall?</summary><p>Much of the growth was minted on other chains, and some Ethereum supply moved there. Ethereum logs alone see a part of the story. The supply data cover all chains.</p></details>
+<details><summary>Why does the USDC result change sign?</summary><p>The Ethereum events give +$6.74B including Circle’s bridge and −$23.68B excluding it. The $30.42B difference is bridge mints less bridge burns. Aggregate records cannot identify which holders moved tokens.</p></details>
 <details><summary>Compute a z-score: an asset averages +$10M a week with a standard deviation of $20M. In a window it averages +$30M.</summary><p>z = (30 − 10) ÷ 20 = +1.0, one typical deviation above its normal week.</p></details>
 <details><summary>Give three reasons two easing episodes cannot prove that rate cuts move flows.</summary><p>Only two observations; other events in the same windows; markets price cuts early so the baseline is contaminated; weekly data are autocorrelated. Any three.</p></details>
 <details><summary>Why is CCTP excluded from issuance but kept in the data?</summary><p>It is real on-chain activity, but it moves existing money between chains. Keeping it separately lets a reader see the amount removed.</p></details>

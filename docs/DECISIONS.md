@@ -204,3 +204,13 @@ Why the dashboard is built the way it is: each record gives the context, the dec
   - Two nodes (this one and PublicNode) returned the same number of logs, 206, for the newest 10,000 blocks
   - Top holders are not fixed: Blockscout (403) and stellar.expert (402) both refuse, so they stay on their
     October 26 values. A node cannot list holders
+
+## ADR-012 · Research release and operational observations
+
+28 December 2026 · local candidate
+
+Keep the historical issuance study separate from the operational dashboard. The website, A4 memo and evidence files share a content identifier. The Python audit recomputes weekly series independently of TypeScript. Cross-check all weeks and the signs of USDC and the five-asset sensitivity. Preserve original event buckets and expose the exact block comparison separately.
+
+Use a single finalized cutoff for future captures. A failed collector must leave the prior version untouched. Save receipts privately and reject malformed ranges, duplicates with conflicting values and gaps in required observations. Review a candidate before adopting it. This supersedes the direct per-asset refresh workflow in ADR-009.
+
+A source read can precede rendering. Report both times where available. Home, flows and metrics render on request with dated source caches. Use one observation identifier for equivalent inputs. Withhold monitored totals, shares and the Ondo comparison when coverage is incomplete. Retain explicit dates on saved weeks. The historical study does not need holder addresses.

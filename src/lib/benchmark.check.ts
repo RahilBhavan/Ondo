@@ -57,7 +57,7 @@ const mixedOndo = withOnchainOndo([rwa, live], partial)[0];
 assert.equal(mixedOndo.dataSource, 'estimated');
 assert.equal(mixedOndo.asOf, '2026-01-01T00:00:00Z');
 assert.equal(mixedOndo.tvlUsd, chainTotal);
-assert.equal(withOnchainOndo([rwa], [])[0], rwa);
+assert.deepEqual(withOnchainOndo([rwa], []), []);
 
 // Stablecoin series: last point wins; a bad shape throws so the caller falls back.
 assert.equal(latestStablecoinUsd([{ totalCirculatingUSD: { peggedUSD: 1 } }, { totalCirculatingUSD: { peggedUSD: 2_165_301_032.01 } }]), 2_165_301_032.01);

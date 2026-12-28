@@ -4,6 +4,9 @@
  */
 import assert from 'node:assert/strict';
 import issuance from '../data/issuance.json';
+import blocks from '../../public/research/source/blocks.json';
+import rates from '../data/rates.json';
+import { readFileSync } from 'node:fs';
 import supply from '../data/supply-by-chain.json';
 import { episodeResults, episodes, grossIssuerVolume, issuanceSummary, supplyTotalAt, totals, zDuring } from './issuance';
 
@@ -17,22 +20,50 @@ assert.ok(t.get('USDY')!.mint >= 174e6 && t.get('USDY')!.mint < 260e6, `USDY min
 // 2. The 300 trillion PYUSD mistake is excluded, PYUSD volume is the size of its supply history.
 assert.ok(t.get('PYUSD')!.mint < 100 * B, 'PYUSD outlier leaked in');
 
-// 3. Ethereum mints less burns (CCTP included) tracks DefiLlama's Ethereum supply change, within 25% for USDC and PYUSD.
-const rows = issuance.rows as Array<{ asset: string; mintUsd: number; redeemUsd: number }>;
-const eth = (asset: 'USDC' | 'USDT' | 'PYUSD') => {
-  const w = supply.rows.filter((r) => r.asset === asset && r.chain === 'Ethereum');
-  const first = w.find((r) => r.supplyUsd > 0)!;
-  return w[w.length - 1].supplyUsd - first.supplyUsd;
-};
-for (const a of ['USDC', 'PYUSD'] as const) {
-  const logNet = rows.filter((r) => r.asset === a).reduce((s, r) => s + r.mintUsd - r.redeemUsd, 0);
-  const diff = Math.abs(logNet - eth(a)) / Math.abs(eth(a));
-  console.log(a, 'log net', (logNet / B).toFixed(2), 'DefiLlama Ethereum change', (eth(a) / B).toFixed(2), `diff ${(diff * 100).toFixed(0)}%`);
-  assert.ok(diff < 0.25, `${a} logs and supply disagree by ${diff}`);
+// 3. Pin the release as a unit. A partial refresh must not inherit the historical memo.
+for (const file of ['issuance', 'rates', 'supply-by-chain']) {
+  assert.ok(readFileSync(`src/data/${file}.json`).equals(readFileSync(`public/research/source/${file}.json`)), file);
 }
-// USDT: Tether destroys and re-issues outside the Issue/Redeem path (e.g. blacklisted funds), so only the sign and order of magnitude.
-const usdtLog = rows.filter((r) => r.asset === 'USDT').reduce((s, r) => s + r.mintUsd - r.redeemUsd, 0);
-assert.ok(usdtLog > 0.5 * eth('USDT') && usdtLog < 1.5 * eth('USDT'), 'USDT logs and supply disagree');
+assert.equal(issuance.asOf.slice(0,10), '2026-10-25');
+assert.equal(rates.asOf.slice(0,10), '2026-10-24');
+assert.equal(supply.asOf.slice(0,10), '2026-10-24');
+assert.equal(issuanceSummary().lastWeek,'2026-10-12');
+assert.equal(grossIssuerVolume(), 1016849520286);
+assert.equal(issuanceSummary().cctpBridgedUsd,192139495303);
+const rows = issuance.rows;
+// Contract balances include bridges. Allow at most $1 rounding per weekly mint/burn pair.
+const end = blocks['2026-10-19'];
+for (const a of ['USDC','PYUSD'] as const) {
+  const start = a === 'USDC' ? '2023-01-02' : '2023-08-14';
+  const opening = a === 'USDC' ? blocks['2023-01-02'].estimatedSupply.USDC : blocks['2023-08-14'].estimatedSupply.PYUSD;
+  const selected = rows.filter(r => r.asset === a && r.week >= start && r.week < '2026-10-19');
+  const logs = selected.reduce((s,r) => s+r.mintUsd-r.redeemUsd,0);
+  const error = logs - (end.estimatedSupply[a]-opening)/1e6;
+  assert.ok(selected.length && Math.abs(error) <= selected.length, a);
+  const balance = (week:string) => supply.rows.find(r => r.asset===a && r.chain==='Ethereum' && r.week===week)!.supplyUsd;
+  const exactOpen = a === 'USDC' ? blocks['2023-01-02'].exactSupply.USDC : blocks['2023-08-14'].exactSupply.PYUSD;
+  const gap = (end.exactSupply[a]-exactOpen)/1e6 - (balance('2026-10-19')-balance(start));
+  assert.equal(Math.round(gap), a==='USDC' ? -514837401 : 21285172);
+  console.log(a, 'logs minus contract USD',error.toFixed(2),'unexplained contract minus circulating USD',gap.toFixed(2));
+}
+// Frozen Issue / Redeem events, contract supply and circulating estimates have distinct definitions.
+const usdtRows = rows.filter(r=>r.asset==='USDT' && r.week>='2023-01-02' && r.week<'2026-10-19');
+const usdtLog = usdtRows.reduce((sum,r)=>sum+r.mintUsd-r.redeemUsd,0);
+assert.equal(usdtRows.at(-1)?.week,'2026-08-17');
+assert.equal(usdtLog,56_700_000_000);
+const eth = (week:string)=>supply.rows.find(r=>r.asset==='USDT' && r.chain==='Ethereum' && r.week===week)!.supplyUsd;
+const circulating = eth('2026-10-19')-eth('2023-01-02');
+assert.equal(circulating,45_260_816_611);
+const release = JSON.parse(readFileSync('public/research/release.json','utf8'));
+assert.equal(Number(release.usdt.issueLessRedeemUsd),usdtLog);
+assert.equal(Number(release.usdt.circulatingChangeUsd),circulating);
+assert.equal(Math.round(Number(release.usdt.contractChangeUsd)),56_005_266_534);
+assert.equal(Math.round(Number(release.usdt.contractLessCirculatingUsd)),10_744_449_923);
+assert.equal(release.net,totals().reduce((sum,r)=>sum+r.net,0));
+assert.equal(release.netExUsdt,release.net-usdtLog);
+assert.equal(release.adjustedUsdc,t.get('USDC')!.net);
+assert.equal(release.rawUsdc,6_740_344_262);
+assert.deepEqual(release.julyMillions,[524,389,961]);
 
 // 4. Global supply total matches DefiLlama's headline (USDC about $72.6B on 2026-10-17).
 assert.ok(supplyTotalAt('USDC', '2026-10-12') > 70 * B && supplyTotalAt('USDC', '2026-10-12') < 76 * B);

@@ -33,7 +33,7 @@ export function MetricCard({ label, value, subValue, dataSource, asOf, trend }: 
 
   return (
     <div className="rounded-[8px] border border-[color:var(--hairline)] bg-[var(--canvas)] p-5 shadow-[var(--elevation)]">
-      <div className="flex items-center justify-between mb-2">
+      <div className="flex flex-wrap gap-1 items-center justify-between mb-2">
         <span className="text-sm text-[color:var(--mute)]">{label}</span>
         <DataSourceBadge source={dataSource} asOf={asOf} />
       </div>

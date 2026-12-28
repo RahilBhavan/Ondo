@@ -34,7 +34,8 @@ export function EpisodeDumbbell({ assets, episodes, results, limit, preWeeks, co
   const ticks = [-limit, -limit / 2, 0, limit / 2, limit];
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" className="h-auto w-full" aria-label="Mean weekly net issuance before and during each Fed easing episode, by asset, in standard deviations">
+    <div role="region" aria-label="Easing episodes, scroll for all values" tabIndex={0} className="overflow-x-auto print:overflow-visible">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" className="h-auto w-full min-w-[680px] print:min-w-0" aria-label="Mean weekly net issuance before and during each Fed easing episode, by asset, in standard deviations">
       <g fontSize="9" fill="var(--mute)">
         <circle cx={L + 4} cy={7} r={3.2} fill="var(--canvas)" stroke="var(--ink)" strokeWidth={1.25} />
         <text x={L + 12} y={10}>{preWeeks} weeks before the first cut</text>
@@ -92,5 +93,12 @@ export function EpisodeDumbbell({ assets, episodes, results, limit, preWeeks, co
         );
       })}
     </svg>
+    <details className="text-sm print:hidden">
+      <summary className="cursor-pointer py-2">Weekly averages in dollars</summary>
+      <table className="w-full text-left"><thead><tr><th>Asset</th><th>Year</th><th>Before</th><th>During</th></tr></thead>
+        <tbody>{results.map(r => <tr key={r.asset+r.episode.firstCut}><th scope="row">{r.asset}</th><td>{r.episode.firstCut.slice(0,4)}</td><td>{money(r.preUsd)}</td><td>{money(r.duringUsd)}</td></tr>)}</tbody>
+      </table>
+    </details>
+    </div>
   );
 }

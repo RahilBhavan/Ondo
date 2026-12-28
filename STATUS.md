@@ -1,5 +1,5 @@
 # Nexus Dashboard — Current Status
-Last updated: 2026-10-24
+Last updated: 2026-12-28
 
 ## Phase
 [x] Phase 0 — Contract Research
@@ -7,7 +7,7 @@ Last updated: 2026-10-24
 [x] Phase 2 — Frontend Build (home, /flows)
 [x] Home page on real data, Phases 0-5 of #30 (merged)
 [x] Stablecoin flows tracker: USDC, USDT, PYUSD, BUIDL + OUSG, USDY (ADR-009), `/issuance` and `/summary`
-[x] Study textbook for the outreach (`docs/textbook/index.html`, rebuilt from the data snapshots)
+[x] Study textbook (`docs/textbook/index.html`, rebuilt from the data snapshots)
 [x] Deployed to Vercel (ondo-nexus.vercel.app, personal scope)
 [x] Benchmark: BUIDL live from DefiLlama's stablecoin series (#54); USTB and TBILL stay labeled snapshots (no free source)
 [x] Stablecoin snapshots rerun 2026-10-24
@@ -16,11 +16,12 @@ Last updated: 2026-10-24
 - `/` — home: KPIs, top holders, chain breakdown, heatmap, 12-week flows, benchmark
 - `/flows` — full weekly mint/redeem history
 - `/issuance` — six assets: mints and redemptions, cumulative net issuance, Fed-cut comparison, chains, news events
+- `/research/index.html` — frozen USDC and six-asset study
 - `/summary` — one A4 page with two charts (print to PDF from the browser)
 - `/api/metrics` — JSON of the same data the home page renders, plus `issuance`
 
 ## Sources (ADR-007, ADR-008)
-- Weekly flows + 4-week KPIs: InstantManager event logs from Blockscout, refreshed hourly (ADR-008)
+- Weekly flows + 4-week KPIs: InstantManager event logs from a public Ethereum node, refreshed hourly
 - Total TVL, chain breakdown, heatmap: on-chain supply on 13 chains × OndoOracle price
 - Top holders: Blockscout for Ethereum, stellar.expert for Stellar USDY
 - Benchmark: BUIDL from DefiLlama's stablecoin series (circulating supply); Ondo row is the on-chain total; USTB and TBILL are the 2026-09-24 snapshot (DefiLlama's `/tvl` and `/protocol` return nothing for these RWA slugs; needs its keyed RWA API)

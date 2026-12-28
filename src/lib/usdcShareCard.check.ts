@@ -1,13 +1,14 @@
 /**
  * Self-check for the USDC share card. Run: npx tsx src/lib/usdcShareCard.check.ts
- * Pins the review's requirements: numbers from the snapshot, one number format, navy and red only, text at least 26px.
+ * Pins the review's requirements: numbers from the snapshot, one number format, Proofline colors, text at least 26px.
  */
 import assert from 'node:assert/strict';
 import { grossIssuerVolume, totals } from './issuance';
-import { cardData, cardSvg, fmtDate, MIN_FONT_PX, NAVY, RED } from './usdcShareCard';
+import { cardData, cardSvg, fmtDate, MIN_FONT_PX, INK, CITRUS } from './usdcShareCard';
 
 const d = cardData();
 const svg = cardSvg(d);
+assert.ok(svg.includes("&lt;0.1%"), "show small positive shares");
 
 // 1. The card's numbers are the issuance snapshot's.
 assert.equal(d.total, grossIssuerVolume());
@@ -26,9 +27,9 @@ for (const t of texts) {
 }
 assert.ok(!/\$\d[\d,.]*T\b/.test(svg), 'no $T figures mixed with $B');
 
-// 4. Navy, red and the white canvas only.
+// 4. Ink, citrus and the paper canvas only.
 const colors = new Set([...svg.matchAll(/(?:fill|stroke)="(#[0-9a-fA-F]{3,8})"/g)].map((m) => m[1].toLowerCase()));
-assert.deepEqual([...colors].sort(), [NAVY, RED, '#ffffff'].sort());
+assert.deepEqual([...colors].sort(), [INK, CITRUS, '#f4f5ef'].sort());
 assert.ok(!/opacity|gradient/i.test(svg), 'no tints');
 
 // 5. Smallest text is MIN_FONT_PX at the 1024px canvas, and the SVG is rendered 1:1 at that width.

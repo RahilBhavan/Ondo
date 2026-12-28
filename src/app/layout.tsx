@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
+const plex = localFont({
+  src: [
+    {path: "../../public/research/fonts/IBMPlexSans-Regular.ttf", weight:"400"},
+    {path: "../../public/research/fonts/IBMPlexSans-SemiBold.ttf", weight:"600 900"},
+  ],
+  variable: "--font-plex",
+});
+const archivo = localFont({
+  src:"../../public/research/fonts/Archivo-VF.ttf",
+  variable: "--font-archivo",
   weight: "100 900",
 });
 const geistMono = localFont({
@@ -14,9 +21,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nexus adoption intelligence",
+  title: "Ondo operations",
   description:
-    "Real-time institutional adoption analytics for Ondo Nexus tokenized Treasury products (OUSG, USDY).",
+    "OUSG and USDY balances, Ethereum subscription events and historical issuance research.",
 };
 
 export default function RootLayout({
@@ -27,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
+        className={`${plex.variable} ${archivo.variable} ${geistMono.variable} antialiased font-sans`}
       >
         {children}
       </body>

@@ -1,0 +1,29 @@
+{
+  "version": "c2cc5c4b37ef",
+  "endExclusive": "2026-10-19",
+  "gross": 1016849520286,
+  "net": 35830521486,
+  "netExUsdt": -20869478514,
+  "rawUsdc": 6740344262,
+  "adjustedUsdc": -23684107051,
+  "cctpGross": 192139495303,
+  "cctpNet": 30424451313,
+  "julyMillions": [
+    524,
+    389,
+    961
+  ],
+  "usdt": {
+    "start": "2023-01-02",
+    "endExclusive": "2026-10-19",
+    "issueLessRedeemUsd": "56700000000",
+    "destroyedUsd": "694733466.294234",
+    "contractChangeUsd": "56005266533.705766",
+    "circulatingChangeUsd": "45260816611",
+    "contractLessCirculatingUsd": "10744449922.705766",
+    "eventsLessCirculatingUsd": "11439183389",
+    "issueCount": "80",
+    "redeemCount": "12",
+    "destroyedCount": "714"
+  }
+}

@@ -1,3 +1,5 @@
+import release from '../../../public/research/release.json';
+const billions = (n: number) => (n < 0 ? '−' : '+') + '$' + (Math.abs(n)/1e9).toFixed(2) + 'B';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageShell } from '@/components/ui/PageShell';
@@ -10,7 +12,7 @@ import { formatTrillions, formatUsdCompact } from '@/lib/format';
 import { formatWeek } from '@/lib/flowStats';
 
 export const metadata: Metadata = {
-  title: 'Stablecoin and Treasury-fund flows',
+  title: 'USDC bridges and Ethereum issuance',
   description: 'Weekly mints and redemptions for USDC, USDT, PYUSD, BUIDL, OUSG and USDY, by chain and around Fed rate cuts.',
 };
 
@@ -30,15 +32,18 @@ export default function IssuancePage() {
     <PageShell brand={{ label: 'Stablecoin flows', href: '/issuance' }} links={LINKS}>
       <section className="space-y-4 pt-10 md:pt-16">
         <h1 className="max-w-[880px] text-[32px] font-semibold leading-[1.15] tracking-[-1.28px] text-[color:var(--ink)] md:text-[48px] md:leading-[48px] md:tracking-[-2.4px]">
-          About $1T minted and redeemed across five issuers.
+          USDC net issuance changes from {billions(release.rawUsdc)} to {billions(release.adjustedUsdc)} when you exclude bridges.
         </h1>
         <p className="max-w-[680px] text-lg text-[color:var(--body)]">
-          Circle, Tether, PayPal, BlackRock and Ondo, on Ethereum since January 2023. Where the money sits by chain, and what
-          weekly issuance did around the Fed&apos;s rate cuts.
+          Removing Circle’s cross-chain transfers leaves {formatTrillions(s.grossUsd)} of Ethereum mints and redemptions across six assets. Adjusted net totals {billions(release.net)} across six assets and {billions(release.netExUsdt)} without USDT. Neither measure identifies buyers or establishes demand.
+        </p>
+        <p className="flex flex-wrap items-center gap-4">
+          <a className="study-link" href="/research/Ondo.pdf" download>One-page memo (PDF)</a>
+          <a className="underline" href="/research/index.html#evidence">Study, reconciliation and data</a>
         </p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[color:var(--mute)]">
-          <DataSourceBadge source="cached" asOf={s.asOf} />
-          <span>Event logs read {formatWeek(s.asOf)}, through the week of {formatWeek(s.lastWeek)}</span>
+          <DataSourceBadge source="historical" asOf={s.asOf} />
+          <span>Historical · Jan 1, 2023 start · logs read {formatWeek(s.asOf)}, through the week of {formatWeek(s.lastWeek)}</span>
         </p>
       </section>
 
@@ -46,11 +51,14 @@ export default function IssuancePage() {
         <h2 id="totals-heading" className={h2}>
           Mints and redemptions by asset
         </h2>
-        <TotalsTable rows={totals()} />
+        <p className="text-sm sm:hidden">Scroll the table for net amounts and first weeks.</p>
+        <div role="region" aria-label="Scroll asset totals" tabIndex={0} className="overflow-x-auto">
+          <TotalsTable rows={totals()} />
+        </div>
         <p className={cap}>
           Ethereum event logs. The total is {formatTrillions(s.grossUsd)} because Circle CCTP transfers ({formatUsdCompact(s.cctpBridgedUsd)} of USDC mints and burns) are excluded: moving USDC between chains is not
-          issuance. Counting them gives {formatTrillions(s.grossWithCctpUsd)}. USDC is {Math.round(s.usdcShareOfGross * 100)}% of the total and is mostly market-maker churn; its net is negative on Ethereum because holders
-          redeem there and mint natively elsewhere, while its circulating supply on all chains grew.
+          issuance. Counting them gives {formatTrillions(s.grossWithCctpUsd)}. USDC is {Math.round(s.usdcShareOfGross * 100)}% of gross volume. After excluding CCTP, Ethereum redemptions exceeded mints for USDC while its all-chain supply grew.
+          These totals cannot identify who traded or whether the same holders moved between chains.
         </p>
       </section>
 
@@ -59,8 +67,9 @@ export default function IssuancePage() {
           Cumulative net issuance
         </h2>
         <Figure1 />
+        <p className={cap}>Reported chains change over time. An absent balance can move the aggregate in both the missing week and the next. <a className="underline" href="/research/source/weekly.csv" download>Download weekly values and missing-chain flags (CSV)</a></p>
         <p className={cap}>
-          Cumulative net issuance since January 2023 (since launch for later assets). Stablecoins: change in circulating supply on every chain. BUIDL, OUSG, USDY:
+          Cumulative net issuance since January 2023 (since launch for later assets). Stablecoins: change in circulating supply across reporting chains. BUIDL, OUSG, USDY:
           Ethereum mints less redemptions. Each panel has its own dollar scale. Shaded: Fed easing episodes, from the first cut to {TAIL_WEEKS} weeks after the last. Ticks: each cut.
         </p>
       </section>
@@ -85,8 +94,8 @@ export default function IssuancePage() {
         </h2>
         <ChainTable />
         <p className={cap}>
-          Circulating supply by chain, DefiLlama. Gross mints and redemptions above are Ethereum only, so this is where the flows would land, not where they were counted. Ondo&apos;s
-          13-chain split is on the <Link href="/" className="text-[color:var(--link)] hover:underline">home page</Link>; BUIDL has no cited per-chain count.
+          Circulating supply by chain, DefiLlama. Gross mints and redemptions above are Ethereum only, and balances cannot trace the destination of any flow. Ondo&apos;s
+          13-chain split is on the <Link href="/" className="text-[color:var(--link)] underline">home page</Link>; BUIDL has no cited per-chain count.
         </p>
       </section>
 
@@ -94,13 +103,15 @@ export default function IssuancePage() {
         <h2 id="news-heading" className={h2}>
           News events
         </h2>
+        <div role="region" tabIndex={0} aria-label="News event comparisons" className="overflow-x-auto">
         <table className="w-full max-w-[880px] border-collapse text-sm">
           <thead>
             <tr className="border-b border-[color:var(--ink)] text-left text-xs text-[color:var(--mute)]">
               <th className="py-1.5 pr-4 font-medium">Event</th>
               <th className="py-1.5 pr-4 font-medium">Asset</th>
               <th className="py-1.5 pr-4 text-right font-medium">4 weeks before, per week</th>
-              <th className="py-1.5 text-right font-medium">4 weeks from, per week</th>
+              <th className="py-1.5 text-right font-medium">Including event week</th>
+              <th className="pl-4 text-right">Starting next Monday</th>
             </tr>
           </thead>
           <tbody>
@@ -113,13 +124,14 @@ export default function IssuancePage() {
                     <td className="py-2 pr-4 font-medium text-[color:var(--ink)]">{a}</td>
                     <td className="py-2 pr-4 text-right font-mono text-[13px] tabular-nums">{money(w.before)}</td>
                     <td className="py-2 text-right font-mono text-[13px] tabular-nums text-[color:var(--ink)]">{money(w.after)}</td>
+                    <td className="pl-4 text-right font-mono text-[13px]">{money(w.nextMonday)}</td>
                   </tr>
                 );
               })
             )}
           </tbody>
-        </table>
-        <p className={cap}>Mean weekly change in circulating supply, all chains. The Silicon Valley Bank week is the clearest break in the sample.</p>
+        </table></div>
+        <p className={cap}>Mean weekly change in reported all-chain supply over four weeks. The final two windows overlap. USDC growth in July 2025 changes direction relative to the prior period when the event week is excluded.</p>
       </section>
 
       <section id="methodology" aria-labelledby="methodology-heading" className="scroll-mt-20 space-y-4">
@@ -132,10 +144,10 @@ export default function IssuancePage() {
             <code className="font-mono text-[13px]">Issue</code>/<code className="font-mono text-[13px]">Redeem</code>, PYUSD <code className="font-mono text-[13px]">Transfer</code> from or to the zero address, BUIDL <code className="font-mono text-[13px]">Issue</code>/<code className="font-mono text-[13px]">Burn</code>, OUSG and USDY as on the flows page. Weeks start Monday 00:00 UTC.
           </li>
           <li>Circle CCTP mints and burns, and Paxos&apos;s mistaken 300 trillion PYUSD mint and burn on 2025-10-15, are excluded.</li>
-          <li>Ethereum only. Tron carries about half of USDT supply, so Ethereum gross flows understate Tether&apos;s total issuance; the net comparison uses circulating supply on all chains.</li>
-          <li>BUIDL mints include about 1% in daily dividend issuance. Fed dates are effective dates from FRED.</li>
+          <li>Ethereum only. Tron holds about half of reported USDT supply. Ethereum logs omit Tron activity. The rate comparison uses circulating balances across reporting chains.</li>
+          <li>BUIDL mints include dividends. The weekly data do not isolate subscriptions. Fed dates are effective dates from FRED.</li>
           <li>
-            Data are dated snapshots written by <code className="font-mono text-[13px]">scripts/backfill-issuance.mjs</code>, not read on page load. Full definitions: <code className="font-mono text-[13px]">docs/METHODOLOGY.md</code>, Pillar 5, and ADR-009.
+            The historical snapshots retain their original collection dates. <a className="underline" href="/research/source/README.txt">Read the methods and data limits</a>.
           </li>
         </ul>
       </section>

@@ -137,7 +137,7 @@ export function FlowCharts({ token, data, asOf, prefix }: FlowChartsProps) {
               syncId={syncId}
               stackOffset="sign"
               barCategoryGap="30%"
-              margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+              margin={{ top: 4, right: 24, bottom: 0, left: 0 }}
             >
               <CartesianGrid vertical={false} stroke="var(--hairline)" />
               <XAxis
@@ -198,7 +198,7 @@ export function FlowCharts({ token, data, asOf, prefix }: FlowChartsProps) {
               data={rows}
               syncId={syncId}
               barCategoryGap="30%"
-              margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+              margin={{ top: 4, right: 24, bottom: 0, left: 0 }}
             >
               <CartesianGrid vertical={false} stroke="var(--hairline)" />
               <XAxis dataKey="week" hide />

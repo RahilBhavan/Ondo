@@ -25,3 +25,19 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm test
       - run: npm run build
+      - run: npm run research:check
+      - name: Verify textbook and share card sources
+        run: |
+          node_modules/.bin/tsx docs/textbook/build.ts
+          sudo apt-get update -qq
+          sudo apt-get install -y librsvg2-bin poppler-utils
+          npm run card:usdc-share -- --allow-stale
+          git diff --exit-code -- docs/textbook/index.html docs/img/usdc-share-card.svg
+      - name: Verify study downloads, PDF, responsive layouts and offline dashboard
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ondo-verify"
+          source "$RUNNER_TEMP/ondo-verify/bin/activate"
+          pip install playwright==1.63.0
+          playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/ondo-axe" --ignore-scripts axe-core@4.14.1
+          AXE="$RUNNER_TEMP/ondo-axe/node_modules/axe-core/axe.min.js" python scripts/verify-release.py

@@ -3,15 +3,15 @@
  *   npx tsx scripts/snapshot-last-good.ts
  *
  * It calls the same getters the pages use and keeps a part only if every row came back live.
- * A part that did not is left as it was, and the script exits 1. USTB and TBILL rows have no free
+ * Any failed group preserves the entire prior file and exits 1. USTB and TBILL rows have no free
  * live source, so they carry over from the file with their original dates. Flow weeks are stored for good,
  * so they are kept only if a second node returned the same logs.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { getBenchmark, withOnchainOndo } from '../src/lib/benchmark';
-import { getChainTVL } from '../src/lib/chainSupply';
+import { coverage, getChainTVL } from '../src/lib/chainSupply';
 import { getTopHolders } from '../src/lib/topHolders';
 import { getWeeklyFlows } from '../src/lib/weeklyFlows';
 import type { LastGood } from '../src/lib/lastGood';
@@ -25,9 +25,10 @@ async function main() {
   const [chain, holders, flows, bench] = await Promise.all([getChainTVL(), getTopHolders(), getWeeklyFlows(true), getBenchmark()]);
   const allLive = (rows: { dataSource: string }[]) => rows.length > 0 && rows.every((r) => r.dataSource === 'live');
 
-  if (allLive(chain)) next.chainTvl = chain;
+  if (coverage(chain).complete && allLive(chain)) next.chainTvl = chain;
   else failed.push('chainTvl');
-  if (allLive(holders.rows)) next.topHolders = holders.rows;
+  const holderGroups = new Set(holders.rows.map(r=>r.chain+':'+r.token));
+  if (allLive(holders.rows) && ['ethereum:USDY','ethereum:OUSG','stellar:USDY'].every(key=>holderGroups.has(key))) next.topHolders = holders.rows;
   else failed.push('topHolders');
   // Closed weeks stored earlier come back 'cached' with their own read date; every row in this file was a live read.
   if (flows.dataSource === 'live') next.weeklyFlows = flows.rows.map((r) => ({ ...r, dataSource: 'live' as const }));
@@ -39,12 +40,12 @@ async function main() {
     next.competitorBenchmark = benchRows.map((r) => (r.dataSource === 'live' ? r : prev.competitorBenchmark.find((p) => p.protocol === r.protocol) ?? r));
   } else failed.push('competitorBenchmark');
 
-  writeFileSync(FILE, JSON.stringify(next, null, 1) + '\n');
+  if (failed.length) throw new Error('Snapshot preserved. Failed groups: ' + failed.join(', '));
+  const staged = FILE + '.' + process.pid;
+  writeFileSync(staged, JSON.stringify(next, null, 1) + '\n', {flag: 'wx'});
+  renameSync(staged, FILE);
   console.log(`last-good.json written ${next.generatedAt}; chain ${next.chainTvl.length}, holders ${next.topHolders.length}, flows ${next.weeklyFlows.length}, benchmark ${next.competitorBenchmark.length}`);
-  if (failed.length) {
-    console.error(`not refreshed (source not fully live): ${failed.join(', ')}`);
-    process.exit(1);
-  }
+
 }
 
 main().catch((err) => {

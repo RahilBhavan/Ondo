@@ -10,8 +10,8 @@ export function Figure1({ compact }: { compact?: boolean }) {
       episodes={episodes()}
       cuts={CUT_DATES}
       tailWeeks={TAIL_WEEKS}
-      start="2023-01-01"
-      end={LAST_WEEK}
+      start="2022-12-26"
+      end={new Date(Date.parse(LAST_WEEK) + 7 * 86400000).toISOString().slice(0, 10)}
       compact={compact}
     />
   );

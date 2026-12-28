@@ -1,0 +1,5346 @@
+{
+  "startBlock": 16315361,
+  "endBlock": 26222895,
+  "openingMicro": 32297366521996886,
+  "closingMicro": 88302633055702652,
+  "windows": [
+    [
+      16315362,
+      16415361,
+      11
+    ],
+    [
+      16415362,
+      16515361,
+      0
+    ],
+    [
+      16515362,
+      16615361,
+      5
+    ],
+    [
+      16615362,
+      16715361,
+      7
+    ],
+    [
+      16715362,
+      16815361,
+      2
+    ],
+    [
+      16815362,
+      16915361,
+      3
+    ],
+    [
+      16915362,
+      17015361,
+      0
+    ],
+    [
+      17015362,
+      17115361,
+      8
+    ],
+    [
+      17115362,
+      17215361,
+      0
+    ],
+    [
+      17215362,
+      17315361,
+      0
+    ],
+    [
+      17315362,
+      17415361,
+      0
+    ],
+    [
+      17415362,
+      17515361,
+      8
+    ],
+    [
+      17515362,
+      17615361,
+      1
+    ],
+    [
+      17615362,
+      17715361,
+      21
+    ],
+    [
+      17715362,
+      17815361,
+      1
+    ],
+    [
+      17815362,
+      17915361,
+      0
+    ],
+    [
+      17915362,
+      18015361,
+      0
+    ],
+    [
+      18015362,
+      18115361,
+      10
+    ],
+    [
+      18115362,
+      18215361,
+      0
+    ],
+    [
+      18215362,
+      18315361,
+      1
+    ],
+    [
+      18315362,
+      18415361,
+      0
+    ],
+    [
+      18415362,
+      18515361,
+      9
+    ],
+    [
+      18515362,
+      18615361,
+      2
+    ],
+    [
+      18615362,
+      18715361,
+      5
+    ],
+    [
+      18715362,
+      18815361,
+      0
+    ],
+    [
+      18815362,
+      18915361,
+      7
+    ],
+    [
+      18915362,
+      19015361,
+      3
+    ],
+    [
+      19015362,
+      19115361,
+      2
+    ],
+    [
+      19115362,
+      19215361,
+      0
+    ],
+    [
+      19215362,
+      19315361,
+      1
+    ],
+    [
+      19315362,
+      19415361,
+      11
+    ],
+    [
+      19415362,
+      19515361,
+      14
+    ],
+    [
+      19515362,
+      19615361,
+      1
+    ],
+    [
+      19615362,
+      19715361,
+      1
+    ],
+    [
+      19715362,
+      19815361,
+      1
+    ],
+    [
+      19815362,
+      19915361,
+      0
+    ],
+    [
+      19915362,
+      20015361,
+      1
+    ],
+    [
+      20015362,
+      20115361,
+      6
+    ],
+    [
+      20115362,
+      20215361,
+      28
+    ],
+    [
+      20215362,
+      20315361,
+      0
+    ],
+    [
+      20315362,
+      20415361,
+      5
+    ],
+    [
+      20415362,
+      20515361,
+      10
+    ],
+    [
+      20515362,
+      20615361,
+      101
+    ],
+    [
+      20615362,
+      20715361,
+      4
+    ],
+    [
+      20715362,
+      20815361,
+      11
+    ],
+    [
+      20815362,
+      20915361,
+      5
+    ],
+    [
+      20915362,
+      21015361,
+      4
+    ],
+    [
+      21015362,
+      21115361,
+      0
+    ],
+    [
+      21115362,
+      21215361,
+      17
+    ],
+    [
+      21215362,
+      21315361,
+      6
+    ],
+    [
+      21315362,
+      21415361,
+      9
+    ],
+    [
+      21415362,
+      21515361,
+      6
+    ],
+    [
+      21515362,
+      21615361,
+      2
+    ],
+    [
+      21615362,
+      21715361,
+      5
+    ],
+    [
+      21715362,
+      21815361,
+      1
+    ],
+    [
+      21815362,
+      21915361,
+      3
+    ],
+    [
+      21915362,
+      22015361,
+      5
+    ],
+    [
+      22015362,
+      22115361,
+      18
+    ],
+    [
+      22115362,
+      22215361,
+      9
+    ],
+    [
+      22215362,
+      22315361,
+      13
+    ],
+    [
+      22315362,
+      22415361,
+      38
+    ],
+    [
+      22415362,
+      22515361,
+      8
+    ],
+    [
+      22515362,
+      22615361,
+      8
+    ],
+    [
+      22615362,
+      22715361,
+      3
+    ],
+    [
+      22715362,
+      22815361,
+      12
+    ],
+    [
+      22815362,
+      22915361,
+      5
+    ],
+    [
+      22915362,
+      23015361,
+      14
+    ],
+    [
+      23015362,
+      23115361,
+      23
+    ],
+    [
+      23115362,
+      23215361,
+      33
+    ],
+    [
+      23215362,
+      23315361,
+      4
+    ],
+    [
+      23315362,
+      23415361,
+      12
+    ],
+    [
+      23415362,
+      23515361,
+      8
+    ],
+    [
+      23515362,
+      23615361,
+      25
+    ],
+    [
+      23615362,
+      23715361,
+      9
+    ],
+    [
+      23715362,
+      23815361,
+      18
+    ],
+    [
+      23815362,
+      23915361,
+      7
+    ],
+    [
+      23915362,
+      24015361,
+      0
+    ],
+    [
+      24015362,
+      24115361,
+      8
+    ],
+    [
+      24115362,
+      24215361,
+      15
+    ],
+    [
+      24215362,
+      24315361,
+      5
+    ],
+    [
+      24315362,
+      24415361,
+      8
+    ],
+    [
+      24415362,
+      24515361,
+      17
+    ],
+    [
+      24515362,
+      24615361,
+      10
+    ],
+    [
+      24615362,
+      24715361,
+      9
+    ],
+    [
+      24715362,
+      24815361,
+      11
+    ],
+    [
+      24815362,
+      24915361,
+      10
+    ],
+    [
+      24915362,
+      25015361,
+      6
+    ],
+    [
+      25015362,
+      25115361,
+      1
+    ],
+    [
+      25115362,
+      25215361,
+      1
+    ],
+    [
+      25215362,
+      25315361,
+      4
+    ],
+    [
+      25315362,
+      25415361,
+      18
+    ],
+    [
+      25415362,
+      25515361,
+      5
+    ],
+    [
+      25515362,
+      25615361,
+      13
+    ],
+    [
+      25615362,
+      25715361,
+      14
+    ],
+    [
+      25715362,
+      25815361,
+      3
+    ],
+    [
+      25815362,
+      25915361,
+      2
+    ],
+    [
+      25915362,
+      26015361,
+      5
+    ],
+    [
+      26015362,
+      26115361,
+      6
+    ],
+    [
+      26115362,
+      26215361,
+      4
+    ],
+    [
+      26215362,
+      26222895,
+      0
+    ]
+  ],
+  "events": [
+    {
+      "block": 16348929,
+      "index": 2,
+      "kind": "destroyed",
+      "micro": 1085720000000
+    },
+    {
+      "block": 16348956,
+      "index": 6,
+      "kind": "destroyed",
+      "micro": 399843400000
+    },
+    {
+      "block": 16348958,
+      "index": 20,
+      "kind": "destroyed",
+      "micro": 12427929212
+    },
+    {
+      "block": 16348961,
+      "index": 24,
+      "kind": "destroyed",
+      "micro": 12852911674
+    },
+    {
+      "block": 16348962,
+      "index": 4,
+      "kind": "destroyed",
+      "micro": 100000000000
+    },
+    {
+      "block": 16348964,
+      "index": 2,
+      "kind": "destroyed",
+      "micro": 4110690000
+    },
+    {
+      "block": 16348965,
+      "index": 4,
+      "kind": "destroyed",
+      "micro": 1480540000
+    },
+    {
+      "block": 16348966,
+      "index": 21,
+      "kind": "destroyed",
+      "micro": 790835362606
+    },
+    {
+      "block": 16348970,
+      "index": 16,
+      "kind": "destroyed",
+      "micro": 4000000000
+    },
+    {
+      "block": 16348971,
+      "index": 2,
+      "kind": "destroyed",
+      "micro": 11920578976
+    },
+    {
+      "block": 16349138,
+      "index": 15,
+      "kind": "destroyed",
+      "micro": 608563284656
+    },
+    {
+      "block": 16536716,
+      "index": 14,
+      "kind": "destroyed",
+      "micro": 4809023871087
+    },
+    {
+      "block": 16536718,
+      "index": 17,
+      "kind": "destroyed",
+      "micro": 508791853443
+    },
+    {
+      "block": 16536720,
+      "index": 62,
+      "kind": "destroyed",
+      "micro": 41894999574
+    },
+    {
+      "block": 16536722,
+      "index": 34,
+      "kind": "destroyed",
+      "micro": 4457153510776
+    },
+    {
+      "block": 16576442,
+      "index": 13,
+      "kind": "redeem",
+      "micro": 2000000000000000
+    },
+    {
+      "block": 16670868,
+      "index": 21,
+      "kind": "destroyed",
+      "micro": 479830643923
+    },
+    {
+      "block": 16670881,
+      "index": 101,
+      "kind": "destroyed",
+      "micro": 23474172608
+    },
+    {
+      "block": 16670889,
+      "index": 16,
+      "kind": "destroyed",
+      "micro": 26744492514
+    },
+    {
+      "block": 16670908,
+      "index": 64,
+      "kind": "destroyed",
+      "micro": 50000000000
+    },
+    {
+      "block": 16670910,
+      "index": 103,
+      "kind": "destroyed",
+      "micro": 9000000000
+    },
+    {
+      "block": 16670911,
+      "index": 31,
+      "kind": "destroyed",
+      "micro": 18132806354
+    },
+    {
+      "block": 16670914,
+      "index": 22,
+      "kind": "destroyed",
+      "micro": 5734160918
+    },
+    {
+      "block": 16754368,
+      "index": 64,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 16754498,
+      "index": 1,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 16826825,
+      "index": 38,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 16842225,
+      "index": 39,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 16899001,
+      "index": 45,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 17090265,
+      "index": 20,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 17095924,
+      "index": 40,
+      "kind": "destroyed",
+      "micro": 221280474102
+    },
+    {
+      "block": 17095929,
+      "index": 21,
+      "kind": "destroyed",
+      "micro": 8500000000
+    },
+    {
+      "block": 17095932,
+      "index": 229,
+      "kind": "destroyed",
+      "micro": 26316490000
+    },
+    {
+      "block": 17095936,
+      "index": 8,
+      "kind": "destroyed",
+      "micro": 94000000000
+    },
+    {
+      "block": 17095939,
+      "index": 74,
+      "kind": "destroyed",
+      "micro": 1884103095
+    },
+    {
+      "block": 17095940,
+      "index": 40,
+      "kind": "destroyed",
+      "micro": 100000000000
+    },
+    {
+      "block": 17097478,
+      "index": 37,
+      "kind": "destroyed",
+      "micro": 264303000000
+    },
+    {
+      "block": 17419574,
+      "index": 84,
+      "kind": "destroyed",
+      "micro": 366981850000
+    },
+    {
+      "block": 17419577,
+      "index": 57,
+      "kind": "destroyed",
+      "micro": 1800158602399
+    },
+    {
+      "block": 17419580,
+      "index": 41,
+      "kind": "destroyed",
+      "micro": 234176000000
+    },
+    {
+      "block": 17419582,
+      "index": 44,
+      "kind": "destroyed",
+      "micro": 171491948003
+    },
+    {
+      "block": 17462637,
+      "index": 132,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 17485072,
+      "index": 38,
+      "kind": "issue",
+      "micro": 250000000000000
+    },
+    {
+      "block": 17491632,
+      "index": 1,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 17491729,
+      "index": 14,
+      "kind": "issue",
+      "micro": 250000000000000
+    },
+    {
+      "block": 17521899,
+      "index": 1,
+      "kind": "issue",
+      "micro": 250000000000000
+    },
+    {
+      "block": 17636518,
+      "index": 71,
+      "kind": "destroyed",
+      "micro": 1514848694961
+    },
+    {
+      "block": 17636519,
+      "index": 14,
+      "kind": "destroyed",
+      "micro": 30273001976
+    },
+    {
+      "block": 17636520,
+      "index": 27,
+      "kind": "destroyed",
+      "micro": 11469358519
+    },
+    {
+      "block": 17636544,
+      "index": 49,
+      "kind": "destroyed",
+      "micro": 209600000
+    },
+    {
+      "block": 17636548,
+      "index": 73,
+      "kind": "destroyed",
+      "micro": 345500000
+    },
+    {
+      "block": 17636550,
+      "index": 152,
+      "kind": "destroyed",
+      "micro": 6714513000
+    },
+    {
+      "block": 17636553,
+      "index": 2,
+      "kind": "destroyed",
+      "micro": 60000000000
+    },
+    {
+      "block": 17636559,
+      "index": 50,
+      "kind": "destroyed",
+      "micro": 6000000000
+    },
+    {
+      "block": 17636565,
+      "index": 115,
+      "kind": "destroyed",
+      "micro": 32700000000
+    },
+    {
+      "block": 17636567,
+      "index": 92,
+      "kind": "destroyed",
+      "micro": 18819853501
+    },
+    {
+      "block": 17636568,
+      "index": 126,
+      "kind": "destroyed",
+      "micro": 9998303820
+    },
+    {
+      "block": 17636579,
+      "index": 79,
+      "kind": "destroyed",
+      "micro": 80552661677
+    },
+    {
+      "block": 17636580,
+      "index": 1,
+      "kind": "destroyed",
+      "micro": 110000000000
+    },
+    {
+      "block": 17636587,
+      "index": 100,
+      "kind": "destroyed",
+      "micro": 2799209593
+    },
+    {
+      "block": 17636589,
+      "index": 47,
+      "kind": "destroyed",
+      "micro": 50000000000
+    },
+    {
+      "block": 17636590,
+      "index": 132,
+      "kind": "destroyed",
+      "micro": 5000000000
+    },
+    {
+      "block": 17636591,
+      "index": 34,
+      "kind": "destroyed",
+      "micro": 10133820000
+    },
+    {
+      "block": 17636594,
+      "index": 125,
+      "kind": "destroyed",
+      "micro": 2053592185
+    },
+    {
+      "block": 17694388,
+      "index": 157,
+      "kind": "destroyed",
+      "micro": 124100000000
+    },
+    {
+      "block": 17694392,
+      "index": 28,
+      "kind": "destroyed",
+      "micro": 40000000000
+    },
+    {
+      "block": 17694393,
+      "index": 31,
+      "kind": "destroyed",
+      "micro": 28411960968
+    },
+    {
+      "block": 17747170,
+      "index": 19,
+      "kind": "destroyed",
+      "micro": 1522105087761
+    },
+    {
+      "block": 18042606,
+      "index": 13,
+      "kind": "destroyed",
+      "micro": 1511634427103
+    },
+    {
+      "block": 18042608,
+      "index": 50,
+      "kind": "destroyed",
+      "micro": 17963235405
+    },
+    {
+      "block": 18042614,
+      "index": 72,
+      "kind": "destroyed",
+      "micro": 3337388125
+    },
+    {
+      "block": 18042637,
+      "index": 12,
+      "kind": "destroyed",
+      "micro": 40000000000
+    },
+    {
+      "block": 18042639,
+      "index": 1,
+      "kind": "destroyed",
+      "micro": 59950000000
+    },
+    {
+      "block": 18042643,
+      "index": 39,
+      "kind": "destroyed",
+      "micro": 5996326910
+    },
+    {
+      "block": 18042682,
+      "index": 1,
+      "kind": "destroyed",
+      "micro": 50302000000
+    },
+    {
+      "block": 18042731,
+      "index": 22,
+      "kind": "destroyed",
+      "micro": 2988163021
+    },
+    {
+      "block": 18042737,
+      "index": 13,
+      "kind": "destroyed",
+      "micro": 59864715457
+    },
+    {
+      "block": 18042766,
+      "index": 32,
+      "kind": "destroyed",
+      "micro": 9946618804
+    },
+    {
+      "block": 18228483,
+      "index": 1,
+      "kind": "destroyed",
+      "micro": 486890692454
+    },
+    {
+      "block": 18473124,
+      "index": 343,
+      "kind": "destroyed",
+      "micro": 2695250000
+    },
+    {
+      "block": 18473129,
+      "index": 67,
+      "kind": "destroyed",
+      "micro": 1078100000
+    },
+    {
+      "block": 18473131,
+      "index": 1,
+      "kind": "destroyed",
+      "micro": 8664498997
+    },
+    {
+      "block": 18473197,
+      "index": 318,
+      "kind": "destroyed",
+      "micro": 40015000000
+    },
+    {
+      "block": 18494626,
+      "index": 18,
+      "kind": "destroyed",
+      "micro": 400000000000
+    },
+    {
+      "block": 18494628,
+      "index": 1,
+      "kind": "destroyed",
+      "micro": 1404000000000
+    },
+    {
+      "block": 18494629,
+      "index": 137,
+      "kind": "destroyed",
+      "micro": 140000000000
+    },
+    {
+      "block": 18494630,
+      "index": 13,
+      "kind": "destroyed",
+      "micro": 14000000000
+    },
+    {
+      "block": 18494632,
+      "index": 62,
+      "kind": "destroyed",
+      "micro": 300000000
+    },
+    {
+      "block": 18536326,
+      "index": 16,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 18578537,
+      "index": 88,
+      "kind": "destroyed",
+      "micro": 377659990808
+    },
+    {
+      "block": 18621482,
+      "index": 70,
+      "kind": "destroyed",
+      "micro": 3400000000000
+    },
+    {
+      "block": 18621484,
+      "index": 103,
+      "kind": "destroyed",
+      "micro": 2439232192003
+    },
+    {
+      "block": 18621485,
+      "index": 330,
+      "kind": "destroyed",
+      "micro": 2899226090426
+    },
+    {
+      "block": 18635200,
+      "index": 17,
+      "kind": "destroyed",
+      "micro": 186313520000
+    },
+    {
+      "block": 18664276,
+      "index": 109,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 18820967,
+      "index": 99,
+      "kind": "destroyed",
+      "micro": 1350452920289
+    },
+    {
+      "block": 18820969,
+      "index": 88,
+      "kind": "destroyed",
+      "micro": 4117000000000
+    },
+    {
+      "block": 18820975,
+      "index": 44,
+      "kind": "destroyed",
+      "micro": 40000000000
+    },
+    {
+      "block": 18820984,
+      "index": 39,
+      "kind": "destroyed",
+      "micro": 13483020000
+    },
+    {
+      "block": 18820987,
+      "index": 63,
+      "kind": "destroyed",
+      "micro": 18306045770
+    },
+    {
+      "block": 18820990,
+      "index": 87,
+      "kind": "destroyed",
+      "micro": 24839000000
+    },
+    {
+      "block": 18863850,
+      "index": 1,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 18934942,
+      "index": 76,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 18964566,
+      "index": 257,
+      "kind": "destroyed",
+      "micro": 97378138490
+    },
+    {
+      "block": 18969950,
+      "index": 113,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 19023023,
+      "index": 1,
+      "kind": "destroyed",
+      "micro": 1009980000000
+    },
+    {
+      "block": 19041207,
+      "index": 1,
+      "kind": "destroyed",
+      "micro": 868155000000
+    },
+    {
+      "block": 19269909,
+      "index": 1,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 19354073,
+      "index": 93,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 19378418,
+      "index": 1,
+      "kind": "destroyed",
+      "micro": 863363136778
+    },
+    {
+      "block": 19378420,
+      "index": 16,
+      "kind": "destroyed",
+      "micro": 657541879306
+    },
+    {
+      "block": 19378421,
+      "index": 46,
+      "kind": "destroyed",
+      "micro": 34990149990
+    },
+    {
+      "block": 19378423,
+      "index": 2,
+      "kind": "destroyed",
+      "micro": 149990000000
+    },
+    {
+      "block": 19378424,
+      "index": 175,
+      "kind": "destroyed",
+      "micro": 620084000000
+    },
+    {
+      "block": 19378425,
+      "index": 486,
+      "kind": "destroyed",
+      "micro": 179980000000
+    },
+    {
+      "block": 19378428,
+      "index": 83,
+      "kind": "destroyed",
+      "micro": 449970149990
+    },
+    {
+      "block": 19389282,
+      "index": 74,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 19400480,
+      "index": 394,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 19400488,
+      "index": 609,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 19427294,
+      "index": 234,
+      "kind": "destroyed",
+      "micro": 845493868944
+    },
+    {
+      "block": 19438977,
+      "index": 497,
+      "kind": "destroyed",
+      "micro": 10001550000
+    },
+    {
+      "block": 19439005,
+      "index": 254,
+      "kind": "destroyed",
+      "micro": 21414000000
+    },
+    {
+      "block": 19439025,
+      "index": 300,
+      "kind": "destroyed",
+      "micro": 3000000000
+    },
+    {
+      "block": 19439033,
+      "index": 281,
+      "kind": "destroyed",
+      "micro": 8000000000
+    },
+    {
+      "block": 19439319,
+      "index": 572,
+      "kind": "destroyed",
+      "micro": 62000000000
+    },
+    {
+      "block": 19439346,
+      "index": 428,
+      "kind": "destroyed",
+      "micro": 215925255922
+    },
+    {
+      "block": 19439370,
+      "index": 408,
+      "kind": "destroyed",
+      "micro": 3030412159
+    },
+    {
+      "block": 19439379,
+      "index": 449,
+      "kind": "destroyed",
+      "micro": 274264000000
+    },
+    {
+      "block": 19439397,
+      "index": 505,
+      "kind": "destroyed",
+      "micro": 499651137502
+    },
+    {
+      "block": 19439412,
+      "index": 375,
+      "kind": "destroyed",
+      "micro": 206582903646
+    },
+    {
+      "block": 19439418,
+      "index": 380,
+      "kind": "destroyed",
+      "micro": 6095390000
+    },
+    {
+      "block": 19441662,
+      "index": 83,
+      "kind": "destroyed",
+      "micro": 1379808621176
+    },
+    {
+      "block": 19484665,
+      "index": 572,
+      "kind": "destroyed",
+      "micro": 200000000000
+    },
+    {
+      "block": 19587798,
+      "index": 458,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 19688669,
+      "index": 662,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 19717204,
+      "index": 306,
+      "kind": "destroyed",
+      "micro": 498152730570
+    },
+    {
+      "block": 19919099,
+      "index": 586,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 20028175,
+      "index": 505,
+      "kind": "destroyed",
+      "micro": 2158994449
+    },
+    {
+      "block": 20028176,
+      "index": 295,
+      "kind": "destroyed",
+      "micro": 12428570000
+    },
+    {
+      "block": 20028178,
+      "index": 402,
+      "kind": "destroyed",
+      "micro": 15775000000
+    },
+    {
+      "block": 20028179,
+      "index": 243,
+      "kind": "destroyed",
+      "micro": 8370000000
+    },
+    {
+      "block": 20028182,
+      "index": 427,
+      "kind": "destroyed",
+      "micro": 74005529758
+    },
+    {
+      "block": 20085576,
+      "index": 407,
+      "kind": "destroyed",
+      "micro": 378335308009
+    },
+    {
+      "block": 20128038,
+      "index": 302,
+      "kind": "destroyed",
+      "micro": 40104119000
+    },
+    {
+      "block": 20128041,
+      "index": 199,
+      "kind": "destroyed",
+      "micro": 20218406000
+    },
+    {
+      "block": 20128045,
+      "index": 414,
+      "kind": "destroyed",
+      "micro": 40123641000
+    },
+    {
+      "block": 20128047,
+      "index": 253,
+      "kind": "destroyed",
+      "micro": 40097499000
+    },
+    {
+      "block": 20128051,
+      "index": 802,
+      "kind": "destroyed",
+      "micro": 39941061000
+    },
+    {
+      "block": 20128053,
+      "index": 571,
+      "kind": "destroyed",
+      "micro": 40277381000
+    },
+    {
+      "block": 20128054,
+      "index": 466,
+      "kind": "destroyed",
+      "micro": 40212896000
+    },
+    {
+      "block": 20128058,
+      "index": 562,
+      "kind": "destroyed",
+      "micro": 40026720000
+    },
+    {
+      "block": 20128061,
+      "index": 332,
+      "kind": "destroyed",
+      "micro": 40040761000
+    },
+    {
+      "block": 20128064,
+      "index": 345,
+      "kind": "destroyed",
+      "micro": 40001238000
+    },
+    {
+      "block": 20128066,
+      "index": 312,
+      "kind": "destroyed",
+      "micro": 40089664000
+    },
+    {
+      "block": 20128068,
+      "index": 368,
+      "kind": "destroyed",
+      "micro": 39990457000
+    },
+    {
+      "block": 20128069,
+      "index": 313,
+      "kind": "destroyed",
+      "micro": 39964070000
+    },
+    {
+      "block": 20128072,
+      "index": 437,
+      "kind": "destroyed",
+      "micro": 40012049000
+    },
+    {
+      "block": 20128075,
+      "index": 217,
+      "kind": "destroyed",
+      "micro": 40049497000
+    },
+    {
+      "block": 20128079,
+      "index": 402,
+      "kind": "destroyed",
+      "micro": 40171082000
+    },
+    {
+      "block": 20128082,
+      "index": 289,
+      "kind": "destroyed",
+      "micro": 40236320000
+    },
+    {
+      "block": 20128088,
+      "index": 428,
+      "kind": "destroyed",
+      "micro": 40153526000
+    },
+    {
+      "block": 20128098,
+      "index": 638,
+      "kind": "destroyed",
+      "micro": 40467716000
+    },
+    {
+      "block": 20128101,
+      "index": 462,
+      "kind": "destroyed",
+      "micro": 40000597000
+    },
+    {
+      "block": 20128105,
+      "index": 541,
+      "kind": "destroyed",
+      "micro": 40134898000
+    },
+    {
+      "block": 20128105,
+      "index": 544,
+      "kind": "destroyed",
+      "micro": 40117704000
+    },
+    {
+      "block": 20128106,
+      "index": 353,
+      "kind": "destroyed",
+      "micro": 40050873000
+    },
+    {
+      "block": 20128109,
+      "index": 1099,
+      "kind": "destroyed",
+      "micro": 39980670000
+    },
+    {
+      "block": 20140820,
+      "index": 120,
+      "kind": "destroyed",
+      "micro": 1186721044387
+    },
+    {
+      "block": 20162968,
+      "index": 383,
+      "kind": "destroyed",
+      "micro": 267553376006
+    },
+    {
+      "block": 20162972,
+      "index": 406,
+      "kind": "destroyed",
+      "micro": 50000000000
+    },
+    {
+      "block": 20162975,
+      "index": 484,
+      "kind": "destroyed",
+      "micro": 4500000000
+    },
+    {
+      "block": 20392843,
+      "index": 860,
+      "kind": "destroyed",
+      "micro": 368812809780
+    },
+    {
+      "block": 20392846,
+      "index": 597,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 20392846,
+      "index": 600,
+      "kind": "destroyed",
+      "micro": 800100000000
+    },
+    {
+      "block": 20392847,
+      "index": 948,
+      "kind": "destroyed",
+      "micro": 380099000000
+    },
+    {
+      "block": 20392849,
+      "index": 502,
+      "kind": "destroyed",
+      "micro": 2030360000000
+    },
+    {
+      "block": 20478024,
+      "index": 225,
+      "kind": "destroyed",
+      "micro": 6079233384
+    },
+    {
+      "block": 20514369,
+      "index": 359,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 20514369,
+      "index": 362,
+      "kind": "destroyed",
+      "micro": 684279000000
+    },
+    {
+      "block": 20514369,
+      "index": 365,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 20514369,
+      "index": 368,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 20514369,
+      "index": 371,
+      "kind": "destroyed",
+      "micro": 500000046841
+    },
+    {
+      "block": 20514376,
+      "index": 419,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 20514377,
+      "index": 360,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 20514381,
+      "index": 194,
+      "kind": "destroyed",
+      "micro": 999742010000
+    },
+    {
+      "block": 20514383,
+      "index": 267,
+      "kind": "destroyed",
+      "micro": 308824000895
+    },
+    {
+      "block": 20519610,
+      "index": 377,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 20543728,
+      "index": 274,
+      "kind": "destroyed",
+      "micro": 1359253293460
+    },
+    {
+      "block": 20571455,
+      "index": 514,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 20584652,
+      "index": 390,
+      "kind": "destroyed",
+      "micro": 96000000
+    },
+    {
+      "block": 20584675,
+      "index": 410,
+      "kind": "destroyed",
+      "micro": 917326000
+    },
+    {
+      "block": 20584932,
+      "index": 494,
+      "kind": "destroyed",
+      "micro": 6870000000
+    },
+    {
+      "block": 20584938,
+      "index": 450,
+      "kind": "destroyed",
+      "micro": 124409834752
+    },
+    {
+      "block": 20584946,
+      "index": 799,
+      "kind": "destroyed",
+      "micro": 1286950775506
+    },
+    {
+      "block": 20584953,
+      "index": 356,
+      "kind": "destroyed",
+      "micro": 448820479934
+    },
+    {
+      "block": 20590411,
+      "index": 541,
+      "kind": "destroyed",
+      "micro": 61961086
+    },
+    {
+      "block": 20590426,
+      "index": 755,
+      "kind": "destroyed",
+      "micro": 58348627
+    },
+    {
+      "block": 20590433,
+      "index": 146,
+      "kind": "destroyed",
+      "micro": 212770000
+    },
+    {
+      "block": 20590443,
+      "index": 427,
+      "kind": "destroyed",
+      "micro": 186078249
+    },
+    {
+      "block": 20590450,
+      "index": 393,
+      "kind": "destroyed",
+      "micro": 105579126
+    },
+    {
+      "block": 20590471,
+      "index": 323,
+      "kind": "destroyed",
+      "micro": 5000000
+    },
+    {
+      "block": 20590474,
+      "index": 339,
+      "kind": "destroyed",
+      "micro": 55000000
+    },
+    {
+      "block": 20590483,
+      "index": 218,
+      "kind": "destroyed",
+      "micro": 2256416601
+    },
+    {
+      "block": 20590493,
+      "index": 274,
+      "kind": "destroyed",
+      "micro": 551360000
+    },
+    {
+      "block": 20590504,
+      "index": 312,
+      "kind": "destroyed",
+      "micro": 175736562
+    },
+    {
+      "block": 20590520,
+      "index": 407,
+      "kind": "destroyed",
+      "micro": 349803417
+    },
+    {
+      "block": 20590790,
+      "index": 107,
+      "kind": "destroyed",
+      "micro": 440310000
+    },
+    {
+      "block": 20591545,
+      "index": 370,
+      "kind": "destroyed",
+      "micro": 1695745154
+    },
+    {
+      "block": 20591608,
+      "index": 537,
+      "kind": "destroyed",
+      "micro": 100400465
+    },
+    {
+      "block": 20591609,
+      "index": 383,
+      "kind": "destroyed",
+      "micro": 56314797
+    },
+    {
+      "block": 20591611,
+      "index": 200,
+      "kind": "destroyed",
+      "micro": 2504460000
+    },
+    {
+      "block": 20591613,
+      "index": 586,
+      "kind": "destroyed",
+      "micro": 1990000000
+    },
+    {
+      "block": 20591613,
+      "index": 589,
+      "kind": "destroyed",
+      "micro": 46000000
+    },
+    {
+      "block": 20591615,
+      "index": 403,
+      "kind": "destroyed",
+      "micro": 3225000000
+    },
+    {
+      "block": 20591616,
+      "index": 401,
+      "kind": "destroyed",
+      "micro": 496000000
+    },
+    {
+      "block": 20591617,
+      "index": 474,
+      "kind": "destroyed",
+      "micro": 46000000
+    },
+    {
+      "block": 20591620,
+      "index": 218,
+      "kind": "destroyed",
+      "micro": 83000000
+    },
+    {
+      "block": 20591621,
+      "index": 641,
+      "kind": "destroyed",
+      "micro": 523799801
+    },
+    {
+      "block": 20591626,
+      "index": 255,
+      "kind": "destroyed",
+      "micro": 144747893
+    },
+    {
+      "block": 20591629,
+      "index": 89,
+      "kind": "destroyed",
+      "micro": 90444995
+    },
+    {
+      "block": 20591634,
+      "index": 153,
+      "kind": "destroyed",
+      "micro": 1965000000
+    },
+    {
+      "block": 20591636,
+      "index": 315,
+      "kind": "destroyed",
+      "micro": 46800000
+    },
+    {
+      "block": 20591638,
+      "index": 323,
+      "kind": "destroyed",
+      "micro": 79872809
+    },
+    {
+      "block": 20591643,
+      "index": 223,
+      "kind": "destroyed",
+      "micro": 817000000
+    },
+    {
+      "block": 20591644,
+      "index": 261,
+      "kind": "destroyed",
+      "micro": 1500000000
+    },
+    {
+      "block": 20591647,
+      "index": 286,
+      "kind": "destroyed",
+      "micro": 356693520
+    },
+    {
+      "block": 20591648,
+      "index": 250,
+      "kind": "destroyed",
+      "micro": 1985000000
+    },
+    {
+      "block": 20591650,
+      "index": 538,
+      "kind": "destroyed",
+      "micro": 580220480
+    },
+    {
+      "block": 20591650,
+      "index": 541,
+      "kind": "destroyed",
+      "micro": 2170571400
+    },
+    {
+      "block": 20591651,
+      "index": 620,
+      "kind": "destroyed",
+      "micro": 49000000
+    },
+    {
+      "block": 20591653,
+      "index": 324,
+      "kind": "destroyed",
+      "micro": 335142850
+    },
+    {
+      "block": 20591656,
+      "index": 318,
+      "kind": "destroyed",
+      "micro": 50393034
+    },
+    {
+      "block": 20591659,
+      "index": 293,
+      "kind": "destroyed",
+      "micro": 197000000
+    },
+    {
+      "block": 20591661,
+      "index": 345,
+      "kind": "destroyed",
+      "micro": 544470000
+    },
+    {
+      "block": 20591662,
+      "index": 390,
+      "kind": "destroyed",
+      "micro": 2000000
+    },
+    {
+      "block": 20591663,
+      "index": 358,
+      "kind": "destroyed",
+      "micro": 200837606
+    },
+    {
+      "block": 20591665,
+      "index": 552,
+      "kind": "destroyed",
+      "micro": 76810000
+    },
+    {
+      "block": 20591667,
+      "index": 257,
+      "kind": "destroyed",
+      "micro": 22000000
+    },
+    {
+      "block": 20591670,
+      "index": 605,
+      "kind": "destroyed",
+      "micro": 18001000000
+    },
+    {
+      "block": 20591672,
+      "index": 439,
+      "kind": "destroyed",
+      "micro": 266000000
+    },
+    {
+      "block": 20591673,
+      "index": 369,
+      "kind": "destroyed",
+      "micro": 330850000
+    },
+    {
+      "block": 20591676,
+      "index": 282,
+      "kind": "destroyed",
+      "micro": 975500000
+    },
+    {
+      "block": 20591677,
+      "index": 462,
+      "kind": "destroyed",
+      "micro": 1445805900
+    },
+    {
+      "block": 20591684,
+      "index": 67,
+      "kind": "destroyed",
+      "micro": 3392000000
+    },
+    {
+      "block": 20591690,
+      "index": 310,
+      "kind": "destroyed",
+      "micro": 46000000
+    },
+    {
+      "block": 20591692,
+      "index": 447,
+      "kind": "destroyed",
+      "micro": 1460120677
+    },
+    {
+      "block": 20591697,
+      "index": 140,
+      "kind": "destroyed",
+      "micro": 74206546
+    },
+    {
+      "block": 20591701,
+      "index": 1036,
+      "kind": "destroyed",
+      "micro": 519000000
+    },
+    {
+      "block": 20591705,
+      "index": 355,
+      "kind": "destroyed",
+      "micro": 8525000000
+    },
+    {
+      "block": 20591708,
+      "index": 226,
+      "kind": "destroyed",
+      "micro": 414660000
+    },
+    {
+      "block": 20591711,
+      "index": 149,
+      "kind": "destroyed",
+      "micro": 67679901
+    },
+    {
+      "block": 20591714,
+      "index": 522,
+      "kind": "destroyed",
+      "micro": 265000000
+    },
+    {
+      "block": 20591716,
+      "index": 318,
+      "kind": "destroyed",
+      "micro": 2000000000
+    },
+    {
+      "block": 20591725,
+      "index": 243,
+      "kind": "destroyed",
+      "micro": 599839512
+    },
+    {
+      "block": 20591730,
+      "index": 257,
+      "kind": "destroyed",
+      "micro": 2290000000
+    },
+    {
+      "block": 20591740,
+      "index": 478,
+      "kind": "destroyed",
+      "micro": 212800000
+    },
+    {
+      "block": 20591741,
+      "index": 564,
+      "kind": "destroyed",
+      "micro": 100049435
+    },
+    {
+      "block": 20591746,
+      "index": 529,
+      "kind": "destroyed",
+      "micro": 1000000000
+    },
+    {
+      "block": 20591748,
+      "index": 412,
+      "kind": "destroyed",
+      "micro": 1500000000
+    },
+    {
+      "block": 20591750,
+      "index": 281,
+      "kind": "destroyed",
+      "micro": 152634581
+    },
+    {
+      "block": 20591751,
+      "index": 438,
+      "kind": "destroyed",
+      "micro": 1595899513
+    },
+    {
+      "block": 20591772,
+      "index": 273,
+      "kind": "destroyed",
+      "micro": 301580000
+    },
+    {
+      "block": 20591772,
+      "index": 276,
+      "kind": "destroyed",
+      "micro": 100940000
+    },
+    {
+      "block": 20591775,
+      "index": 372,
+      "kind": "destroyed",
+      "micro": 38768818
+    },
+    {
+      "block": 20591778,
+      "index": 913,
+      "kind": "destroyed",
+      "micro": 4076000000
+    },
+    {
+      "block": 20591780,
+      "index": 534,
+      "kind": "destroyed",
+      "micro": 860000
+    },
+    {
+      "block": 20591783,
+      "index": 307,
+      "kind": "destroyed",
+      "micro": 2099146000
+    },
+    {
+      "block": 20591786,
+      "index": 304,
+      "kind": "destroyed",
+      "micro": 85000000
+    },
+    {
+      "block": 20591789,
+      "index": 390,
+      "kind": "destroyed",
+      "micro": 88888967
+    },
+    {
+      "block": 20591794,
+      "index": 301,
+      "kind": "destroyed",
+      "micro": 5266563712
+    },
+    {
+      "block": 20591801,
+      "index": 410,
+      "kind": "destroyed",
+      "micro": 40000000
+    },
+    {
+      "block": 20591806,
+      "index": 355,
+      "kind": "destroyed",
+      "micro": 49910000
+    },
+    {
+      "block": 20591809,
+      "index": 380,
+      "kind": "destroyed",
+      "micro": 13216500
+    },
+    {
+      "block": 20591811,
+      "index": 579,
+      "kind": "destroyed",
+      "micro": 157929602
+    },
+    {
+      "block": 20591814,
+      "index": 571,
+      "kind": "destroyed",
+      "micro": 80166199
+    },
+    {
+      "block": 20591818,
+      "index": 140,
+      "kind": "destroyed",
+      "micro": 928897924
+    },
+    {
+      "block": 20591824,
+      "index": 420,
+      "kind": "destroyed",
+      "micro": 139430724
+    },
+    {
+      "block": 20591831,
+      "index": 713,
+      "kind": "destroyed",
+      "micro": 996000000
+    },
+    {
+      "block": 20591833,
+      "index": 328,
+      "kind": "destroyed",
+      "micro": 93967872
+    },
+    {
+      "block": 20591836,
+      "index": 430,
+      "kind": "destroyed",
+      "micro": 57536642
+    },
+    {
+      "block": 20591845,
+      "index": 546,
+      "kind": "destroyed",
+      "micro": 996800000
+    },
+    {
+      "block": 20591851,
+      "index": 410,
+      "kind": "destroyed",
+      "micro": 2000000
+    },
+    {
+      "block": 20591871,
+      "index": 267,
+      "kind": "destroyed",
+      "micro": 396374961
+    },
+    {
+      "block": 20591872,
+      "index": 414,
+      "kind": "destroyed",
+      "micro": 1035000000
+    },
+    {
+      "block": 20591874,
+      "index": 630,
+      "kind": "destroyed",
+      "micro": 899068132
+    },
+    {
+      "block": 20591935,
+      "index": 456,
+      "kind": "destroyed",
+      "micro": 281678287
+    },
+    {
+      "block": 20591937,
+      "index": 134,
+      "kind": "destroyed",
+      "micro": 86800000
+    },
+    {
+      "block": 20622468,
+      "index": 351,
+      "kind": "destroyed",
+      "micro": 100000000000
+    },
+    {
+      "block": 20622470,
+      "index": 408,
+      "kind": "destroyed",
+      "micro": 100000000000
+    },
+    {
+      "block": 20622472,
+      "index": 473,
+      "kind": "destroyed",
+      "micro": 947883449244
+    },
+    {
+      "block": 20622472,
+      "index": 476,
+      "kind": "destroyed",
+      "micro": 442453660288
+    },
+    {
+      "block": 20761208,
+      "index": 380,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 20778536,
+      "index": 291,
+      "kind": "destroyed",
+      "micro": 3186880806
+    },
+    {
+      "block": 20778538,
+      "index": 279,
+      "kind": "destroyed",
+      "micro": 10000000000
+    },
+    {
+      "block": 20778542,
+      "index": 333,
+      "kind": "destroyed",
+      "micro": 88500000000
+    },
+    {
+      "block": 20778544,
+      "index": 242,
+      "kind": "destroyed",
+      "micro": 32957659325
+    },
+    {
+      "block": 20778546,
+      "index": 331,
+      "kind": "destroyed",
+      "micro": 9300180109
+    },
+    {
+      "block": 20778546,
+      "index": 334,
+      "kind": "destroyed",
+      "micro": 2001010002
+    },
+    {
+      "block": 20778552,
+      "index": 390,
+      "kind": "destroyed",
+      "micro": 2700000000
+    },
+    {
+      "block": 20778554,
+      "index": 625,
+      "kind": "destroyed",
+      "micro": 700050026
+    },
+    {
+      "block": 20778558,
+      "index": 393,
+      "kind": "destroyed",
+      "micro": 200000000
+    },
+    {
+      "block": 20778559,
+      "index": 409,
+      "kind": "destroyed",
+      "micro": 839994000000
+    },
+    {
+      "block": 20828116,
+      "index": 656,
+      "kind": "destroyed",
+      "micro": 1059660906691
+    },
+    {
+      "block": 20828116,
+      "index": 659,
+      "kind": "destroyed",
+      "micro": 1000000000000
+    },
+    {
+      "block": 20828120,
+      "index": 508,
+      "kind": "destroyed",
+      "micro": 2000000000000
+    },
+    {
+      "block": 20828121,
+      "index": 368,
+      "kind": "destroyed",
+      "micro": 2000000000000
+    },
+    {
+      "block": 20828122,
+      "index": 326,
+      "kind": "destroyed",
+      "micro": 8074219047070
+    },
+    {
+      "block": 20922233,
+      "index": 192,
+      "kind": "destroyed",
+      "micro": 116446998421
+    },
+    {
+      "block": 20978722,
+      "index": 736,
+      "kind": "destroyed",
+      "micro": 649907670148
+    },
+    {
+      "block": 21015117,
+      "index": 312,
+      "kind": "destroyed",
+      "micro": 5000000000000
+    },
+    {
+      "block": 21015118,
+      "index": 374,
+      "kind": "destroyed",
+      "micro": 20000000000000
+    },
+    {
+      "block": 21129428,
+      "index": 343,
+      "kind": "issue",
+      "micro": 2000000000000000
+    },
+    {
+      "block": 21129748,
+      "index": 434,
+      "kind": "destroyed",
+      "micro": 741116676528
+    },
+    {
+      "block": 21129750,
+      "index": 399,
+      "kind": "destroyed",
+      "micro": 1985000000
+    },
+    {
+      "block": 21129751,
+      "index": 291,
+      "kind": "destroyed",
+      "micro": 31181347149
+    },
+    {
+      "block": 21129752,
+      "index": 380,
+      "kind": "destroyed",
+      "micro": 2018180000
+    },
+    {
+      "block": 21144004,
+      "index": 334,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21145380,
+      "index": 444,
+      "kind": "destroyed",
+      "micro": 875855120650
+    },
+    {
+      "block": 21153165,
+      "index": 287,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21165830,
+      "index": 422,
+      "kind": "issue",
+      "micro": 2000000000000000
+    },
+    {
+      "block": 21179246,
+      "index": 378,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21183679,
+      "index": 277,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21196373,
+      "index": 352,
+      "kind": "destroyed",
+      "micro": 1404260086671
+    },
+    {
+      "block": 21196373,
+      "index": 355,
+      "kind": "destroyed",
+      "micro": 124257714999
+    },
+    {
+      "block": 21196374,
+      "index": 419,
+      "kind": "destroyed",
+      "micro": 4340000000000
+    },
+    {
+      "block": 21196374,
+      "index": 422,
+      "kind": "destroyed",
+      "micro": 577578210000
+    },
+    {
+      "block": 21196375,
+      "index": 362,
+      "kind": "destroyed",
+      "micro": 3290000000000
+    },
+    {
+      "block": 21215332,
+      "index": 475,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21215740,
+      "index": 452,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21223914,
+      "index": 366,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21231272,
+      "index": 318,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21244559,
+      "index": 296,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21252008,
+      "index": 226,
+      "kind": "issue",
+      "micro": 2000000000000000
+    },
+    {
+      "block": 21293818,
+      "index": 394,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21317354,
+      "index": 520,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21332302,
+      "index": 327,
+      "kind": "destroyed",
+      "micro": 732196973704
+    },
+    {
+      "block": 21337187,
+      "index": 149,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21345838,
+      "index": 198,
+      "kind": "issue",
+      "micro": 2000000000000000
+    },
+    {
+      "block": 21379577,
+      "index": 698,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21387495,
+      "index": 300,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21395682,
+      "index": 368,
+      "kind": "destroyed",
+      "micro": 119407500000
+    },
+    {
+      "block": 21395682,
+      "index": 371,
+      "kind": "destroyed",
+      "micro": 241540682387
+    },
+    {
+      "block": 21395682,
+      "index": 374,
+      "kind": "destroyed",
+      "micro": 254595137237
+    },
+    {
+      "block": 21433592,
+      "index": 114,
+      "kind": "destroyed",
+      "micro": 370582607980
+    },
+    {
+      "block": 21433595,
+      "index": 229,
+      "kind": "destroyed",
+      "micro": 6622760000
+    },
+    {
+      "block": 21433596,
+      "index": 276,
+      "kind": "destroyed",
+      "micro": 7000333000
+    },
+    {
+      "block": 21433598,
+      "index": 252,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 21433599,
+      "index": 220,
+      "kind": "destroyed",
+      "micro": 500002180000
+    },
+    {
+      "block": 21433599,
+      "index": 340,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 21539228,
+      "index": 324,
+      "kind": "destroyed",
+      "micro": 87121574786
+    },
+    {
+      "block": 21539228,
+      "index": 327,
+      "kind": "destroyed",
+      "micro": 2203728066263
+    },
+    {
+      "block": 21632147,
+      "index": 289,
+      "kind": "destroyed",
+      "micro": 330000026094
+    },
+    {
+      "block": 21632155,
+      "index": 240,
+      "kind": "destroyed",
+      "micro": 316608629433
+    },
+    {
+      "block": 21675970,
+      "index": 325,
+      "kind": "destroyed",
+      "micro": 14761446126
+    },
+    {
+      "block": 21691781,
+      "index": 231,
+      "kind": "destroyed",
+      "micro": 232023000000
+    },
+    {
+      "block": 21691781,
+      "index": 234,
+      "kind": "destroyed",
+      "micro": 33103000000
+    },
+    {
+      "block": 21777733,
+      "index": 378,
+      "kind": "destroyed",
+      "micro": 352047497816
+    },
+    {
+      "block": 21832693,
+      "index": 410,
+      "kind": "destroyed",
+      "micro": 1234593286111
+    },
+    {
+      "block": 21832694,
+      "index": 387,
+      "kind": "destroyed",
+      "micro": 1643072754068
+    },
+    {
+      "block": 21832694,
+      "index": 390,
+      "kind": "destroyed",
+      "micro": 406406349459
+    },
+    {
+      "block": 21919441,
+      "index": 424,
+      "kind": "destroyed",
+      "micro": 259012134673
+    },
+    {
+      "block": 21919442,
+      "index": 380,
+      "kind": "destroyed",
+      "micro": 523207026397
+    },
+    {
+      "block": 21947671,
+      "index": 963,
+      "kind": "redeem",
+      "micro": 2000000000000000
+    },
+    {
+      "block": 21958889,
+      "index": 261,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 21988049,
+      "index": 428,
+      "kind": "destroyed",
+      "micro": 1227026227025
+    },
+    {
+      "block": 22026945,
+      "index": 1309,
+      "kind": "destroyed",
+      "micro": 4054772987
+    },
+    {
+      "block": 22026945,
+      "index": 1312,
+      "kind": "destroyed",
+      "micro": 321198954090
+    },
+    {
+      "block": 22047637,
+      "index": 529,
+      "kind": "destroyed",
+      "micro": 4725000000000
+    },
+    {
+      "block": 22047638,
+      "index": 262,
+      "kind": "destroyed",
+      "micro": 4975000000000
+    },
+    {
+      "block": 22047640,
+      "index": 21,
+      "kind": "destroyed",
+      "micro": 9016611985641
+    },
+    {
+      "block": 22047640,
+      "index": 545,
+      "kind": "destroyed",
+      "micro": 596882261945
+    },
+    {
+      "block": 22047640,
+      "index": 548,
+      "kind": "destroyed",
+      "micro": 301689094606
+    },
+    {
+      "block": 22047640,
+      "index": 551,
+      "kind": "destroyed",
+      "micro": 210002034400
+    },
+    {
+      "block": 22067844,
+      "index": 366,
+      "kind": "destroyed",
+      "micro": 6000000000
+    },
+    {
+      "block": 22067844,
+      "index": 369,
+      "kind": "destroyed",
+      "micro": 7246954849
+    },
+    {
+      "block": 22067844,
+      "index": 372,
+      "kind": "destroyed",
+      "micro": 153953152518
+    },
+    {
+      "block": 22067845,
+      "index": 424,
+      "kind": "destroyed",
+      "micro": 3619000000
+    },
+    {
+      "block": 22067845,
+      "index": 427,
+      "kind": "destroyed",
+      "micro": 7942700000
+    },
+    {
+      "block": 22067845,
+      "index": 430,
+      "kind": "destroyed",
+      "micro": 7004093300
+    },
+    {
+      "block": 22067845,
+      "index": 435,
+      "kind": "destroyed",
+      "micro": 17571297201
+    },
+    {
+      "block": 22067846,
+      "index": 351,
+      "kind": "destroyed",
+      "micro": 19952878654
+    },
+    {
+      "block": 22075256,
+      "index": 330,
+      "kind": "destroyed",
+      "micro": 991973806627
+    },
+    {
+      "block": 22082395,
+      "index": 187,
+      "kind": "destroyed",
+      "micro": 1410115439410
+    },
+    {
+      "block": 22122725,
+      "index": 255,
+      "kind": "destroyed",
+      "micro": 1123351576980
+    },
+    {
+      "block": 22138342,
+      "index": 472,
+      "kind": "destroyed",
+      "micro": 3026949099
+    },
+    {
+      "block": 22138342,
+      "index": 475,
+      "kind": "destroyed",
+      "micro": 40001000000
+    },
+    {
+      "block": 22170792,
+      "index": 815,
+      "kind": "destroyed",
+      "micro": 223743002000
+    },
+    {
+      "block": 22170792,
+      "index": 818,
+      "kind": "destroyed",
+      "micro": 242406102000
+    },
+    {
+      "block": 22170792,
+      "index": 821,
+      "kind": "destroyed",
+      "micro": 220000000000
+    },
+    {
+      "block": 22170794,
+      "index": 7374,
+      "kind": "destroyed",
+      "micro": 235680000000
+    },
+    {
+      "block": 22170794,
+      "index": 7377,
+      "kind": "destroyed",
+      "micro": 683652000000
+    },
+    {
+      "block": 22170796,
+      "index": 1409,
+      "kind": "destroyed",
+      "micro": 109858506954
+    },
+    {
+      "block": 22225340,
+      "index": 339,
+      "kind": "destroyed",
+      "micro": 368394000000
+    },
+    {
+      "block": 22225340,
+      "index": 342,
+      "kind": "destroyed",
+      "micro": 3249104018068
+    },
+    {
+      "block": 22254980,
+      "index": 450,
+      "kind": "redeem",
+      "micro": 1800000000000000
+    },
+    {
+      "block": 22275310,
+      "index": 442,
+      "kind": "destroyed",
+      "micro": 1285540357235
+    },
+    {
+      "block": 22275310,
+      "index": 445,
+      "kind": "destroyed",
+      "micro": 1275940000000
+    },
+    {
+      "block": 22275310,
+      "index": 448,
+      "kind": "destroyed",
+      "micro": 1330000550000
+    },
+    {
+      "block": 22275310,
+      "index": 451,
+      "kind": "destroyed",
+      "micro": 3121468387334
+    },
+    {
+      "block": 22275311,
+      "index": 194,
+      "kind": "destroyed",
+      "micro": 883164503594
+    },
+    {
+      "block": 22275311,
+      "index": 197,
+      "kind": "destroyed",
+      "micro": 1500010000000
+    },
+    {
+      "block": 22275311,
+      "index": 200,
+      "kind": "destroyed",
+      "micro": 8650647177773
+    },
+    {
+      "block": 22275311,
+      "index": 203,
+      "kind": "destroyed",
+      "micro": 2000010000000
+    },
+    {
+      "block": 22275312,
+      "index": 666,
+      "kind": "destroyed",
+      "micro": 1283763822976
+    },
+    {
+      "block": 22275312,
+      "index": 670,
+      "kind": "destroyed",
+      "micro": 1943188074578
+    },
+    {
+      "block": 22316268,
+      "index": 271,
+      "kind": "redeem",
+      "micro": 1500000000000000
+    },
+    {
+      "block": 22320108,
+      "index": 602,
+      "kind": "destroyed",
+      "micro": 1392623002000
+    },
+    {
+      "block": 22320109,
+      "index": 422,
+      "kind": "destroyed",
+      "micro": 503680429653
+    },
+    {
+      "block": 22320109,
+      "index": 425,
+      "kind": "destroyed",
+      "micro": 59913664478
+    },
+    {
+      "block": 22320109,
+      "index": 428,
+      "kind": "destroyed",
+      "micro": 195330265630
+    },
+    {
+      "block": 22320109,
+      "index": 431,
+      "kind": "destroyed",
+      "micro": 408324323733
+    },
+    {
+      "block": 22333068,
+      "index": 346,
+      "kind": "destroyed",
+      "micro": 64376000000
+    },
+    {
+      "block": 22338393,
+      "index": 166,
+      "kind": "destroyed",
+      "micro": 99630546114
+    },
+    {
+      "block": 22344393,
+      "index": 235,
+      "kind": "destroyed",
+      "micro": 1525028200939
+    },
+    {
+      "block": 22344393,
+      "index": 238,
+      "kind": "destroyed",
+      "micro": 1729218135472
+    },
+    {
+      "block": 22344393,
+      "index": 241,
+      "kind": "destroyed",
+      "micro": 696755641955
+    },
+    {
+      "block": 22344393,
+      "index": 244,
+      "kind": "destroyed",
+      "micro": 586161100000
+    },
+    {
+      "block": 22344394,
+      "index": 571,
+      "kind": "destroyed",
+      "micro": 400000000000
+    },
+    {
+      "block": 22344394,
+      "index": 574,
+      "kind": "destroyed",
+      "micro": 400000000000
+    },
+    {
+      "block": 22344394,
+      "index": 577,
+      "kind": "destroyed",
+      "micro": 500000060000
+    },
+    {
+      "block": 22344394,
+      "index": 580,
+      "kind": "destroyed",
+      "micro": 400000200000
+    },
+    {
+      "block": 22344395,
+      "index": 511,
+      "kind": "destroyed",
+      "micro": 400000000000
+    },
+    {
+      "block": 22344395,
+      "index": 514,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 22344395,
+      "index": 517,
+      "kind": "destroyed",
+      "micro": 500000010000
+    },
+    {
+      "block": 22344395,
+      "index": 520,
+      "kind": "destroyed",
+      "micro": 500001596704
+    },
+    {
+      "block": 22344395,
+      "index": 523,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 22344396,
+      "index": 405,
+      "kind": "destroyed",
+      "micro": 1246850000
+    },
+    {
+      "block": 22344396,
+      "index": 408,
+      "kind": "destroyed",
+      "micro": 500000000020
+    },
+    {
+      "block": 22344396,
+      "index": 411,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 22344396,
+      "index": 414,
+      "kind": "destroyed",
+      "micro": 200000000
+    },
+    {
+      "block": 22344397,
+      "index": 395,
+      "kind": "destroyed",
+      "micro": 500000010000
+    },
+    {
+      "block": 22344397,
+      "index": 398,
+      "kind": "destroyed",
+      "micro": 500000000000
+    },
+    {
+      "block": 22344397,
+      "index": 401,
+      "kind": "destroyed",
+      "micro": 400000500000
+    },
+    {
+      "block": 22344397,
+      "index": 404,
+      "kind": "destroyed",
+      "micro": 400000340000
+    },
+    {
+      "block": 22344398,
+      "index": 691,
+      "kind": "destroyed",
+      "micro": 400000000000
+    },
+    {
+      "block": 22344398,
+      "index": 694,
+      "kind": "destroyed",
+      "micro": 400000000072
+    },
+    {
+      "block": 22344398,
+      "index": 697,
+      "kind": "destroyed",
+      "micro": 400000000000
+    },
+    {
+      "block": 22344398,
+      "index": 700,
+      "kind": "destroyed",
+      "micro": 400000000000
+    },
+    {
+      "block": 22344398,
+      "index": 703,
+      "kind": "destroyed",
+      "micro": 400000000000
+    },
+    {
+      "block": 22344399,
+      "index": 428,
+      "kind": "destroyed",
+      "micro": 400000252827
+    },
+    {
+      "block": 22376454,
+      "index": 656,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 22376475,
+      "index": 311,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 22397041,
+      "index": 236,
+      "kind": "destroyed",
+      "micro": 63842144150
+    },
+    {
+      "block": 22425310,
+      "index": 7,
+      "kind": "destroyed",
+      "micro": 266907000000
+    },
+    {
+      "block": 22425311,
+      "index": 332,
+      "kind": "destroyed",
+      "micro": 10815569750
+    },
+    {
+      "block": 22425311,
+      "index": 335,
+      "kind": "destroyed",
+      "micro": 16026737049
+    },
+    {
+      "block": 22425311,
+      "index": 338,
+      "kind": "destroyed",
+      "micro": 23378947287
+    },
+    {
+      "block": 22425405,
+      "index": 364,
+      "kind": "destroyed",
+      "micro": 120003011914
+    },
+    {
+      "block": 22469544,
+      "index": 435,
+      "kind": "destroyed",
+      "micro": 400070237948
+    },
+    {
+      "block": 22469544,
+      "index": 438,
+      "kind": "destroyed",
+      "micro": 53007018000
+    },
+    {
+      "block": 22469545,
+      "index": 325,
+      "kind": "destroyed",
+      "micro": 20336152126
+    },
+    {
+      "block": 22518940,
+      "index": 163,
+      "kind": "destroyed",
+      "micro": 85890119457
+    },
+    {
+      "block": 22518941,
+      "index": 80,
+      "kind": "destroyed",
+      "micro": 103328513555
+    },
+    {
+      "block": 22532889,
+      "index": 158,
+      "kind": "redeem",
+      "micro": 1500000000000000
+    },
+    {
+      "block": 22534373,
+      "index": 593,
+      "kind": "destroyed",
+      "micro": 1210734963242
+    },
+    {
+      "block": 22547735,
+      "index": 665,
+      "kind": "destroyed",
+      "micro": 100010000000
+    },
+    {
+      "block": 22567908,
+      "index": 544,
+      "kind": "destroyed",
+      "micro": 355796492200
+    },
+    {
+      "block": 22577904,
+      "index": 850,
+      "kind": "destroyed",
+      "micro": 20000000000
+    },
+    {
+      "block": 22591316,
+      "index": 591,
+      "kind": "destroyed",
+      "micro": 3200000000
+    },
+    {
+      "block": 22619628,
+      "index": 522,
+      "kind": "destroyed",
+      "micro": 53202557
+    },
+    {
+      "block": 22619628,
+      "index": 525,
+      "kind": "destroyed",
+      "micro": 50255265441
+    },
+    {
+      "block": 22640422,
+      "index": 913,
+      "kind": "destroyed",
+      "micro": 260004000000
+    },
+    {
+      "block": 22719557,
+      "index": 631,
+      "kind": "destroyed",
+      "micro": 200000000000
+    },
+    {
+      "block": 22719557,
+      "index": 634,
+      "kind": "destroyed",
+      "micro": 338492428797
+    },
+    {
+      "block": 22719557,
+      "index": 637,
+      "kind": "destroyed",
+      "micro": 6553026000000
+    },
+    {
+      "block": 22730179,
+      "index": 527,
+      "kind": "destroyed",
+      "micro": 2137276136000
+    },
+    {
+      "block": 22730180,
+      "index": 472,
+      "kind": "destroyed",
+      "micro": 64707708530000
+    },
+    {
+      "block": 22730180,
+      "index": 475,
+      "kind": "destroyed",
+      "micro": 2903914212488
+    },
+    {
+      "block": 22730180,
+      "index": 478,
+      "kind": "destroyed",
+      "micro": 87464642259005
+    },
+    {
+      "block": 22730180,
+      "index": 481,
+      "kind": "destroyed",
+      "micro": 30000000350000
+    },
+    {
+      "block": 22730181,
+      "index": 555,
+      "kind": "destroyed",
+      "micro": 8737741569083
+    },
+    {
+      "block": 22730234,
+      "index": 613,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 22731274,
+      "index": 260,
+      "kind": "destroyed",
+      "micro": 29413680820000
+    },
+    {
+      "block": 22731864,
+      "index": 701,
+      "kind": "destroyed",
+      "micro": 284340194862
+    },
+    {
+      "block": 22840980,
+      "index": 398,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 22882269,
+      "index": 666,
+      "kind": "destroyed",
+      "micro": 168232200242
+    },
+    {
+      "block": 22882270,
+      "index": 274,
+      "kind": "destroyed",
+      "micro": 80185635458
+    },
+    {
+      "block": 22882270,
+      "index": 277,
+      "kind": "destroyed",
+      "micro": 379381271909
+    },
+    {
+      "block": 22882270,
+      "index": 280,
+      "kind": "destroyed",
+      "micro": 200011010000
+    },
+    {
+      "block": 22932142,
+      "index": 590,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 22932143,
+      "index": 553,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 22937839,
+      "index": 501,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 22938797,
+      "index": 484,
+      "kind": "destroyed",
+      "micro": 21568549163
+    },
+    {
+      "block": 22990385,
+      "index": 835,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 22990385,
+      "index": 838,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 22991411,
+      "index": 164,
+      "kind": "destroyed",
+      "micro": 1537935771225
+    },
+    {
+      "block": 22991411,
+      "index": 167,
+      "kind": "destroyed",
+      "micro": 38309943545
+    },
+    {
+      "block": 22991411,
+      "index": 170,
+      "kind": "destroyed",
+      "micro": 168000011500
+    },
+    {
+      "block": 22991411,
+      "index": 173,
+      "kind": "destroyed",
+      "micro": 138072319110
+    },
+    {
+      "block": 22991412,
+      "index": 1479,
+      "kind": "destroyed",
+      "micro": 50000000000
+    },
+    {
+      "block": 22991412,
+      "index": 1482,
+      "kind": "destroyed",
+      "micro": 225378924067
+    },
+    {
+      "block": 22991412,
+      "index": 1485,
+      "kind": "destroyed",
+      "micro": 159304520886
+    },
+    {
+      "block": 22991412,
+      "index": 1488,
+      "kind": "destroyed",
+      "micro": 1008902606307
+    },
+    {
+      "block": 23019700,
+      "index": 748,
+      "kind": "destroyed",
+      "micro": 929923305979
+    },
+    {
+      "block": 23019700,
+      "index": 751,
+      "kind": "destroyed",
+      "micro": 292879814664
+    },
+    {
+      "block": 23034310,
+      "index": 895,
+      "kind": "destroyed",
+      "micro": 6323671144604
+    },
+    {
+      "block": 23034312,
+      "index": 893,
+      "kind": "destroyed",
+      "micro": 6290000000000
+    },
+    {
+      "block": 23034313,
+      "index": 517,
+      "kind": "destroyed",
+      "micro": 960007896281
+    },
+    {
+      "block": 23034314,
+      "index": 225,
+      "kind": "destroyed",
+      "micro": 210360820000
+    },
+    {
+      "block": 23034314,
+      "index": 228,
+      "kind": "destroyed",
+      "micro": 42371500626
+    },
+    {
+      "block": 23034314,
+      "index": 231,
+      "kind": "destroyed",
+      "micro": 509499966120
+    },
+    {
+      "block": 23034314,
+      "index": 234,
+      "kind": "destroyed",
+      "micro": 65000000000
+    },
+    {
+      "block": 23034315,
+      "index": 351,
+      "kind": "destroyed",
+      "micro": 168188002231
+    },
+    {
+      "block": 23034316,
+      "index": 544,
+      "kind": "destroyed",
+      "micro": 50000000000
+    },
+    {
+      "block": 23034316,
+      "index": 547,
+      "kind": "destroyed",
+      "micro": 64117161803
+    },
+    {
+      "block": 23034317,
+      "index": 226,
+      "kind": "destroyed",
+      "micro": 200000039646
+    },
+    {
+      "block": 23034317,
+      "index": 229,
+      "kind": "destroyed",
+      "micro": 238380972807
+    },
+    {
+      "block": 23034317,
+      "index": 232,
+      "kind": "destroyed",
+      "micro": 3275100094002
+    },
+    {
+      "block": 23070067,
+      "index": 654,
+      "kind": "destroyed",
+      "micro": 332017420458
+    },
+    {
+      "block": 23070068,
+      "index": 615,
+      "kind": "destroyed",
+      "micro": 70150012502
+    },
+    {
+      "block": 23070069,
+      "index": 455,
+      "kind": "destroyed",
+      "micro": 202891100578
+    },
+    {
+      "block": 23070072,
+      "index": 567,
+      "kind": "destroyed",
+      "micro": 29606147330
+    },
+    {
+      "block": 23070073,
+      "index": 746,
+      "kind": "destroyed",
+      "micro": 114006881525
+    },
+    {
+      "block": 23070073,
+      "index": 749,
+      "kind": "destroyed",
+      "micro": 237284929601
+    },
+    {
+      "block": 23070074,
+      "index": 530,
+      "kind": "destroyed",
+      "micro": 132416452537
+    },
+    {
+      "block": 23070075,
+      "index": 424,
+      "kind": "destroyed",
+      "micro": 65050988604
+    },
+    {
+      "block": 23119911,
+      "index": 494,
+      "kind": "destroyed",
+      "micro": 146037464317
+    },
+    {
+      "block": 23119912,
+      "index": 563,
+      "kind": "destroyed",
+      "micro": 74785600581
+    },
+    {
+      "block": 23119912,
+      "index": 568,
+      "kind": "destroyed",
+      "micro": 58913810600
+    },
+    {
+      "block": 23119913,
+      "index": 599,
+      "kind": "destroyed",
+      "micro": 9765619459
+    },
+    {
+      "block": 23119913,
+      "index": 602,
+      "kind": "destroyed",
+      "micro": 9303810992
+    },
+    {
+      "block": 23119914,
+      "index": 615,
+      "kind": "destroyed",
+      "micro": 86269052
+    },
+    {
+      "block": 23119915,
+      "index": 394,
+      "kind": "destroyed",
+      "micro": 5950038090
+    },
+    {
+      "block": 23119916,
+      "index": 709,
+      "kind": "destroyed",
+      "micro": 12938936107
+    },
+    {
+      "block": 23119917,
+      "index": 518,
+      "kind": "destroyed",
+      "micro": 4382941297
+    },
+    {
+      "block": 23119917,
+      "index": 521,
+      "kind": "destroyed",
+      "micro": 4346255724
+    },
+    {
+      "block": 23119918,
+      "index": 648,
+      "kind": "destroyed",
+      "micro": 1280664052
+    },
+    {
+      "block": 23119919,
+      "index": 683,
+      "kind": "destroyed",
+      "micro": 9194117201
+    },
+    {
+      "block": 23119921,
+      "index": 898,
+      "kind": "destroyed",
+      "micro": 9774519421
+    },
+    {
+      "block": 23119922,
+      "index": 600,
+      "kind": "destroyed",
+      "micro": 4800015031
+    },
+    {
+      "block": 23119924,
+      "index": 1038,
+      "kind": "destroyed",
+      "micro": 6827812098
+    },
+    {
+      "block": 23119925,
+      "index": 546,
+      "kind": "destroyed",
+      "micro": 114292101818
+    },
+    {
+      "block": 23119925,
+      "index": 549,
+      "kind": "destroyed",
+      "micro": 400000033100
+    },
+    {
+      "block": 23119926,
+      "index": 787,
+      "kind": "destroyed",
+      "micro": 4613819082
+    },
+    {
+      "block": 23119926,
+      "index": 790,
+      "kind": "destroyed",
+      "micro": 8414520878
+    },
+    {
+      "block": 23119927,
+      "index": 444,
+      "kind": "destroyed",
+      "micro": 39542125442
+    },
+    {
+      "block": 23119928,
+      "index": 681,
+      "kind": "destroyed",
+      "micro": 237344024532
+    },
+    {
+      "block": 23119928,
+      "index": 687,
+      "kind": "destroyed",
+      "micro": 4500000000
+    },
+    {
+      "block": 23119929,
+      "index": 623,
+      "kind": "destroyed",
+      "micro": 65547912828
+    },
+    {
+      "block": 23119930,
+      "index": 636,
+      "kind": "destroyed",
+      "micro": 37023130000
+    },
+    {
+      "block": 23119930,
+      "index": 639,
+      "kind": "destroyed",
+      "micro": 17377511878
+    },
+    {
+      "block": 23119931,
+      "index": 554,
+      "kind": "destroyed",
+      "micro": 7870346662
+    },
+    {
+      "block": 23145634,
+      "index": 1019,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23182036,
+      "index": 977,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23195785,
+      "index": 570,
+      "kind": "destroyed",
+      "micro": 86412595708
+    },
+    {
+      "block": 23195786,
+      "index": 1321,
+      "kind": "destroyed",
+      "micro": 200000000000
+    },
+    {
+      "block": 23195787,
+      "index": 676,
+      "kind": "destroyed",
+      "micro": 57466683602
+    },
+    {
+      "block": 23195788,
+      "index": 734,
+      "kind": "destroyed",
+      "micro": 449972380332
+    },
+    {
+      "block": 23195789,
+      "index": 359,
+      "kind": "destroyed",
+      "micro": 133303782095
+    },
+    {
+      "block": 23233326,
+      "index": 825,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23240202,
+      "index": 1194,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23257005,
+      "index": 360,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23290713,
+      "index": 526,
+      "kind": "issue",
+      "micro": 2000000000000000
+    },
+    {
+      "block": 23319753,
+      "index": 507,
+      "kind": "destroyed",
+      "micro": 106376015452
+    },
+    {
+      "block": 23319754,
+      "index": 403,
+      "kind": "destroyed",
+      "micro": 1430804000000
+    },
+    {
+      "block": 23319755,
+      "index": 318,
+      "kind": "destroyed",
+      "micro": 1637363416590
+    },
+    {
+      "block": 23319756,
+      "index": 474,
+      "kind": "destroyed",
+      "micro": 1978017710000
+    },
+    {
+      "block": 23319757,
+      "index": 894,
+      "kind": "destroyed",
+      "micro": 4110000000000
+    },
+    {
+      "block": 23344510,
+      "index": 578,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23358693,
+      "index": 599,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23369929,
+      "index": 464,
+      "kind": "destroyed",
+      "micro": 158681038182
+    },
+    {
+      "block": 23369930,
+      "index": 481,
+      "kind": "destroyed",
+      "micro": 65482317862
+    },
+    {
+      "block": 23376206,
+      "index": 454,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23376418,
+      "index": 646,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23399504,
+      "index": 609,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23419544,
+      "index": 925,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23437044,
+      "index": 1486,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23451195,
+      "index": 597,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23486840,
+      "index": 760,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23486841,
+      "index": 430,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23498295,
+      "index": 680,
+      "kind": "destroyed",
+      "micro": 382519177745
+    },
+    {
+      "block": 23498296,
+      "index": 518,
+      "kind": "destroyed",
+      "micro": 961405106840
+    },
+    {
+      "block": 23507406,
+      "index": 243,
+      "kind": "destroyed",
+      "micro": 368964305957
+    },
+    {
+      "block": 23535302,
+      "index": 394,
+      "kind": "destroyed",
+      "micro": 149998800000
+    },
+    {
+      "block": 23535306,
+      "index": 685,
+      "kind": "destroyed",
+      "micro": 5047301741
+    },
+    {
+      "block": 23545588,
+      "index": 1245,
+      "kind": "destroyed",
+      "micro": 149527456461
+    },
+    {
+      "block": 23548702,
+      "index": 661,
+      "kind": "destroyed",
+      "micro": 225291045024
+    },
+    {
+      "block": 23548706,
+      "index": 1178,
+      "kind": "destroyed",
+      "micro": 380685044740
+    },
+    {
+      "block": 23548706,
+      "index": 1181,
+      "kind": "destroyed",
+      "micro": 6470108000000
+    },
+    {
+      "block": 23548709,
+      "index": 730,
+      "kind": "destroyed",
+      "micro": 960012001912
+    },
+    {
+      "block": 23548710,
+      "index": 396,
+      "kind": "destroyed",
+      "micro": 4260822780
+    },
+    {
+      "block": 23548711,
+      "index": 453,
+      "kind": "destroyed",
+      "micro": 1736380114378
+    },
+    {
+      "block": 23548711,
+      "index": 456,
+      "kind": "destroyed",
+      "micro": 87646566394
+    },
+    {
+      "block": 23548712,
+      "index": 501,
+      "kind": "destroyed",
+      "micro": 979869314497
+    },
+    {
+      "block": 23548715,
+      "index": 834,
+      "kind": "destroyed",
+      "micro": 102352000000
+    },
+    {
+      "block": 23548720,
+      "index": 689,
+      "kind": "destroyed",
+      "micro": 200141000000
+    },
+    {
+      "block": 23548721,
+      "index": 504,
+      "kind": "destroyed",
+      "micro": 892812000000
+    },
+    {
+      "block": 23548721,
+      "index": 507,
+      "kind": "destroyed",
+      "micro": 194288387704
+    },
+    {
+      "block": 23550396,
+      "index": 451,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23571226,
+      "index": 585,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23581441,
+      "index": 493,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23606873,
+      "index": 1082,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23610961,
+      "index": 656,
+      "kind": "destroyed",
+      "micro": 15759500000
+    },
+    {
+      "block": 23610962,
+      "index": 499,
+      "kind": "destroyed",
+      "micro": 2230142000000
+    },
+    {
+      "block": 23610962,
+      "index": 502,
+      "kind": "destroyed",
+      "micro": 10400809905
+    },
+    {
+      "block": 23610966,
+      "index": 958,
+      "kind": "destroyed",
+      "micro": 300110000000
+    },
+    {
+      "block": 23610967,
+      "index": 434,
+      "kind": "destroyed",
+      "micro": 16486860233
+    },
+    {
+      "block": 23610968,
+      "index": 532,
+      "kind": "destroyed",
+      "micro": 29116985700
+    },
+    {
+      "block": 23628082,
+      "index": 538,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23628083,
+      "index": 882,
+      "kind": "destroyed",
+      "micro": 2126021223487
+    },
+    {
+      "block": 23628086,
+      "index": 981,
+      "kind": "destroyed",
+      "micro": 206947319889
+    },
+    {
+      "block": 23628095,
+      "index": 537,
+      "kind": "destroyed",
+      "micro": 13144255049904
+    },
+    {
+      "block": 23649998,
+      "index": 564,
+      "kind": "destroyed",
+      "micro": 195288701338
+    },
+    {
+      "block": 23678256,
+      "index": 648,
+      "kind": "destroyed",
+      "micro": 76802736151
+    },
+    {
+      "block": 23678257,
+      "index": 871,
+      "kind": "destroyed",
+      "micro": 694649900
+    },
+    {
+      "block": 23678257,
+      "index": 874,
+      "kind": "destroyed",
+      "micro": 27889452254
+    },
+    {
+      "block": 23678258,
+      "index": 437,
+      "kind": "destroyed",
+      "micro": 25119295109
+    },
+    {
+      "block": 23728708,
+      "index": 841,
+      "kind": "destroyed",
+      "micro": 398889105675
+    },
+    {
+      "block": 23728708,
+      "index": 844,
+      "kind": "destroyed",
+      "micro": 57703699757
+    },
+    {
+      "block": 23728709,
+      "index": 570,
+      "kind": "destroyed",
+      "micro": 52774146427
+    },
+    {
+      "block": 23728710,
+      "index": 528,
+      "kind": "destroyed",
+      "micro": 3052217888730
+    },
+    {
+      "block": 23733220,
+      "index": 705,
+      "kind": "destroyed",
+      "micro": 55000000000
+    },
+    {
+      "block": 23750848,
+      "index": 834,
+      "kind": "destroyed",
+      "micro": 16783622710
+    },
+    {
+      "block": 23750848,
+      "index": 837,
+      "kind": "destroyed",
+      "micro": 65100028131
+    },
+    {
+      "block": 23750849,
+      "index": 838,
+      "kind": "destroyed",
+      "micro": 350100000000
+    },
+    {
+      "block": 23750850,
+      "index": 721,
+      "kind": "destroyed",
+      "micro": 2700000000000
+    },
+    {
+      "block": 23750851,
+      "index": 766,
+      "kind": "destroyed",
+      "micro": 1439000000
+    },
+    {
+      "block": 23750853,
+      "index": 925,
+      "kind": "destroyed",
+      "micro": 190024829715
+    },
+    {
+      "block": 23755175,
+      "index": 574,
+      "kind": "destroyed",
+      "micro": 31765779897822
+    },
+    {
+      "block": 23770334,
+      "index": 794,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 23799297,
+      "index": 362,
+      "kind": "destroyed",
+      "micro": 27435781983
+    },
+    {
+      "block": 23799298,
+      "index": 738,
+      "kind": "destroyed",
+      "micro": 45491307707
+    },
+    {
+      "block": 23799298,
+      "index": 741,
+      "kind": "destroyed",
+      "micro": 8504265577
+    },
+    {
+      "block": 23799300,
+      "index": 798,
+      "kind": "destroyed",
+      "micro": 60071821000
+    },
+    {
+      "block": 23799301,
+      "index": 339,
+      "kind": "destroyed",
+      "micro": 654223216523
+    },
+    {
+      "block": 23834183,
+      "index": 306,
+      "kind": "destroyed",
+      "micro": 30004863768
+    },
+    {
+      "block": 23842975,
+      "index": 353,
+      "kind": "destroyed",
+      "micro": 5000000000
+    },
+    {
+      "block": 23877524,
+      "index": 1048,
+      "kind": "destroyed",
+      "micro": 10000000000
+    },
+    {
+      "block": 23877525,
+      "index": 586,
+      "kind": "destroyed",
+      "micro": 40844210117
+    },
+    {
+      "block": 23877526,
+      "index": 506,
+      "kind": "destroyed",
+      "micro": 6000000000
+    },
+    {
+      "block": 23877527,
+      "index": 412,
+      "kind": "destroyed",
+      "micro": 1119684148652
+    },
+    {
+      "block": 23877527,
+      "index": 415,
+      "kind": "destroyed",
+      "micro": 5680000000000
+    },
+    {
+      "block": 24020185,
+      "index": 1032,
+      "kind": "destroyed",
+      "micro": 30000000000
+    },
+    {
+      "block": 24034308,
+      "index": 873,
+      "kind": "destroyed",
+      "micro": 20683431750
+    },
+    {
+      "block": 24034309,
+      "index": 782,
+      "kind": "destroyed",
+      "micro": 139412000000
+    },
+    {
+      "block": 24034313,
+      "index": 990,
+      "kind": "destroyed",
+      "micro": 193103788163
+    },
+    {
+      "block": 24034313,
+      "index": 993,
+      "kind": "destroyed",
+      "micro": 312354015359
+    },
+    {
+      "block": 24042879,
+      "index": 415,
+      "kind": "destroyed",
+      "micro": 20020003710
+    },
+    {
+      "block": 24042880,
+      "index": 943,
+      "kind": "destroyed",
+      "micro": 50000000000
+    },
+    {
+      "block": 24048867,
+      "index": 980,
+      "kind": "destroyed",
+      "micro": 381028432198
+    },
+    {
+      "block": 24154653,
+      "index": 310,
+      "kind": "destroyed",
+      "micro": 22466063734
+    },
+    {
+      "block": 24154654,
+      "index": 1942,
+      "kind": "destroyed",
+      "micro": 14028811757
+    },
+    {
+      "block": 24154656,
+      "index": 277,
+      "kind": "destroyed",
+      "micro": 792924363947
+    },
+    {
+      "block": 24154657,
+      "index": 1582,
+      "kind": "destroyed",
+      "micro": 1139120404962
+    },
+    {
+      "block": 24154657,
+      "index": 1598,
+      "kind": "destroyed",
+      "micro": 521851817595
+    },
+    {
+      "block": 24154663,
+      "index": 1994,
+      "kind": "destroyed",
+      "micro": 525923940000
+    },
+    {
+      "block": 24154664,
+      "index": 393,
+      "kind": "destroyed",
+      "micro": 118688106741
+    },
+    {
+      "block": 24154666,
+      "index": 627,
+      "kind": "destroyed",
+      "micro": 13819656432
+    },
+    {
+      "block": 24204310,
+      "index": 584,
+      "kind": "destroyed",
+      "micro": 334844276220
+    },
+    {
+      "block": 24204311,
+      "index": 668,
+      "kind": "destroyed",
+      "micro": 1370734542041
+    },
+    {
+      "block": 24204311,
+      "index": 671,
+      "kind": "destroyed",
+      "micro": 40256642092475
+    },
+    {
+      "block": 24204312,
+      "index": 510,
+      "kind": "destroyed",
+      "micro": 0
+    },
+    {
+      "block": 24204313,
+      "index": 786,
+      "kind": "destroyed",
+      "micro": 183734318495
+    },
+    {
+      "block": 24204313,
+      "index": 789,
+      "kind": "destroyed",
+      "micro": 2128000000000
+    },
+    {
+      "block": 24204314,
+      "index": 446,
+      "kind": "destroyed",
+      "micro": 18799739924
+    },
+    {
+      "block": 24231560,
+      "index": 1106,
+      "kind": "destroyed",
+      "micro": 22003010791
+    },
+    {
+      "block": 24231560,
+      "index": 1119,
+      "kind": "destroyed",
+      "micro": 40793542485
+    },
+    {
+      "block": 24276727,
+      "index": 714,
+      "kind": "redeem",
+      "micro": 3000000000000000
+    },
+    {
+      "block": 24284810,
+      "index": 528,
+      "kind": "destroyed",
+      "micro": 51404274815
+    },
+    {
+      "block": 24284812,
+      "index": 743,
+      "kind": "destroyed",
+      "micro": 8000000027700
+    },
+    {
+      "block": 24352525,
+      "index": 489,
+      "kind": "destroyed",
+      "micro": 890889525830
+    },
+    {
+      "block": 24352525,
+      "index": 492,
+      "kind": "destroyed",
+      "micro": 42327428323
+    },
+    {
+      "block": 24352526,
+      "index": 1336,
+      "kind": "destroyed",
+      "micro": 828551038935
+    },
+    {
+      "block": 24385050,
+      "index": 1102,
+      "kind": "destroyed",
+      "micro": 2000040000000
+    },
+    {
+      "block": 24385661,
+      "index": 1433,
+      "kind": "destroyed",
+      "micro": 9262165643
+    },
+    {
+      "block": 24385664,
+      "index": 623,
+      "kind": "destroyed",
+      "micro": 5160976350142
+    },
+    {
+      "block": 24385664,
+      "index": 626,
+      "kind": "destroyed",
+      "micro": 48130500000
+    },
+    {
+      "block": 24385667,
+      "index": 682,
+      "kind": "destroyed",
+      "micro": 42299656527
+    },
+    {
+      "block": 24424067,
+      "index": 803,
+      "kind": "redeem",
+      "micro": 3500000000000000
+    },
+    {
+      "block": 24450811,
+      "index": 1395,
+      "kind": "destroyed",
+      "micro": 500901901891
+    },
+    {
+      "block": 24450811,
+      "index": 1399,
+      "kind": "destroyed",
+      "micro": 65073402453
+    },
+    {
+      "block": 24450813,
+      "index": 738,
+      "kind": "destroyed",
+      "micro": 342147018070
+    },
+    {
+      "block": 24450814,
+      "index": 750,
+      "kind": "destroyed",
+      "micro": 552866944239
+    },
+    {
+      "block": 24450814,
+      "index": 754,
+      "kind": "destroyed",
+      "micro": 4964324382
+    },
+    {
+      "block": 24450816,
+      "index": 979,
+      "kind": "destroyed",
+      "micro": 4743207349999
+    },
+    {
+      "block": 24476052,
+      "index": 1452,
+      "kind": "destroyed",
+      "micro": 200000020000
+    },
+    {
+      "block": 24476052,
+      "index": 1455,
+      "kind": "destroyed",
+      "micro": 2200000000
+    },
+    {
+      "block": 24476052,
+      "index": 1458,
+      "kind": "destroyed",
+      "micro": 28981973120
+    },
+    {
+      "block": 24476053,
+      "index": 1275,
+      "kind": "destroyed",
+      "micro": 3051985502
+    },
+    {
+      "block": 24476054,
+      "index": 709,
+      "kind": "destroyed",
+      "micro": 15654735697
+    },
+    {
+      "block": 24486482,
+      "index": 794,
+      "kind": "destroyed",
+      "micro": 2179936472742
+    },
+    {
+      "block": 24499948,
+      "index": 1463,
+      "kind": "destroyed",
+      "micro": 12900002010
+    },
+    {
+      "block": 24499948,
+      "index": 1466,
+      "kind": "destroyed",
+      "micro": 275880711433
+    },
+    {
+      "block": 24499948,
+      "index": 1469,
+      "kind": "destroyed",
+      "micro": 36256348640
+    },
+    {
+      "block": 24499948,
+      "index": 1472,
+      "kind": "destroyed",
+      "micro": 150000010000
+    },
+    {
+      "block": 24550009,
+      "index": 1175,
+      "kind": "destroyed",
+      "micro": 581761620229
+    },
+    {
+      "block": 24572746,
+      "index": 537,
+      "kind": "destroyed",
+      "micro": 1115652041951
+    },
+    {
+      "block": 24572747,
+      "index": 1578,
+      "kind": "destroyed",
+      "micro": 618455381624
+    },
+    {
+      "block": 24572748,
+      "index": 836,
+      "kind": "destroyed",
+      "micro": 1100744348106
+    },
+    {
+      "block": 24592895,
+      "index": 909,
+      "kind": "destroyed",
+      "micro": 19722405527
+    },
+    {
+      "block": 24592904,
+      "index": 1416,
+      "kind": "destroyed",
+      "micro": 78564173
+    },
+    {
+      "block": 24592906,
+      "index": 1689,
+      "kind": "destroyed",
+      "micro": 23599928282
+    },
+    {
+      "block": 24592907,
+      "index": 1144,
+      "kind": "destroyed",
+      "micro": 201801067417
+    },
+    {
+      "block": 24592908,
+      "index": 749,
+      "kind": "destroyed",
+      "micro": 15200636114
+    },
+    {
+      "block": 24592908,
+      "index": 752,
+      "kind": "destroyed",
+      "micro": 299331025396
+    },
+    {
+      "block": 24635751,
+      "index": 1133,
+      "kind": "destroyed",
+      "micro": 13250794471
+    },
+    {
+      "block": 24672346,
+      "index": 821,
+      "kind": "destroyed",
+      "micro": 74480612186
+    },
+    {
+      "block": 24672348,
+      "index": 896,
+      "kind": "destroyed",
+      "micro": 7326676851
+    },
+    {
+      "block": 24684981,
+      "index": 1189,
+      "kind": "destroyed",
+      "micro": 225000020000
+    },
+    {
+      "block": 24684982,
+      "index": 690,
+      "kind": "destroyed",
+      "micro": 115005826609
+    },
+    {
+      "block": 24684982,
+      "index": 693,
+      "kind": "destroyed",
+      "micro": 172874010000
+    },
+    {
+      "block": 24684983,
+      "index": 879,
+      "kind": "destroyed",
+      "micro": 300633020000
+    },
+    {
+      "block": 24684983,
+      "index": 882,
+      "kind": "destroyed",
+      "micro": 29892003300
+    },
+    {
+      "block": 24684983,
+      "index": 885,
+      "kind": "destroyed",
+      "micro": 8800002100
+    },
+    {
+      "block": 24721915,
+      "index": 350,
+      "kind": "destroyed",
+      "micro": 387550901870
+    },
+    {
+      "block": 24721915,
+      "index": 353,
+      "kind": "destroyed",
+      "micro": 145491967500
+    },
+    {
+      "block": 24721915,
+      "index": 356,
+      "kind": "destroyed",
+      "micro": 200603862525
+    },
+    {
+      "block": 24721916,
+      "index": 1110,
+      "kind": "destroyed",
+      "micro": 464669187916
+    },
+    {
+      "block": 24721916,
+      "index": 1114,
+      "kind": "destroyed",
+      "micro": 58148619145
+    },
+    {
+      "block": 24721916,
+      "index": 1117,
+      "kind": "destroyed",
+      "micro": 32163574388
+    },
+    {
+      "block": 24721916,
+      "index": 1120,
+      "kind": "destroyed",
+      "micro": 46799635491
+    },
+    {
+      "block": 24721916,
+      "index": 1123,
+      "kind": "destroyed",
+      "micro": 13300000000
+    },
+    {
+      "block": 24721918,
+      "index": 821,
+      "kind": "destroyed",
+      "micro": 84814947153
+    },
+    {
+      "block": 24778580,
+      "index": 749,
+      "kind": "destroyed",
+      "micro": 1091642856317
+    },
+    {
+      "block": 24778580,
+      "index": 752,
+      "kind": "destroyed",
+      "micro": 36552224142
+    },
+    {
+      "block": 24821685,
+      "index": 178,
+      "kind": "destroyed",
+      "micro": 490036027120
+    },
+    {
+      "block": 24821685,
+      "index": 181,
+      "kind": "destroyed",
+      "micro": 8028233843292
+    },
+    {
+      "block": 24821685,
+      "index": 184,
+      "kind": "destroyed",
+      "micro": 5282673278382
+    },
+    {
+      "block": 24821685,
+      "index": 187,
+      "kind": "destroyed",
+      "micro": 5000000066500
+    },
+    {
+      "block": 24821685,
+      "index": 190,
+      "kind": "destroyed",
+      "micro": 3034907020000
+    },
+    {
+      "block": 24821686,
+      "index": 657,
+      "kind": "destroyed",
+      "micro": 3827941951887
+    },
+    {
+      "block": 24835286,
+      "index": 549,
+      "kind": "destroyed",
+      "micro": 4982722068354
+    },
+    {
+      "block": 24840654,
+      "index": 734,
+      "kind": "destroyed",
+      "micro": 20806194480
+    },
+    {
+      "block": 24842669,
+      "index": 233,
+      "kind": "destroyed",
+      "micro": 261256418725
+    },
+    {
+      "block": 24905740,
+      "index": 1645,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 24926944,
+      "index": 1491,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 24944123,
+      "index": 840,
+      "kind": "issue",
+      "micro": 1000000000000000
+    },
+    {
+      "block": 24974754,
+      "index": 574,
+      "kind": "destroyed",
+      "micro": 34951590225
+    },
+    {
+      "block": 24974754,
+      "index": 577,
+      "kind": "destroyed",
+      "micro": 407593673334
+    },
+    {
+      "block": 25001543,
+      "index": 460,
+      "kind": "destroyed",
+      "micro": 11032543065414
+    },
+    {
+      "block": 25001544,
+      "index": 867,
+      "kind": "destroyed",
+      "micro": 1421347309
+    },
+    {
+      "block": 25052310,
+      "index": 776,
+      "kind": "redeem",
+      "micro": 2000000000000000
+    },
+    {
+      "block": 25181546,
+      "index": 643,
+      "kind": "destroyed",
+      "micro": 21374123201
+    },
+    {
+      "block": 25224108,
+      "index": 422,
+      "kind": "destroyed",
+      "micro": 3232166628
+    },
+    {
+      "block": 25230697,
+      "index": 1036,
+      "kind": "destroyed",
+      "micro": 442534003965
+    },
+    {
+      "block": 25230698,
+      "index": 367,
+      "kind": "destroyed",
+      "micro": 608492530811
+    },
+    {
+      "block": 25230698,
+      "index": 370,
+      "kind": "destroyed",
+      "micro": 145100005552
+    },
+    {
+      "block": 25324099,
+      "index": 652,
+      "kind": "destroyed",
+      "micro": 568953858377
+    },
+    {
+      "block": 25324099,
+      "index": 655,
+      "kind": "destroyed",
+      "micro": 396926979188
+    },
+    {
+      "block": 25324099,
+      "index": 658,
+      "kind": "destroyed",
+      "micro": 407340741480
+    },
+    {
+      "block": 25324099,
+      "index": 661,
+      "kind": "destroyed",
+      "micro": 394553329599
+    },
+    {
+      "block": 25324099,
+      "index": 664,
+      "kind": "destroyed",
+      "micro": 318602546070
+    },
+    {
+      "block": 25324099,
+      "index": 667,
+      "kind": "destroyed",
+      "micro": 431311203103
+    },
+    {
+      "block": 25324099,
+      "index": 670,
+      "kind": "destroyed",
+      "micro": 406938627734
+    },
+    {
+      "block": 25324099,
+      "index": 673,
+      "kind": "destroyed",
+      "micro": 439585654920
+    },
+    {
+      "block": 25324099,
+      "index": 676,
+      "kind": "destroyed",
+      "micro": 410170981906
+    },
+    {
+      "block": 25324099,
+      "index": 679,
+      "kind": "destroyed",
+      "micro": 415240327486
+    },
+    {
+      "block": 25324103,
+      "index": 588,
+      "kind": "destroyed",
+      "micro": 199821537896
+    },
+    {
+      "block": 25324103,
+      "index": 591,
+      "kind": "destroyed",
+      "micro": 154777078942
+    },
+    {
+      "block": 25324103,
+      "index": 594,
+      "kind": "destroyed",
+      "micro": 210433225665
+    },
+    {
+      "block": 25324103,
+      "index": 597,
+      "kind": "destroyed",
+      "micro": 89448063523
+    },
+    {
+      "block": 25338253,
+      "index": 1558,
+      "kind": "destroyed",
+      "micro": 378035517835
+    },
+    {
+      "block": 25338314,
+      "index": 612,
+      "kind": "destroyed",
+      "micro": 30006639000
+    },
+    {
+      "block": 25338314,
+      "index": 615,
+      "kind": "destroyed",
+      "micro": 40800290000
+    },
+    {
+      "block": 25338314,
+      "index": 618,
+      "kind": "destroyed",
+      "micro": 2000000000000
+    },
+    {
+      "block": 25425596,
+      "index": 907,
+      "kind": "destroyed",
+      "micro": 11640000000
+    },
+    {
+      "block": 25438917,
+      "index": 627,
+      "kind": "destroyed",
+      "micro": 4811979083
+    },
+    {
+      "block": 25438917,
+      "index": 630,
+      "kind": "destroyed",
+      "micro": 349600231900
+    },
+    {
+      "block": 25479732,
+      "index": 1287,
+      "kind": "redeem",
+      "micro": 2500000000000000
+    },
+    {
+      "block": 25483169,
+      "index": 39,
+      "kind": "redeem",
+      "micro": 2500000000000000
+    },
+    {
+      "block": 25525708,
+      "index": 733,
+      "kind": "destroyed",
+      "micro": 47461731210
+    },
+    {
+      "block": 25525713,
+      "index": 836,
+      "kind": "destroyed",
+      "micro": 4690000000
+    },
+    {
+      "block": 25525713,
+      "index": 839,
+      "kind": "destroyed",
+      "micro": 16827979100
+    },
+    {
+      "block": 25525713,
+      "index": 842,
+      "kind": "destroyed",
+      "micro": 70000000000
+    },
+    {
+      "block": 25525713,
+      "index": 845,
+      "kind": "destroyed",
+      "micro": 250000000000
+    },
+    {
+      "block": 25525713,
+      "index": 848,
+      "kind": "destroyed",
+      "micro": 243401127443
+    },
+    {
+      "block": 25532708,
+      "index": 692,
+      "kind": "destroyed",
+      "micro": 1176039906036
+    },
+    {
+      "block": 25589621,
+      "index": 892,
+      "kind": "destroyed",
+      "micro": 28821728628
+    },
+    {
+      "block": 25589621,
+      "index": 895,
+      "kind": "destroyed",
+      "micro": 3000000000
+    },
+    {
+      "block": 25589621,
+      "index": 898,
+      "kind": "destroyed",
+      "micro": 21313018706
+    },
+    {
+      "block": 25589621,
+      "index": 901,
+      "kind": "destroyed",
+      "micro": 10000001000
+    },
+    {
+      "block": 25594383,
+      "index": 495,
+      "kind": "destroyed",
+      "micro": 1509723008264
+    },
+    {
+      "block": 25594383,
+      "index": 500,
+      "kind": "destroyed",
+      "micro": 1033790536722
+    },
+    {
+      "block": 25675374,
+      "index": 875,
+      "kind": "destroyed",
+      "micro": 196678244300
+    },
+    {
+      "block": 25675374,
+      "index": 878,
+      "kind": "destroyed",
+      "micro": 247752921169
+    },
+    {
+      "block": 25675374,
+      "index": 881,
+      "kind": "destroyed",
+      "micro": 107461166348
+    },
+    {
+      "block": 25675375,
+      "index": 827,
+      "kind": "destroyed",
+      "micro": 148000008700
+    },
+    {
+      "block": 25675375,
+      "index": 830,
+      "kind": "destroyed",
+      "micro": 9504043554
+    },
+    {
+      "block": 25675375,
+      "index": 833,
+      "kind": "destroyed",
+      "micro": 63892633691
+    },
+    {
+      "block": 25675375,
+      "index": 836,
+      "kind": "destroyed",
+      "micro": 148400599925
+    },
+    {
+      "block": 25675376,
+      "index": 1064,
+      "kind": "destroyed",
+      "micro": 137770515800
+    },
+    {
+      "block": 25675376,
+      "index": 1067,
+      "kind": "destroyed",
+      "micro": 59792305885
+    },
+    {
+      "block": 25675376,
+      "index": 1070,
+      "kind": "destroyed",
+      "micro": 534803798823
+    },
+    {
+      "block": 25675376,
+      "index": 1073,
+      "kind": "destroyed",
+      "micro": 172231277053
+    },
+    {
+      "block": 25675376,
+      "index": 1076,
+      "kind": "destroyed",
+      "micro": 32005864590
+    },
+    {
+      "block": 25675377,
+      "index": 690,
+      "kind": "destroyed",
+      "micro": 27605646516
+    },
+    {
+      "block": 25675377,
+      "index": 693,
+      "kind": "destroyed",
+      "micro": 115688359788
+    },
+    {
+      "block": 25723152,
+      "index": 1063,
+      "kind": "redeem",
+      "micro": 1750000000000000
+    },
+    {
+      "block": 25776080,
+      "index": 1338,
+      "kind": "destroyed",
+      "micro": 178835401131
+    },
+    {
+      "block": 25804475,
+      "index": 658,
+      "kind": "redeem",
+      "micro": 2000000000000000
+    },
+    {
+      "block": 25826409,
+      "index": 582,
+      "kind": "destroyed",
+      "micro": 10002732486
+    },
+    {
+      "block": 25890354,
+      "index": 1061,
+      "kind": "destroyed",
+      "micro": 164052299685
+    },
+    {
+      "block": 25925689,
+      "index": 1347,
+      "kind": "destroyed",
+      "micro": 87507582766
+    },
+    {
+      "block": 25925689,
+      "index": 1350,
+      "kind": "destroyed",
+      "micro": 20921080459
+    },
+    {
+      "block": 25925689,
+      "index": 1353,
+      "kind": "destroyed",
+      "micro": 89258057979
+    },
+    {
+      "block": 25955360,
+      "index": 709,
+      "kind": "destroyed",
+      "micro": 43980000000
+    },
+    {
+      "block": 26005582,
+      "index": 790,
+      "kind": "destroyed",
+      "micro": 1642752780747
+    },
+    {
+      "block": 26077076,
+      "index": 511,
+      "kind": "destroyed",
+      "micro": 42882924534
+    },
+    {
+      "block": 26093952,
+      "index": 11,
+      "kind": "destroyed",
+      "micro": 524417468042
+    },
+    {
+      "block": 26093952,
+      "index": 14,
+      "kind": "destroyed",
+      "micro": 150000000000
+    },
+    {
+      "block": 26093952,
+      "index": 17,
+      "kind": "destroyed",
+      "micro": 142092519043
+    },
+    {
+      "block": 26093953,
+      "index": 32,
+      "kind": "destroyed",
+      "micro": 153281153606
+    },
+    {
+      "block": 26093953,
+      "index": 35,
+      "kind": "destroyed",
+      "micro": 275608121964
+    },
+    {
+      "block": 26141941,
+      "index": 388,
+      "kind": "destroyed",
+      "micro": 40010317298
+    },
+    {
+      "block": 26141942,
+      "index": 235,
+      "kind": "destroyed",
+      "micro": 154788031703
+    },
+    {
+      "block": 26141942,
+      "index": 238,
+      "kind": "destroyed",
+      "micro": 192075211110
+    },
+    {
+      "block": 26155597,
+      "index": 55,
+      "kind": "destroyed",
+      "micro": 34053101200
+    }
+  ]
+}

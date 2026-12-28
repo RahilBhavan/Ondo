@@ -1,11 +1,7 @@
-/**
- * Context series for the flows tracker. Writes src/data/supply-by-chain.json and src/data/rates.json.
- *  - DefiLlama stablecoins API (keyless): daily circulating supply per chain for USDT (1), USDC (2), PYUSD (120).
- *    Sampled to Monday 00:00 UTC; weekly net change = supply(Monday) - supply(previous Monday).
- *  - FRED (keyless CSV): federal funds target range upper bound (DFEDTARU) and effective rate (DFF), daily.
- * Run: node scripts/backfill-context.mjs
- */
-import { writeFileSync } from 'node:fs';
+// Run through capture.mjs only. Both feeds must reach the frozen cutoff.
+import { childConfig, writeAtomic } from './capture-guard.mjs';
+import { join } from 'node:path';
+const {dir,end}=childConfig();
 
 const START = Date.parse('2022-12-26T00:00:00Z') / 1000; // Monday before 2023-01-01
 const COINS = { USDT: 1, USDC: 2, PYUSD: 120 };
@@ -28,28 +24,33 @@ const supply = [];
 for (const [asset, id] of Object.entries(COINS)) {
   const d = await (await get(`https://stablecoins.llama.fi/stablecoin/${id}`)).json();
   for (const [chain, v] of Object.entries(d.chainBalances)) {
-    // keep the last observation of each Monday-dated day (daily data: exactly one per day)
+    // A second observation on the same Monday requires review.
     const byWeek = new Map();
     for (const t of v.tokens) {
-      if (t.date < START) continue;
+      if (t.date < START || monday(t.date)>end) continue;
       const day = new Date(t.date * 1000);
       if (day.getUTCDay() !== 1) continue; // Mondays only
-      byWeek.set(monday(t.date), t.circulating?.peggedUSD ?? null);
+      const w=monday(t.date);
+      const value=t.circulating?.peggedUSD;
+      if (byWeek.has(w) || (value!=null && (!Number.isFinite(value) || value<0)))
+        throw Error('Invalid or duplicate Monday '+asset+' '+chain+' '+w);
+      byWeek.set(w,value);
     }
     for (const [week, usd] of byWeek) if (usd != null) supply.push({ asset, chain, week, supplyUsd: Math.round(usd) });
   }
   console.log(asset, 'chains', Object.keys(d.chainBalances).length);
 }
 supply.sort((a, b) => a.week.localeCompare(b.week) || a.asset.localeCompare(b.asset) || a.chain.localeCompare(b.chain));
-writeFileSync(new URL('../src/data/supply-by-chain.json', import.meta.url), JSON.stringify({ asOf: new Date().toISOString(), source: 'DefiLlama stablecoins API (stablecoins.llama.fi), Monday observations', rows: supply }));
+const supplyAsOf = new Date().toISOString();
 
 const fred = async (id) => {
   const text = await (await get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=2022-12-01`)).text();
-  return text.trim().split('\n').slice(1).map((l) => l.split(',')).filter(([, v]) => v && v !== '.').map(([date, v]) => ({ date, value: Number(v) }));
+  return text.trim().split('\n').slice(1).map((l) => l.split(',')).filter(([, v]) => v && v !== '.').map(([date, v]) => ({ date, value: Number(v) })).filter(r=>r.date<=end);
 };
 const [upper, dff] = await Promise.all([fred('DFEDTARU'), fred('DFF')]);
 // Target-change dates: days where the upper bound differs from the previous day.
 const changes = [];
 for (let i = 1; i < upper.length; i++) if (upper[i].value !== upper[i - 1].value) changes.push({ date: upper[i].date, from: upper[i - 1].value, to: upper[i].value });
-writeFileSync(new URL('../src/data/rates.json', import.meta.url), JSON.stringify({ asOf: new Date().toISOString(), source: 'FRED DFEDTARU / DFF', changes, upper, effective: dff }));
+writeAtomic(join(dir,'supply-by-chain.json'),{asOf:supplyAsOf,endExclusive:end,source:'DefiLlama Monday observations',rows:supply});
+writeAtomic(join(dir,'rates.json'),{asOf:new Date().toISOString(),endExclusive:end,source:'FRED DFEDTARU / DFF',changes,upper,effective:dff});
 console.log('supply rows', supply.length, 'rate changes', changes);
