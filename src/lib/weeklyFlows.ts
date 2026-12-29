@@ -15,13 +15,13 @@ import type { DataSource, FlowEvent, WeeklyFlow } from './types';
 export interface WeeklyFlowsResult {
   rows: WeeklyFlow[];
   dataSource: DataSource;
-  /** Source page (contract event logs) when live, else null */
-  queryUrl: string | null;
+
+  block?: number;
 }
 
 function lastGoodResult(reason: string): WeeklyFlowsResult {
   console.warn(`[weeklyFlows] using last good series: ${reason}`);
-  return { rows: asCached(LAST_GOOD.weeklyFlows), dataSource: 'cached', queryUrl: null };
+  return { rows: asCached(LAST_GOOD.weeklyFlows), dataSource: 'cached' };
 }
 
 const WEEK_MS = 7 * 24 * 3600 * 1000;
@@ -70,9 +70,9 @@ export async function getWeeklyFlows(confirm = false): Promise<WeeklyFlowsResult
   if (!closed) return lastGoodResult('no closed weeks stored to extend');
   try {
     const started = Date.now();
-    const { events, asOf, calls } = await fetchFlowEvents(closed.nextMonday, confirm);
+    const { events, asOf, calls, block } = await fetchFlowEvents(closed.nextMonday, confirm);
     console.info(`[weeklyFlows] ${events.length} events since ${closed.nextMonday}, ${calls} log windows, ${Date.now() - started}ms`);
-    return { rows: joinFlows(closed.rows, events, asOf), dataSource: 'live', queryUrl: flowsSourceUrl('OUSG') };
+    return { block, rows: joinFlows(closed.rows, events, asOf), dataSource: 'live' };
   } catch (err) {
     return lastGoodResult(`event logs failed: ${err instanceof Error ? err.message : String(err)}`);
   }

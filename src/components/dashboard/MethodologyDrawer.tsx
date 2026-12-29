@@ -6,12 +6,12 @@ const SECTIONS = [
   {
     title: 'Data sources',
     content:
-      'Total TVL, the chain breakdown and the heatmap come from on-chain reads. Top holders come from Blockscout. Weekly flows and the three flow KPIs come from InstantManager event logs, read from a public Ethereum node. Competitor TVL comes from DefiLlama. Every number has a badge: Live is read from its source, Last good is the most recent real read, shown with its date when the source fails, and Estimated mixes the two. Nothing on this page is invented. Each source is cached for one hour.',
+      'Read indicates a source observation. Last good indicates a stored value, including closed historical weeks. Mixed combines stored and newly read rows. Partial coverage hides shares and reports only an observed subtotal. Price and supply read times appear separately in the balance table.',
   },
   {
     title: 'Total TVL and chains (Pillar 3)',
     content:
-      'TVL is the total token supply on each chain times the OndoOracle price on Ethereum (0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094, getAssetPrice). Every chain uses that one price. EVM chains are read with totalSupply(). Solana uses getTokenSupply, Sui and Aptos their coin supply, Noble its bank supply, Stellar the Horizon asset record, and the XRP Ledger gateway_balances on the issuer. Bridges burn and mint, so each token is counted once, on the chain where it sits. rUSDY, rOUSG and mUSD wrap tokens already counted and are left out. A failed read shows that row\'s last good value, labeled Last good with its date.',
+      'TVL is the total token supply on each chain times the OndoOracle price on Ethereum (0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094, getAssetPrice). Each token uses its Ethereum price across chains. EVM chains are read with totalSupply(). Solana uses getTokenSupply, Sui and Aptos their coin supply, Noble its bank supply, Stellar the Horizon asset record, and the XRP Ledger gateway_balances on the issuer. Bridges burn and mint, so each token is counted once, on the chain where it sits. rUSDY, rOUSG and mUSD wrap tokens already counted and are left out. A failed read shows that row\'s last good value, labeled Last good with its date.',
   },
   {
     title: 'Top holders (Pillar 1)',
@@ -26,7 +26,7 @@ const SECTIONS = [
   {
     title: 'Competitive benchmark (Pillar 4)',
     content:
-      'TVL for Invesco USTB on Superstate, OpenEden TBILL and BlackRock BUIDL comes from DefiLlama. The Ondo row always uses the same on-chain total as Total TVL; if a chain read fell back, the row is labeled with the date of the last good value. USTB and TBILL have no free live source, so they show their last good value and its date. Chain counts and redemption terms quote each issuer\'s own docs, or say Not disclosed. Accounting may differ between products.',
+      'TVL for Invesco USTB on Superstate, OpenEden TBILL and BlackRock BUIDL comes from DefiLlama. When coverage is complete, the Ondo row uses the same on-chain total as Total TVL; if a chain read fell back, the row is labeled with the date of the last good value. USTB and TBILL have no free live source, so they show their last good value and its date. Chain counts and redemption terms quote each issuer\'s own docs, or say Not disclosed. Accounting may differ between products.',
   },
   {
     title: 'Known gaps',
@@ -58,7 +58,7 @@ export function MethodologyDrawer() {
             </div>
           ))}
           <p className="text-xs font-mono text-[color:var(--mute)] pt-3 border-t border-[color:var(--hairline)]">
-            Full methodology: docs/METHODOLOGY.md | Contract research: docs/CONTRACT_RESEARCH.md
+            <a className="underline" href="https://github.com/RahilBhavan/Ondo/blob/main/docs/METHODOLOGY.md">Methodology</a> · <a className="underline" href="https://github.com/RahilBhavan/Ondo/blob/main/docs/CONTRACT_RESEARCH.md">Contract research</a>
           </p>
         </div>
       )}

@@ -1,0 +1,876 @@
+asset,week,netUsd,endExclusive,cumulativeUsd,scope,openingGaps,closingGaps,eventRowPresent
+USDC,2022-12-26,255115238,2023-01-02,255115238,reported all-chain circulating change,,,n/a
+USDC,2023-01-02,-658889613,2023-01-09,-403774375,reported all-chain circulating change,,,n/a
+USDC,2023-01-09,-56734925,2023-01-16,-460509300,reported all-chain circulating change,,,n/a
+USDC,2023-01-16,-404042978,2023-01-23,-864552278,reported all-chain circulating change,,,n/a
+USDC,2023-01-23,-501642430,2023-01-30,-1366194708,reported all-chain circulating change,,,n/a
+USDC,2023-01-30,-1071379011,2023-02-06,-2437573719,reported all-chain circulating change,,Dogechain,n/a
+USDC,2023-02-06,-786058324,2023-02-13,-3223632043,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-02-13,699912550,2023-02-20,-2523719493,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-02-20,752436135,2023-02-27,-1771283358,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-02-27,1327011374,2023-03-06,-444271984,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-03-06,-3019729291,2023-03-13,-3464001275,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-03-13,-4603991700,2023-03-20,-8067992975,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-03-20,-2210839837,2023-03-27,-10278832812,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-03-27,-1411424218,2023-04-03,-11690257030,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-04-03,106195482,2023-04-10,-11584061548,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-04-10,-676404091,2023-04-17,-12260465639,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-04-17,-1007504984,2023-04-24,-13267970623,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDC,2023-04-24,-286963709,2023-05-01,-13554934332,reported all-chain circulating change,Dogechain,Boba|Dogechain,n/a
+USDC,2023-05-01,-131629704,2023-05-08,-13686564036,reported all-chain circulating change,Boba|Dogechain,Dogechain,n/a
+USDC,2023-05-08,-454736104,2023-05-15,-14141300140,reported all-chain circulating change,Dogechain,Dogechain|SX Network,n/a
+USDC,2023-05-15,-378195888,2023-05-22,-14519496028,reported all-chain circulating change,Dogechain|SX Network,Dogechain,n/a
+USDC,2023-05-22,-562375244,2023-05-29,-15081871272,reported all-chain circulating change,Dogechain,,n/a
+USDC,2023-05-29,-80436260,2023-06-05,-15162307532,reported all-chain circulating change,,,n/a
+USDC,2023-06-05,-567634195,2023-06-12,-15729941727,reported all-chain circulating change,,,n/a
+USDC,2023-06-12,-72576053,2023-06-19,-15802517780,reported all-chain circulating change,,,n/a
+USDC,2023-06-19,93506906,2023-06-26,-15709010874,reported all-chain circulating change,,,n/a
+USDC,2023-06-26,-1066949422,2023-07-03,-16775960296,reported all-chain circulating change,,,n/a
+USDC,2023-07-03,59287873,2023-07-10,-16716672423,reported all-chain circulating change,,,n/a
+USDC,2023-07-10,-170490415,2023-07-17,-16887162838,reported all-chain circulating change,,,n/a
+USDC,2023-07-17,-523345215,2023-07-24,-17410508053,reported all-chain circulating change,,,n/a
+USDC,2023-07-24,-258304236,2023-07-31,-17668812289,reported all-chain circulating change,,EthereumClassic,n/a
+USDC,2023-07-31,-574564222,2023-08-07,-18243376511,reported all-chain circulating change,EthereumClassic,EthereumClassic,n/a
+USDC,2023-08-07,166413065,2023-08-14,-18076963446,reported all-chain circulating change,EthereumClassic,EthereumClassic,n/a
+USDC,2023-08-14,-204190733,2023-08-21,-18281154179,reported all-chain circulating change,EthereumClassic,,n/a
+USDC,2023-08-21,97742741,2023-08-28,-18183411438,reported all-chain circulating change,,,n/a
+USDC,2023-08-28,169830455,2023-09-04,-18013580983,reported all-chain circulating change,,,n/a
+USDC,2023-09-04,-276370916,2023-09-11,-18289951899,reported all-chain circulating change,,Crab,n/a
+USDC,2023-09-11,30940810,2023-09-18,-18259011089,reported all-chain circulating change,Crab,,n/a
+USDC,2023-09-18,-398809452,2023-09-25,-18657820541,reported all-chain circulating change,,Osmosis,n/a
+USDC,2023-09-25,-471161800,2023-10-02,-19128982341,reported all-chain circulating change,Osmosis,Osmosis,n/a
+USDC,2023-10-02,229567004,2023-10-09,-18899415337,reported all-chain circulating change,Osmosis,,n/a
+USDC,2023-10-09,-361665088,2023-10-16,-19261080425,reported all-chain circulating change,,,n/a
+USDC,2023-10-16,259851471,2023-10-23,-19001228954,reported all-chain circulating change,,,n/a
+USDC,2023-10-23,-470018706,2023-10-30,-19471247660,reported all-chain circulating change,,,n/a
+USDC,2023-10-30,-455690431,2023-11-06,-19926938091,reported all-chain circulating change,,Fuse,n/a
+USDC,2023-11-06,-376266557,2023-11-13,-20303204648,reported all-chain circulating change,Fuse,Dogechain|Fuse,n/a
+USDC,2023-11-13,179091439,2023-11-20,-20124113209,reported all-chain circulating change,Dogechain|Fuse,Dogechain|Fuse,n/a
+USDC,2023-11-20,106905557,2023-11-27,-20017207652,reported all-chain circulating change,Dogechain|Fuse,Dogechain|Fuse,n/a
+USDC,2023-11-27,-145554732,2023-12-04,-20162762384,reported all-chain circulating change,Dogechain|Fuse,Dogechain|Fuse,n/a
+USDC,2023-12-04,31337961,2023-12-11,-20131424423,reported all-chain circulating change,Dogechain|Fuse,Dogechain|Fuse,n/a
+USDC,2023-12-11,-86661408,2023-12-18,-20218085831,reported all-chain circulating change,Dogechain|Fuse,Dogechain|Fuse,n/a
+USDC,2023-12-18,733369585,2023-12-25,-19484716246,reported all-chain circulating change,Dogechain|Fuse,Dogechain|Fuse,n/a
+USDC,2023-12-25,-588087140,2024-01-01,-20072803386,reported all-chain circulating change,Dogechain|Fuse,Dogechain|Fuse,n/a
+USDC,2024-01-01,748454177,2024-01-08,-19324349209,reported all-chain circulating change,Dogechain|Fuse,Fuse,n/a
+USDC,2024-01-08,-41407764,2024-01-15,-19365756973,reported all-chain circulating change,Fuse,,n/a
+USDC,2024-01-15,249158489,2024-01-22,-19116598484,reported all-chain circulating change,,,n/a
+USDC,2024-01-22,308057770,2024-01-29,-18808540714,reported all-chain circulating change,,,n/a
+USDC,2024-01-29,862651626,2024-02-05,-17945889088,reported all-chain circulating change,,,n/a
+USDC,2024-02-05,809021845,2024-02-12,-17136867243,reported all-chain circulating change,,,n/a
+USDC,2024-02-12,119623714,2024-02-19,-17017243529,reported all-chain circulating change,,,n/a
+USDC,2024-02-19,93273744,2024-02-26,-16923969785,reported all-chain circulating change,,,n/a
+USDC,2024-02-26,588027461,2024-03-04,-16335942324,reported all-chain circulating change,,,n/a
+USDC,2024-03-04,1001462525,2024-03-11,-15334479799,reported all-chain circulating change,,,n/a
+USDC,2024-03-11,747390236,2024-03-18,-14587089563,reported all-chain circulating change,,,n/a
+USDC,2024-03-18,1185574189,2024-03-25,-13401515374,reported all-chain circulating change,,,n/a
+USDC,2024-03-25,1253024592,2024-04-01,-12148490782,reported all-chain circulating change,,,n/a
+USDC,2024-04-01,443809940,2024-04-08,-11704680842,reported all-chain circulating change,,,n/a
+USDC,2024-04-08,-640437700,2024-04-15,-12345118542,reported all-chain circulating change,,,n/a
+USDC,2024-04-15,1669565424,2024-04-22,-10675553118,reported all-chain circulating change,,Arbitrum Nova|Astar|Aurora|Boba|Crab|DFK|Dogechain|Elastos|EthereumClassic|Evmos|Fuse|Gnosis|KCC|Kardia|Manta|Meter|Metis|Milkomeda C1|Mode|Moonbeam|Moonriver|Oasis Emerald|PulseChain|Ronin|Rootstock|SX Network|Syscoin|Telos|Theta|ThunderCore|Viction|Wanchain,n/a
+USDC,2024-04-22,-477567133,2024-04-29,-11153120251,reported all-chain circulating change,Arbitrum Nova|Astar|Aurora|Boba|Crab|DFK|Dogechain|Elastos|EthereumClassic|Evmos|Fuse|Gnosis|KCC|Kardia|Manta|Meter|Metis|Milkomeda C1|Mode|Moonbeam|Moonriver|Oasis Emerald|PulseChain|Ronin|Rootstock|SX Network|Syscoin|Telos|Theta|ThunderCore|Viction|Wanchain,Kava,n/a
+USDC,2024-04-29,450634087,2024-05-06,-10702486164,reported all-chain circulating change,Kava,Kava,n/a
+USDC,2024-05-06,-516176780,2024-05-13,-11218662944,reported all-chain circulating change,Kava,Ronin,n/a
+USDC,2024-05-13,412328405,2024-05-20,-10806334539,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-05-20,-859249111,2024-05-27,-11665583650,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-05-27,-280769493,2024-06-03,-11946353143,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-06-03,-169365717,2024-06-10,-12115718860,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-06-10,263878467,2024-06-17,-11851840393,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-06-17,195894595,2024-06-24,-11655945798,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-06-24,-459513476,2024-07-01,-12115459274,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-07-01,1528739589,2024-07-08,-10586719685,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-07-08,217424814,2024-07-15,-10369294871,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-07-15,-6817453,2024-07-22,-10376112324,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-07-22,163898116,2024-07-29,-10212214208,reported all-chain circulating change,Ronin,Ronin|Sui,n/a
+USDC,2024-07-29,-890924000,2024-08-05,-11103138208,reported all-chain circulating change,Ronin|Sui,Ronin,n/a
+USDC,2024-08-05,1193262142,2024-08-12,-9909876066,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-08-12,320927064,2024-08-19,-9588949002,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-08-19,-4409506,2024-08-26,-9593358508,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-08-26,180044536,2024-09-02,-9413313972,reported all-chain circulating change,Ronin,Ronin,n/a
+USDC,2024-09-02,245390306,2024-09-09,-9167923666,reported all-chain circulating change,Ronin,Flow|Ronin,n/a
+USDC,2024-09-09,723601204,2024-09-16,-8444322462,reported all-chain circulating change,Flow|Ronin,Flow,n/a
+USDC,2024-09-16,160145320,2024-09-23,-8284177142,reported all-chain circulating change,Flow,Flow,n/a
+USDC,2024-09-23,350582873,2024-09-30,-7933594269,reported all-chain circulating change,Flow,Flow,n/a
+USDC,2024-09-30,-644005800,2024-10-07,-8577600069,reported all-chain circulating change,Flow,DFK|Flow,n/a
+USDC,2024-10-07,-630360454,2024-10-14,-9207960523,reported all-chain circulating change,DFK|Flow,,n/a
+USDC,2024-10-14,-43494504,2024-10-21,-9251455027,reported all-chain circulating change,,,n/a
+USDC,2024-10-21,-304192101,2024-10-28,-9555647128,reported all-chain circulating change,,,n/a
+USDC,2024-10-28,439660431,2024-11-04,-9115986697,reported all-chain circulating change,,,n/a
+USDC,2024-11-04,2079387077,2024-11-11,-7036599620,reported all-chain circulating change,,,n/a
+USDC,2024-11-11,148840688,2024-11-18,-6887758932,reported all-chain circulating change,,,n/a
+USDC,2024-11-18,1933609953,2024-11-25,-4954148979,reported all-chain circulating change,,,n/a
+USDC,2024-11-25,1048685642,2024-12-02,-3905463337,reported all-chain circulating change,,DFK,n/a
+USDC,2024-12-02,939237323,2024-12-09,-2966226014,reported all-chain circulating change,DFK,,n/a
+USDC,2024-12-09,1154016580,2024-12-16,-1812209434,reported all-chain circulating change,,DFK,n/a
+USDC,2024-12-16,892827613,2024-12-23,-919381821,reported all-chain circulating change,DFK,,n/a
+USDC,2024-12-23,619907088,2024-12-30,-299474733,reported all-chain circulating change,,,n/a
+USDC,2024-12-30,1936454039,2025-01-06,1636979306,reported all-chain circulating change,,,n/a
+USDC,2025-01-06,175973654,2025-01-13,1812952960,reported all-chain circulating change,,,n/a
+USDC,2025-01-13,2481342904,2025-01-20,4294295864,reported all-chain circulating change,,,n/a
+USDC,2025-01-20,3862213645,2025-01-27,8156509509,reported all-chain circulating change,,,n/a
+USDC,2025-01-27,1252051901,2025-02-03,9408561410,reported all-chain circulating change,,DFK,n/a
+USDC,2025-02-03,2814845664,2025-02-10,12223407074,reported all-chain circulating change,DFK,,n/a
+USDC,2025-02-10,327960916,2025-02-17,12551367990,reported all-chain circulating change,,,n/a
+USDC,2025-02-17,722153126,2025-02-24,13273521116,reported all-chain circulating change,,,n/a
+USDC,2025-02-24,-763004982,2025-03-03,12510516134,reported all-chain circulating change,,,n/a
+USDC,2025-03-03,1653132045,2025-03-10,14163648179,reported all-chain circulating change,,,n/a
+USDC,2025-03-10,581028776,2025-03-17,14744676955,reported all-chain circulating change,,,n/a
+USDC,2025-03-17,1062658296,2025-03-24,15807335251,reported all-chain circulating change,,,n/a
+USDC,2025-03-24,523918439,2025-03-31,16331253690,reported all-chain circulating change,,,n/a
+USDC,2025-03-31,100814377,2025-04-07,16432068067,reported all-chain circulating change,,,n/a
+USDC,2025-04-07,-340614463,2025-04-14,16091453604,reported all-chain circulating change,,DFK,n/a
+USDC,2025-04-14,869918519,2025-04-21,16961372123,reported all-chain circulating change,DFK,,n/a
+USDC,2025-04-21,1212941070,2025-04-28,18174313193,reported all-chain circulating change,,,n/a
+USDC,2025-04-28,-572626722,2025-05-05,17601686471,reported all-chain circulating change,,,n/a
+USDC,2025-05-05,-732650764,2025-05-12,16869035707,reported all-chain circulating change,,DFK,n/a
+USDC,2025-05-12,-450705148,2025-05-19,16418330559,reported all-chain circulating change,DFK,,n/a
+USDC,2025-05-19,916634300,2025-05-26,17334964859,reported all-chain circulating change,,,n/a
+USDC,2025-05-26,-755738391,2025-06-02,16579226468,reported all-chain circulating change,,,n/a
+USDC,2025-06-02,138599050,2025-06-09,16717825518,reported all-chain circulating change,,,n/a
+USDC,2025-06-09,676742540,2025-06-16,17394568058,reported all-chain circulating change,,,n/a
+USDC,2025-06-16,-472708814,2025-06-23,16921859244,reported all-chain circulating change,,DFK,n/a
+USDC,2025-06-23,475916091,2025-06-30,17397775335,reported all-chain circulating change,DFK,,n/a
+USDC,2025-06-30,573308040,2025-07-07,17971083375,reported all-chain circulating change,,,n/a
+USDC,2025-07-07,1519443127,2025-07-14,19490526502,reported all-chain circulating change,,DFK,n/a
+USDC,2025-07-14,644298827,2025-07-21,20134825329,reported all-chain circulating change,DFK,Movement,n/a
+USDC,2025-07-21,-98927644,2025-07-28,20035897685,reported all-chain circulating change,Movement,,n/a
+USDC,2025-07-28,-99229210,2025-08-04,19936668475,reported all-chain circulating change,,,n/a
+USDC,2025-08-04,1110834173,2025-08-11,21047502648,reported all-chain circulating change,,Zkfair,n/a
+USDC,2025-08-11,2931775868,2025-08-18,23979278516,reported all-chain circulating change,Zkfair,,n/a
+USDC,2025-08-18,-816090574,2025-08-25,23163187942,reported all-chain circulating change,,,n/a
+USDC,2025-08-25,4956518691,2025-09-01,28119706633,reported all-chain circulating change,,Zkfair,n/a
+USDC,2025-09-01,95167187,2025-09-08,28214873820,reported all-chain circulating change,Zkfair,,n/a
+USDC,2025-09-08,655395391,2025-09-15,28870269211,reported all-chain circulating change,,,n/a
+USDC,2025-09-15,842258798,2025-09-22,29712528009,reported all-chain circulating change,,,n/a
+USDC,2025-09-22,-295465150,2025-09-29,29417062859,reported all-chain circulating change,,,n/a
+USDC,2025-09-29,1554817800,2025-10-06,30971880659,reported all-chain circulating change,,,n/a
+USDC,2025-10-06,370401771,2025-10-13,31342282430,reported all-chain circulating change,,,n/a
+USDC,2025-10-13,330574351,2025-10-20,31672856781,reported all-chain circulating change,,,n/a
+USDC,2025-10-20,219565401,2025-10-27,31892422182,reported all-chain circulating change,,,n/a
+USDC,2025-10-27,-492884056,2025-11-03,31399538126,reported all-chain circulating change,,,n/a
+USDC,2025-11-03,-55450755,2025-11-10,31344087371,reported all-chain circulating change,,,n/a
+USDC,2025-11-10,-933590436,2025-11-17,30410496935,reported all-chain circulating change,,,n/a
+USDC,2025-11-17,-824659611,2025-11-24,29585837324,reported all-chain circulating change,,,n/a
+USDC,2025-11-24,2592310763,2025-12-01,32178148087,reported all-chain circulating change,,,n/a
+USDC,2025-12-01,1649040408,2025-12-08,33827188495,reported all-chain circulating change,,,n/a
+USDC,2025-12-08,549136514,2025-12-15,34376325009,reported all-chain circulating change,,,n/a
+USDC,2025-12-15,-1281665800,2025-12-22,33094659209,reported all-chain circulating change,,,n/a
+USDC,2025-12-22,-757823543,2025-12-29,32336835666,reported all-chain circulating change,,,n/a
+USDC,2025-12-29,-894238176,2026-01-05,31442597490,reported all-chain circulating change,,,n/a
+USDC,2026-01-05,-816504029,2026-01-12,30626093461,reported all-chain circulating change,,,n/a
+USDC,2026-01-12,2209815055,2026-01-19,32835908516,reported all-chain circulating change,,,n/a
+USDC,2026-01-19,-4385409224,2026-01-26,28450499292,reported all-chain circulating change,,,n/a
+USDC,2026-01-26,-2044509218,2026-02-02,26405990074,reported all-chain circulating change,,Astar,n/a
+USDC,2026-02-02,2509072778,2026-02-09,28915062852,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-02-09,857395195,2026-02-16,29772458047,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-02-16,765350481,2026-02-23,30537808528,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-02-23,760632317,2026-03-02,31298440845,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-03-02,2057408485,2026-03-09,33355849330,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-03-09,1902492102,2026-03-16,35258341432,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-03-16,-174981745,2026-03-23,35083359687,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-03-23,-1401545138,2026-03-30,33681814549,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-03-30,-110229491,2026-04-06,33571585058,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-04-06,1189238932,2026-04-13,34760823990,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-04-13,-405948312,2026-04-20,34354875678,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-04-20,-397566232,2026-04-27,33957309446,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-04-27,-521922788,2026-05-04,33435386658,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-05-04,600175337,2026-05-11,34035561995,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-05-11,-954098151,2026-05-18,33081463844,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-05-18,-503049664,2026-05-25,32578414180,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-05-25,-609819905,2026-06-01,31968594275,reported all-chain circulating change,Astar,Astar|Camp Network,n/a
+USDC,2026-06-01,-123676832,2026-06-08,31844917443,reported all-chain circulating change,Astar|Camp Network,Astar|Camp Network,n/a
+USDC,2026-06-08,-907098564,2026-06-15,30937818879,reported all-chain circulating change,Astar|Camp Network,Astar|Camp Network,n/a
+USDC,2026-06-15,68065155,2026-06-22,31005884034,reported all-chain circulating change,Astar|Camp Network,Astar|Camp Network,n/a
+USDC,2026-06-22,-1118263931,2026-06-29,29887620103,reported all-chain circulating change,Astar|Camp Network,Astar|Camp Network,n/a
+USDC,2026-06-29,-769577209,2026-07-06,29118042894,reported all-chain circulating change,Astar|Camp Network,Astar|Camp Network,n/a
+USDC,2026-07-06,492508452,2026-07-13,29610551346,reported all-chain circulating change,Astar|Camp Network,Astar,n/a
+USDC,2026-07-13,-152571866,2026-07-20,29457979480,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-07-20,103761986,2026-07-27,29561741466,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-07-27,-1511975744,2026-08-03,28049765722,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-08-03,373278509,2026-08-10,28423044231,reported all-chain circulating change,Astar,Astar,n/a
+USDC,2026-08-10,-367402824,2026-08-17,28055641407,reported all-chain circulating change,Astar,Harmony,n/a
+USDC,2026-08-17,1684566984,2026-08-24,29740208391,reported all-chain circulating change,Harmony,,n/a
+USDC,2026-08-24,394976941,2026-08-31,30135185332,reported all-chain circulating change,,Bitlayer|Fogo,n/a
+USDC,2026-08-31,648937952,2026-09-07,30784123284,reported all-chain circulating change,Bitlayer|Fogo,,n/a
+USDC,2026-09-07,-359062954,2026-09-14,30425060330,reported all-chain circulating change,,,n/a
+USDC,2026-09-14,88682801,2026-09-21,30513743131,reported all-chain circulating change,,,n/a
+USDC,2026-09-21,803260103,2026-09-28,31317003234,reported all-chain circulating change,,Meter,n/a
+USDC,2026-09-28,-1045837258,2026-10-05,30271165976,reported all-chain circulating change,Meter,Meter,n/a
+USDC,2026-10-05,-1116377548,2026-10-12,29154788428,reported all-chain circulating change,Meter,Meter,n/a
+USDC,2026-10-12,-489294714,2026-10-19,28665493714,reported all-chain circulating change,Meter,,n/a
+USDT,2022-12-26,18566485,2023-01-02,18566485,reported all-chain circulating change,,,n/a
+USDT,2023-01-02,8776955,2023-01-09,27343440,reported all-chain circulating change,,,n/a
+USDT,2023-01-09,82899432,2023-01-16,110242872,reported all-chain circulating change,,,n/a
+USDT,2023-01-16,388918991,2023-01-23,499161863,reported all-chain circulating change,,,n/a
+USDT,2023-01-23,1031726964,2023-01-30,1530888827,reported all-chain circulating change,,,n/a
+USDT,2023-01-30,288597453,2023-02-06,1819486280,reported all-chain circulating change,,Dogechain,n/a
+USDT,2023-02-06,347009995,2023-02-13,2166496275,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-02-13,1991563974,2023-02-20,4158060249,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-02-20,480522829,2023-02-27,4638583078,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-02-27,595739348,2023-03-06,5234322426,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-03-06,1085336364,2023-03-13,6319658790,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-03-13,3545144886,2023-03-20,9864803676,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-03-20,2995183967,2023-03-27,12859987643,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-03-27,697727407,2023-04-03,13557715050,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-04-03,407677203,2023-04-10,13965392253,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-04-10,720273928,2023-04-17,14685666181,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-04-17,518057052,2023-04-24,15203723233,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-04-24,266248686,2023-05-01,15469971919,reported all-chain circulating change,Dogechain,Boba|Dogechain,n/a
+USDT,2023-05-01,373314304,2023-05-08,15843286223,reported all-chain circulating change,Boba|Dogechain,Dogechain,n/a
+USDT,2023-05-08,726195652,2023-05-15,16569481875,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-05-15,101451004,2023-05-22,16670932879,reported all-chain circulating change,Dogechain,Dogechain,n/a
+USDT,2023-05-22,197511247,2023-05-29,16868444126,reported all-chain circulating change,Dogechain,,n/a
+USDT,2023-05-29,35405530,2023-06-05,16903849656,reported all-chain circulating change,,,n/a
+USDT,2023-06-05,210018998,2023-06-12,17113868654,reported all-chain circulating change,,,n/a
+USDT,2023-06-12,-189137016,2023-06-19,16924731638,reported all-chain circulating change,,,n/a
+USDT,2023-06-19,38142268,2023-06-26,16962873906,reported all-chain circulating change,,,n/a
+USDT,2023-06-26,129689695,2023-07-03,17092563601,reported all-chain circulating change,,,n/a
+USDT,2023-07-03,9009977,2023-07-10,17101573578,reported all-chain circulating change,,,n/a
+USDT,2023-07-10,298656947,2023-07-17,17400230525,reported all-chain circulating change,,,n/a
+USDT,2023-07-17,147813060,2023-07-24,17548043585,reported all-chain circulating change,,,n/a
+USDT,2023-07-24,16946755,2023-07-31,17564990340,reported all-chain circulating change,,EthereumClassic,n/a
+USDT,2023-07-31,84415224,2023-08-07,17649405564,reported all-chain circulating change,EthereumClassic,EthereumClassic,n/a
+USDT,2023-08-07,-491709343,2023-08-14,17157696221,reported all-chain circulating change,EthereumClassic,EthereumClassic,n/a
+USDT,2023-08-14,-564382847,2023-08-21,16593313374,reported all-chain circulating change,EthereumClassic,,n/a
+USDT,2023-08-21,5117017,2023-08-28,16598430391,reported all-chain circulating change,,,n/a
+USDT,2023-08-28,48566214,2023-09-04,16646996605,reported all-chain circulating change,,,n/a
+USDT,2023-09-04,116078795,2023-09-11,16763075400,reported all-chain circulating change,,Crab,n/a
+USDT,2023-09-11,25677427,2023-09-18,16788752827,reported all-chain circulating change,Crab,NEO|Zilliqa,n/a
+USDT,2023-09-18,161818237,2023-09-25,16950571064,reported all-chain circulating change,NEO|Zilliqa,NEO|Zilliqa,n/a
+USDT,2023-09-25,53306206,2023-10-02,17003877270,reported all-chain circulating change,NEO|Zilliqa,NEO|Zilliqa,n/a
+USDT,2023-10-02,217394167,2023-10-09,17221271437,reported all-chain circulating change,NEO|Zilliqa,NEO|Zilliqa,n/a
+USDT,2023-10-09,56565091,2023-10-16,17277836528,reported all-chain circulating change,NEO|Zilliqa,NEO|Zilliqa,n/a
+USDT,2023-10-16,634227740,2023-10-23,17912064268,reported all-chain circulating change,NEO|Zilliqa,Heco|NEO|Zilliqa,n/a
+USDT,2023-10-23,367878439,2023-10-30,18279942707,reported all-chain circulating change,Heco|NEO|Zilliqa,NEO|Zilliqa,n/a
+USDT,2023-10-30,857746029,2023-11-06,19137688736,reported all-chain circulating change,NEO|Zilliqa,Fuse|NEO|Zilliqa,n/a
+USDT,2023-11-06,1408596352,2023-11-13,20546285088,reported all-chain circulating change,Fuse|NEO|Zilliqa,Dogechain|Fuse|NEO|Zilliqa,n/a
+USDT,2023-11-13,911703195,2023-11-20,21457988283,reported all-chain circulating change,Dogechain|Fuse|NEO|Zilliqa,Dogechain|Fuse|NEO|Zilliqa,n/a
+USDT,2023-11-20,1067667120,2023-11-27,22525655403,reported all-chain circulating change,Dogechain|Fuse|NEO|Zilliqa,Dogechain|Fuse|NEO|Zilliqa,n/a
+USDT,2023-11-27,863773291,2023-12-04,23389428694,reported all-chain circulating change,Dogechain|Fuse|NEO|Zilliqa,Dogechain|Fuse|NEO|Zilliqa,n/a
+USDT,2023-12-04,897844995,2023-12-11,24287273689,reported all-chain circulating change,Dogechain|Fuse|NEO|Zilliqa,Dogechain|Fuse|NEO|Zilliqa,n/a
+USDT,2023-12-11,367063502,2023-12-18,24654337191,reported all-chain circulating change,Dogechain|Fuse|NEO|Zilliqa,Dogechain|Fuse|NEO|Zilliqa,n/a
+USDT,2023-12-18,403964075,2023-12-25,25058301266,reported all-chain circulating change,Dogechain|Fuse|NEO|Zilliqa,Dogechain|Fuse|NEO|Zilliqa,n/a
+USDT,2023-12-25,389331701,2024-01-01,25447632967,reported all-chain circulating change,Dogechain|Fuse|NEO|Zilliqa,Dogechain|Fuse|NEO|Zilliqa,n/a
+USDT,2024-01-01,1918822943,2024-01-08,27366455910,reported all-chain circulating change,Dogechain|Fuse|NEO|Zilliqa,Fuse|NEO|Zilliqa,n/a
+USDT,2024-01-08,1386207623,2024-01-15,28752663533,reported all-chain circulating change,Fuse|NEO|Zilliqa,NEO|Zilliqa,n/a
+USDT,2024-01-15,-80013427,2024-01-22,28672650106,reported all-chain circulating change,NEO|Zilliqa,Dogechain|Fuse,n/a
+USDT,2024-01-22,1104927284,2024-01-29,29777577390,reported all-chain circulating change,Dogechain|Fuse,Dogechain|Fuse,n/a
+USDT,2024-01-29,196233121,2024-02-05,29973810511,reported all-chain circulating change,Dogechain|Fuse,,n/a
+USDT,2024-02-05,243152462,2024-02-12,30216962973,reported all-chain circulating change,,,n/a
+USDT,2024-02-12,1211964743,2024-02-19,31428927716,reported all-chain circulating change,,,n/a
+USDT,2024-02-19,223634337,2024-02-26,31652562053,reported all-chain circulating change,,,n/a
+USDT,2024-02-26,1620992691,2024-03-04,33273554744,reported all-chain circulating change,,,n/a
+USDT,2024-03-04,2486405636,2024-03-11,35759960380,reported all-chain circulating change,,,n/a
+USDT,2024-03-11,1391031354,2024-03-18,37150991734,reported all-chain circulating change,,,n/a
+USDT,2024-03-18,639220956,2024-03-25,37790212690,reported all-chain circulating change,,,n/a
+USDT,2024-03-25,382261812,2024-04-01,38172474502,reported all-chain circulating change,,,n/a
+USDT,2024-04-01,2454620809,2024-04-08,40627095311,reported all-chain circulating change,,,n/a
+USDT,2024-04-08,827783674,2024-04-15,41454878985,reported all-chain circulating change,,,n/a
+USDT,2024-04-15,2112199505,2024-04-22,43567078490,reported all-chain circulating change,,Arbitrum Nova|Aurora|Bittorrent|Canto|Celo|Crab|Dogechain|EthereumClassic|Evmos|Fantom|Gnosis|Kaia|Manta|Meter|Milkomeda C1|Mode|Oasis Emerald|PulseChain|SX Network|Shiden|Telos|Theta|ThunderCore,n/a
+USDT,2024-04-22,534468823,2024-04-29,44101547313,reported all-chain circulating change,Arbitrum Nova|Aurora|Bittorrent|Canto|Celo|Crab|Dogechain|EthereumClassic|Evmos|Fantom|Gnosis|Kaia|Manta|Meter|Milkomeda C1|Mode|Oasis Emerald|PulseChain|SX Network|Shiden|Telos|Theta|ThunderCore,Kava,n/a
+USDT,2024-04-29,298345718,2024-05-06,44399893031,reported all-chain circulating change,Kava,Kava,n/a
+USDT,2024-05-06,-87554369,2024-05-13,44312338662,reported all-chain circulating change,Kava,,n/a
+USDT,2024-05-13,544815197,2024-05-20,44857153859,reported all-chain circulating change,,,n/a
+USDT,2024-05-20,461458873,2024-05-27,45318612732,reported all-chain circulating change,,,n/a
+USDT,2024-05-27,200850044,2024-06-03,45519462776,reported all-chain circulating change,,,n/a
+USDT,2024-06-03,618229715,2024-06-10,46137692491,reported all-chain circulating change,,,n/a
+USDT,2024-06-10,69927282,2024-06-17,46207619773,reported all-chain circulating change,,,n/a
+USDT,2024-06-17,370798924,2024-06-24,46578418697,reported all-chain circulating change,,,n/a
+USDT,2024-06-24,-95702023,2024-07-01,46482716674,reported all-chain circulating change,,,n/a
+USDT,2024-07-01,-542106931,2024-07-08,45940609743,reported all-chain circulating change,,Crab,n/a
+USDT,2024-07-08,327142867,2024-07-15,46267752610,reported all-chain circulating change,Crab,,n/a
+USDT,2024-07-15,1569779358,2024-07-22,47837531968,reported all-chain circulating change,,,n/a
+USDT,2024-07-22,318147331,2024-07-29,48155679299,reported all-chain circulating change,,Sui,n/a
+USDT,2024-07-29,124814156,2024-08-05,48280493455,reported all-chain circulating change,Sui,,n/a
+USDT,2024-08-05,1098892543,2024-08-12,49379385998,reported all-chain circulating change,,,n/a
+USDT,2024-08-12,1248276358,2024-08-19,50627662356,reported all-chain circulating change,,,n/a
+USDT,2024-08-19,975258956,2024-08-26,51602921312,reported all-chain circulating change,,,n/a
+USDT,2024-08-26,366908156,2024-09-02,51969829468,reported all-chain circulating change,,,n/a
+USDT,2024-09-02,-8615749,2024-09-09,51961213719,reported all-chain circulating change,,,n/a
+USDT,2024-09-09,564777969,2024-09-16,52525991688,reported all-chain circulating change,,,n/a
+USDT,2024-09-16,377073602,2024-09-23,52903065290,reported all-chain circulating change,,,n/a
+USDT,2024-09-23,460036303,2024-09-30,53363101593,reported all-chain circulating change,,,n/a
+USDT,2024-09-30,48070371,2024-10-07,53411171964,reported all-chain circulating change,,,n/a
+USDT,2024-10-07,60759700,2024-10-14,53471931664,reported all-chain circulating change,,,n/a
+USDT,2024-10-14,457875149,2024-10-21,53929806813,reported all-chain circulating change,,,n/a
+USDT,2024-10-21,140341197,2024-10-28,54070148010,reported all-chain circulating change,,,n/a
+USDT,2024-10-28,265658047,2024-11-04,54335806057,reported all-chain circulating change,,,n/a
+USDT,2024-11-04,3005041073,2024-11-11,57340847130,reported all-chain circulating change,,,n/a
+USDT,2024-11-11,5611709190,2024-11-18,62952556320,reported all-chain circulating change,,,n/a
+USDT,2024-11-18,4876813011,2024-11-25,67829369331,reported all-chain circulating change,,,n/a
+USDT,2024-11-25,51905267,2024-12-02,67881274598,reported all-chain circulating change,,,n/a
+USDT,2024-12-02,3942546914,2024-12-09,71823821512,reported all-chain circulating change,,,n/a
+USDT,2024-12-09,2198816205,2024-12-16,74022637717,reported all-chain circulating change,,,n/a
+USDT,2024-12-16,-415302917,2024-12-23,73607334800,reported all-chain circulating change,,,n/a
+USDT,2024-12-23,-895193164,2024-12-30,72712141636,reported all-chain circulating change,,,n/a
+USDT,2024-12-30,-1755925816,2025-01-06,70956215820,reported all-chain circulating change,,,n/a
+USDT,2025-01-06,228218830,2025-01-13,71184434650,reported all-chain circulating change,,,n/a
+USDT,2025-01-13,918590440,2025-01-20,72103025090,reported all-chain circulating change,,,n/a
+USDT,2025-01-20,1111742026,2025-01-27,73214767116,reported all-chain circulating change,,,n/a
+USDT,2025-01-27,219194909,2025-02-03,73433962025,reported all-chain circulating change,,,n/a
+USDT,2025-02-03,2215394055,2025-02-10,75649356080,reported all-chain circulating change,,,n/a
+USDT,2025-02-10,220864760,2025-02-17,75870220840,reported all-chain circulating change,,,n/a
+USDT,2025-02-17,462040987,2025-02-24,76332261827,reported all-chain circulating change,,,n/a
+USDT,2025-02-24,-66624387,2025-03-03,76265637440,reported all-chain circulating change,,,n/a
+USDT,2025-03-03,473172690,2025-03-10,76738810130,reported all-chain circulating change,,,n/a
+USDT,2025-03-10,565931927,2025-03-17,77304742057,reported all-chain circulating change,,,n/a
+USDT,2025-03-17,407259144,2025-03-24,77712001201,reported all-chain circulating change,,,n/a
+USDT,2025-03-24,425260809,2025-03-31,78137262010,reported all-chain circulating change,,,n/a
+USDT,2025-03-31,-60356613,2025-04-07,78076905397,reported all-chain circulating change,,,n/a
+USDT,2025-04-07,431012609,2025-04-14,78507918006,reported all-chain circulating change,,,n/a
+USDT,2025-04-14,204582717,2025-04-21,78712500723,reported all-chain circulating change,,,n/a
+USDT,2025-04-21,2685880255,2025-04-28,81398380978,reported all-chain circulating change,,,n/a
+USDT,2025-04-28,2096487645,2025-05-05,83494868623,reported all-chain circulating change,,,n/a
+USDT,2025-05-05,628648321,2025-05-12,84123516944,reported all-chain circulating change,,,n/a
+USDT,2025-05-12,1435794020,2025-05-19,85559310964,reported all-chain circulating change,,,n/a
+USDT,2025-05-19,1313157325,2025-05-26,86872468289,reported all-chain circulating change,,,n/a
+USDT,2025-05-26,398882944,2025-06-02,87271351233,reported all-chain circulating change,,,n/a
+USDT,2025-06-02,1443998432,2025-06-09,88715349665,reported all-chain circulating change,,,n/a
+USDT,2025-06-09,855033869,2025-06-16,89570383534,reported all-chain circulating change,,,n/a
+USDT,2025-06-16,488022175,2025-06-23,90058405709,reported all-chain circulating change,,,n/a
+USDT,2025-06-23,1770234006,2025-06-30,91828639715,reported all-chain circulating change,,,n/a
+USDT,2025-06-30,943038538,2025-07-07,92771678253,reported all-chain circulating change,,,n/a
+USDT,2025-07-07,930528706,2025-07-14,93702206959,reported all-chain circulating change,,,n/a
+USDT,2025-07-14,2137226972,2025-07-21,95839433931,reported all-chain circulating change,,Movement,n/a
+USDT,2025-07-21,1905795169,2025-07-28,97745229100,reported all-chain circulating change,Movement,,n/a
+USDT,2025-07-28,297155778,2025-08-04,98042384878,reported all-chain circulating change,,,n/a
+USDT,2025-08-04,290952490,2025-08-11,98333337368,reported all-chain circulating change,,,n/a
+USDT,2025-08-11,2445439967,2025-08-18,100778777335,reported all-chain circulating change,,,n/a
+USDT,2025-08-18,214676813,2025-08-25,100993454148,reported all-chain circulating change,,,n/a
+USDT,2025-08-25,738884692,2025-09-01,101732338840,reported all-chain circulating change,,,n/a
+USDT,2025-09-01,864661607,2025-09-08,102597000447,reported all-chain circulating change,,,n/a
+USDT,2025-09-08,1353905123,2025-09-15,103950905570,reported all-chain circulating change,,,n/a
+USDT,2025-09-15,1792473810,2025-09-22,105743379380,reported all-chain circulating change,,,n/a
+USDT,2025-09-22,2364154917,2025-09-29,108107534297,reported all-chain circulating change,,,n/a
+USDT,2025-09-29,2541328188,2025-10-06,110648862485,reported all-chain circulating change,,,n/a
+USDT,2025-10-06,3112072007,2025-10-13,113760934492,reported all-chain circulating change,,,n/a
+USDT,2025-10-13,1989385105,2025-10-20,115750319597,reported all-chain circulating change,,,n/a
+USDT,2025-10-20,1154596038,2025-10-27,116904915635,reported all-chain circulating change,,,n/a
+USDT,2025-10-27,434065660,2025-11-03,117338981295,reported all-chain circulating change,,,n/a
+USDT,2025-11-03,-123197692,2025-11-10,117215783603,reported all-chain circulating change,,,n/a
+USDT,2025-11-10,570083608,2025-11-17,117785867211,reported all-chain circulating change,,,n/a
+USDT,2025-11-17,359971195,2025-11-24,118145838406,reported all-chain circulating change,,,n/a
+USDT,2025-11-24,204672403,2025-12-01,118350510809,reported all-chain circulating change,,,n/a
+USDT,2025-12-01,1042105732,2025-12-08,119392616541,reported all-chain circulating change,,,n/a
+USDT,2025-12-08,603970451,2025-12-15,119996586992,reported all-chain circulating change,,,n/a
+USDT,2025-12-15,573073640,2025-12-22,120569660632,reported all-chain circulating change,,,n/a
+USDT,2025-12-22,2528104,2025-12-29,120572188736,reported all-chain circulating change,,,n/a
+USDT,2025-12-29,283560080,2026-01-05,120855748816,reported all-chain circulating change,,,n/a
+USDT,2026-01-05,-143948817,2026-01-12,120711799999,reported all-chain circulating change,,,n/a
+USDT,2026-01-12,24531511,2026-01-19,120736331510,reported all-chain circulating change,,,n/a
+USDT,2026-01-19,-108500195,2026-01-26,120627831315,reported all-chain circulating change,,,n/a
+USDT,2026-01-26,-1457069009,2026-02-02,119170762306,reported all-chain circulating change,,Astar,n/a
+USDT,2026-02-02,-856359285,2026-02-09,118314403021,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-02-09,-795337675,2026-02-16,117519065346,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-02-16,-153571684,2026-02-23,117365493662,reported all-chain circulating change,Astar,Astar|Morph,n/a
+USDT,2026-02-23,9629820,2026-03-02,117375123482,reported all-chain circulating change,Astar|Morph,Astar,n/a
+USDT,2026-03-02,275670589,2026-03-09,117650794071,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-03-09,122779134,2026-03-16,117773573205,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-03-16,152629252,2026-03-23,117926202457,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-03-23,12023499,2026-03-30,117938225956,reported all-chain circulating change,Astar,Astar|Morph,n/a
+USDT,2026-03-30,-45495923,2026-04-06,117892730033,reported all-chain circulating change,Astar|Morph,Astar|Morph,n/a
+USDT,2026-04-06,284838858,2026-04-13,118177568891,reported all-chain circulating change,Astar|Morph,Astar|Morph,n/a
+USDT,2026-04-13,2786317359,2026-04-20,120963886250,reported all-chain circulating change,Astar|Morph,Astar,n/a
+USDT,2026-04-20,2541984079,2026-04-27,123505870329,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-04-27,-176396358,2026-05-04,123329473971,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-05-04,103371103,2026-05-11,123432845074,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-05-11,124682493,2026-05-18,123557527567,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-05-18,-183132045,2026-05-25,123374395522,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-05-25,-1393928977,2026-06-01,121980466545,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-06-01,-1279820018,2026-06-08,120700646527,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-06-08,-410259001,2026-06-15,120290387526,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-06-15,-112464803,2026-06-22,120177922723,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-06-22,-1263265479,2026-06-29,118914657244,reported all-chain circulating change,Astar,Astar|Sui,n/a
+USDT,2026-06-29,-838924734,2026-07-06,118075732510,reported all-chain circulating change,Astar|Sui,Astar|Sui,n/a
+USDT,2026-07-06,-33800798,2026-07-13,118041931712,reported all-chain circulating change,Astar|Sui,Astar|Sui,n/a
+USDT,2026-07-13,-77285467,2026-07-20,117964646245,reported all-chain circulating change,Astar|Sui,Astar|Sui,n/a
+USDT,2026-07-20,-96674557,2026-07-27,117867971688,reported all-chain circulating change,Astar|Sui,Astar,n/a
+USDT,2026-07-27,-707041285,2026-08-03,117160930403,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-08-03,-173742481,2026-08-10,116987187922,reported all-chain circulating change,Astar,Astar,n/a
+USDT,2026-08-10,-91206404,2026-08-17,116895981518,reported all-chain circulating change,Astar,Harmony,n/a
+USDT,2026-08-17,102848226,2026-08-24,116998829744,reported all-chain circulating change,Harmony,,n/a
+USDT,2026-08-24,268774829,2026-08-31,117267604573,reported all-chain circulating change,,,n/a
+USDT,2026-08-31,-115615533,2026-09-07,117151989040,reported all-chain circulating change,,,n/a
+USDT,2026-09-07,20252982,2026-09-14,117172242022,reported all-chain circulating change,,,n/a
+USDT,2026-09-14,-46342517,2026-09-21,117125899505,reported all-chain circulating change,,,n/a
+USDT,2026-09-21,434166184,2026-09-28,117560065689,reported all-chain circulating change,,Meter,n/a
+USDT,2026-09-28,269479515,2026-10-05,117829545204,reported all-chain circulating change,Meter,Meter,n/a
+USDT,2026-10-05,162660449,2026-10-12,117992205653,reported all-chain circulating change,Meter,Meter,n/a
+USDT,2026-10-12,-644419544,2026-10-19,117347786109,reported all-chain circulating change,Meter,,n/a
+PYUSD,2023-08-14,2000711,2023-08-21,2000711,reported all-chain circulating change,,,n/a
+PYUSD,2023-08-21,2500236,2023-08-28,4500947,reported all-chain circulating change,,,n/a
+PYUSD,2023-08-28,983195,2023-09-04,5484142,reported all-chain circulating change,,,n/a
+PYUSD,2023-09-04,1013470,2023-09-11,6497612,reported all-chain circulating change,,,n/a
+PYUSD,2023-09-11,1862084,2023-09-18,8359696,reported all-chain circulating change,,,n/a
+PYUSD,2023-09-18,1185910,2023-09-25,9545606,reported all-chain circulating change,,,n/a
+PYUSD,2023-09-25,51355188,2023-10-02,60900794,reported all-chain circulating change,,,n/a
+PYUSD,2023-10-02,14850731,2023-10-09,75751525,reported all-chain circulating change,,,n/a
+PYUSD,2023-10-09,10534176,2023-10-16,86285701,reported all-chain circulating change,,,n/a
+PYUSD,2023-10-16,28357129,2023-10-23,114642830,reported all-chain circulating change,,,n/a
+PYUSD,2023-10-23,6614,2023-10-30,114649444,reported all-chain circulating change,,,n/a
+PYUSD,2023-10-30,-72455,2023-11-06,114576989,reported all-chain circulating change,,,n/a
+PYUSD,2023-11-06,-231169,2023-11-13,114345820,reported all-chain circulating change,,,n/a
+PYUSD,2023-11-13,375990,2023-11-20,114721810,reported all-chain circulating change,,,n/a
+PYUSD,2023-11-20,-1034244,2023-11-27,113687566,reported all-chain circulating change,,,n/a
+PYUSD,2023-11-27,1794038,2023-12-04,115481604,reported all-chain circulating change,,,n/a
+PYUSD,2023-12-04,24256047,2023-12-11,139737651,reported all-chain circulating change,,,n/a
+PYUSD,2023-12-11,60207486,2023-12-18,199945137,reported all-chain circulating change,,,n/a
+PYUSD,2023-12-18,34595701,2023-12-25,234540838,reported all-chain circulating change,,,n/a
+PYUSD,2023-12-25,-458971,2024-01-01,234081867,reported all-chain circulating change,,,n/a
+PYUSD,2024-01-01,10143164,2024-01-08,244225031,reported all-chain circulating change,,,n/a
+PYUSD,2024-01-08,25447626,2024-01-15,269672657,reported all-chain circulating change,,,n/a
+PYUSD,2024-01-15,4922923,2024-01-22,274595580,reported all-chain circulating change,,,n/a
+PYUSD,2024-01-22,-4584700,2024-01-29,270010880,reported all-chain circulating change,,,n/a
+PYUSD,2024-01-29,1400434,2024-02-05,271411314,reported all-chain circulating change,,,n/a
+PYUSD,2024-02-05,-1219838,2024-02-12,270191476,reported all-chain circulating change,,,n/a
+PYUSD,2024-02-12,7070746,2024-02-19,277262222,reported all-chain circulating change,,,n/a
+PYUSD,2024-02-19,-5009582,2024-02-26,272252640,reported all-chain circulating change,,,n/a
+PYUSD,2024-02-26,-39359171,2024-03-04,232893469,reported all-chain circulating change,,,n/a
+PYUSD,2024-03-04,-39379808,2024-03-11,193513661,reported all-chain circulating change,,,n/a
+PYUSD,2024-03-11,-35881212,2024-03-18,157632449,reported all-chain circulating change,,,n/a
+PYUSD,2024-03-18,-358117,2024-03-25,157274332,reported all-chain circulating change,,,n/a
+PYUSD,2024-03-25,1053879,2024-04-01,158328211,reported all-chain circulating change,,,n/a
+PYUSD,2024-04-01,1425545,2024-04-08,159753756,reported all-chain circulating change,,,n/a
+PYUSD,2024-04-08,1569565,2024-04-15,161323321,reported all-chain circulating change,,,n/a
+PYUSD,2024-04-15,450541,2024-04-22,161773862,reported all-chain circulating change,,,n/a
+PYUSD,2024-04-22,5179115,2024-04-29,166952977,reported all-chain circulating change,,,n/a
+PYUSD,2024-04-29,26123047,2024-05-06,193076024,reported all-chain circulating change,,,n/a
+PYUSD,2024-05-06,57097821,2024-05-13,250173845,reported all-chain circulating change,,,n/a
+PYUSD,2024-05-13,20706148,2024-05-20,270879993,reported all-chain circulating change,,,n/a
+PYUSD,2024-05-20,2267622,2024-05-27,273147615,reported all-chain circulating change,,,n/a
+PYUSD,2024-05-27,-648492,2024-06-03,272499123,reported all-chain circulating change,,,n/a
+PYUSD,2024-06-03,-1658844,2024-06-10,270840279,reported all-chain circulating change,,,n/a
+PYUSD,2024-06-10,13790102,2024-06-17,284630381,reported all-chain circulating change,,,n/a
+PYUSD,2024-06-17,-3288113,2024-06-24,281342268,reported all-chain circulating change,,,n/a
+PYUSD,2024-06-24,218145062,2024-07-01,499487330,reported all-chain circulating change,,,n/a
+PYUSD,2024-07-01,18102936,2024-07-08,517590266,reported all-chain circulating change,,,n/a
+PYUSD,2024-07-08,51712196,2024-07-15,569302462,reported all-chain circulating change,,,n/a
+PYUSD,2024-07-15,15809384,2024-07-22,585111846,reported all-chain circulating change,,,n/a
+PYUSD,2024-07-22,2000426,2024-07-29,587112272,reported all-chain circulating change,,,n/a
+PYUSD,2024-07-29,69865813,2024-08-05,656978085,reported all-chain circulating change,,,n/a
+PYUSD,2024-08-05,48923563,2024-08-12,705901648,reported all-chain circulating change,,,n/a
+PYUSD,2024-08-12,138022756,2024-08-19,843924404,reported all-chain circulating change,,,n/a
+PYUSD,2024-08-19,167939601,2024-08-26,1011864005,reported all-chain circulating change,,,n/a
+PYUSD,2024-08-26,-103699532,2024-09-02,908164473,reported all-chain circulating change,,,n/a
+PYUSD,2024-09-02,-31980010,2024-09-09,876184463,reported all-chain circulating change,,,n/a
+PYUSD,2024-09-09,-104100816,2024-09-16,772083647,reported all-chain circulating change,,,n/a
+PYUSD,2024-09-16,-67044490,2024-09-23,705039157,reported all-chain circulating change,,,n/a
+PYUSD,2024-09-23,-9440226,2024-09-30,695598931,reported all-chain circulating change,,,n/a
+PYUSD,2024-09-30,33491340,2024-10-07,729090271,reported all-chain circulating change,,,n/a
+PYUSD,2024-10-07,-55173814,2024-10-14,673916457,reported all-chain circulating change,,,n/a
+PYUSD,2024-10-14,-45752274,2024-10-21,628164183,reported all-chain circulating change,,,n/a
+PYUSD,2024-10-21,1505358,2024-10-28,629669541,reported all-chain circulating change,,,n/a
+PYUSD,2024-10-28,-29985405,2024-11-04,599684136,reported all-chain circulating change,,,n/a
+PYUSD,2024-11-04,-52270599,2024-11-11,547413537,reported all-chain circulating change,,,n/a
+PYUSD,2024-11-11,-18241462,2024-11-18,529172075,reported all-chain circulating change,,,n/a
+PYUSD,2024-11-18,53431373,2024-11-25,582603448,reported all-chain circulating change,,,n/a
+PYUSD,2024-11-25,-52127521,2024-12-02,530475927,reported all-chain circulating change,,,n/a
+PYUSD,2024-12-02,-23012611,2024-12-09,507463316,reported all-chain circulating change,,,n/a
+PYUSD,2024-12-09,-16027968,2024-12-16,491435348,reported all-chain circulating change,,,n/a
+PYUSD,2024-12-16,39161187,2024-12-23,530596535,reported all-chain circulating change,,,n/a
+PYUSD,2024-12-23,8796987,2024-12-30,539393522,reported all-chain circulating change,,,n/a
+PYUSD,2024-12-30,-47604788,2025-01-06,491788734,reported all-chain circulating change,,,n/a
+PYUSD,2025-01-06,42049763,2025-01-13,533838497,reported all-chain circulating change,,,n/a
+PYUSD,2025-01-13,11856348,2025-01-20,545694845,reported all-chain circulating change,,,n/a
+PYUSD,2025-01-20,-58883708,2025-01-27,486811137,reported all-chain circulating change,,,n/a
+PYUSD,2025-01-27,661515,2025-02-03,487472652,reported all-chain circulating change,,,n/a
+PYUSD,2025-02-03,91858827,2025-02-10,579331479,reported all-chain circulating change,,,n/a
+PYUSD,2025-02-10,58337999,2025-02-17,637669478,reported all-chain circulating change,,,n/a
+PYUSD,2025-02-17,137399243,2025-02-24,775068721,reported all-chain circulating change,,,n/a
+PYUSD,2025-02-24,-21460873,2025-03-03,753607848,reported all-chain circulating change,,,n/a
+PYUSD,2025-03-03,-12262595,2025-03-10,741345253,reported all-chain circulating change,,,n/a
+PYUSD,2025-03-10,19461113,2025-03-17,760806366,reported all-chain circulating change,,,n/a
+PYUSD,2025-03-17,83654268,2025-03-24,844460634,reported all-chain circulating change,,,n/a
+PYUSD,2025-03-24,-41589521,2025-03-31,802871113,reported all-chain circulating change,,,n/a
+PYUSD,2025-03-31,-69784481,2025-04-07,733086632,reported all-chain circulating change,,,n/a
+PYUSD,2025-04-07,101848421,2025-04-14,834935053,reported all-chain circulating change,,,n/a
+PYUSD,2025-04-14,29443147,2025-04-21,864378200,reported all-chain circulating change,,,n/a
+PYUSD,2025-04-21,19891934,2025-04-28,884270134,reported all-chain circulating change,,,n/a
+PYUSD,2025-04-28,57386556,2025-05-05,941656690,reported all-chain circulating change,,,n/a
+PYUSD,2025-05-05,-11543238,2025-05-12,930113452,reported all-chain circulating change,,,n/a
+PYUSD,2025-05-12,-30545745,2025-05-19,899567707,reported all-chain circulating change,,,n/a
+PYUSD,2025-05-19,63593,2025-05-26,899631300,reported all-chain circulating change,,,n/a
+PYUSD,2025-05-26,6975280,2025-06-02,906606580,reported all-chain circulating change,,,n/a
+PYUSD,2025-06-02,97207624,2025-06-09,1003814204,reported all-chain circulating change,,,n/a
+PYUSD,2025-06-09,-36199574,2025-06-16,967614630,reported all-chain circulating change,,,n/a
+PYUSD,2025-06-16,-11929620,2025-06-23,955685010,reported all-chain circulating change,,,n/a
+PYUSD,2025-06-23,12068561,2025-06-30,967753571,reported all-chain circulating change,,,n/a
+PYUSD,2025-06-30,-96886898,2025-07-07,870866673,reported all-chain circulating change,,,n/a
+PYUSD,2025-07-07,16264952,2025-07-14,887131625,reported all-chain circulating change,,,n/a
+PYUSD,2025-07-14,-20887444,2025-07-21,866244181,reported all-chain circulating change,,,n/a
+PYUSD,2025-07-21,24433011,2025-07-28,890677192,reported all-chain circulating change,,,n/a
+PYUSD,2025-07-28,121550849,2025-08-04,1012228041,reported all-chain circulating change,,,n/a
+PYUSD,2025-08-04,19347872,2025-08-11,1031575913,reported all-chain circulating change,,,n/a
+PYUSD,2025-08-11,166011927,2025-08-18,1197587840,reported all-chain circulating change,,,n/a
+PYUSD,2025-08-18,8658554,2025-08-25,1206246394,reported all-chain circulating change,,,n/a
+PYUSD,2025-08-25,-25426139,2025-09-01,1180820255,reported all-chain circulating change,,,n/a
+PYUSD,2025-09-01,4805229,2025-09-08,1185625484,reported all-chain circulating change,,,n/a
+PYUSD,2025-09-08,161632426,2025-09-15,1347257910,reported all-chain circulating change,,,n/a
+PYUSD,2025-09-15,43827245,2025-09-22,1391085155,reported all-chain circulating change,,,n/a
+PYUSD,2025-09-22,928568683,2025-09-29,2319653838,reported all-chain circulating change,,,n/a
+PYUSD,2025-09-29,222878465,2025-10-06,2542532303,reported all-chain circulating change,,,n/a
+PYUSD,2025-10-06,-18518629,2025-10-13,2524013674,reported all-chain circulating change,,,n/a
+PYUSD,2025-10-13,220140913,2025-10-20,2744154587,reported all-chain circulating change,,,n/a
+PYUSD,2025-10-20,30226083,2025-10-27,2774380670,reported all-chain circulating change,,,n/a
+PYUSD,2025-10-27,32886494,2025-11-03,2807267164,reported all-chain circulating change,,,n/a
+PYUSD,2025-11-03,2074859,2025-11-10,2809342023,reported all-chain circulating change,,,n/a
+PYUSD,2025-11-10,625393610,2025-11-17,3434735633,reported all-chain circulating change,,,n/a
+PYUSD,2025-11-17,188703976,2025-11-24,3623439609,reported all-chain circulating change,,,n/a
+PYUSD,2025-11-24,233495586,2025-12-01,3856935195,reported all-chain circulating change,,,n/a
+PYUSD,2025-12-01,-22115425,2025-12-08,3834819770,reported all-chain circulating change,,,n/a
+PYUSD,2025-12-08,29337314,2025-12-15,3864157084,reported all-chain circulating change,,,n/a
+PYUSD,2025-12-15,2687395,2025-12-22,3866844479,reported all-chain circulating change,,,n/a
+PYUSD,2025-12-22,-137482818,2025-12-29,3729361661,reported all-chain circulating change,,,n/a
+PYUSD,2025-12-29,-109667105,2026-01-05,3619694556,reported all-chain circulating change,,,n/a
+PYUSD,2026-01-05,53144956,2026-01-12,3672839512,reported all-chain circulating change,,,n/a
+PYUSD,2026-01-12,36537923,2026-01-19,3709377435,reported all-chain circulating change,,,n/a
+PYUSD,2026-01-19,25346632,2026-01-26,3734724067,reported all-chain circulating change,,,n/a
+PYUSD,2026-01-26,-144130778,2026-02-02,3590593289,reported all-chain circulating change,,,n/a
+PYUSD,2026-02-02,259846678,2026-02-09,3850439967,reported all-chain circulating change,,,n/a
+PYUSD,2026-02-09,181353552,2026-02-16,4031793519,reported all-chain circulating change,,,n/a
+PYUSD,2026-02-16,41563866,2026-02-23,4073357385,reported all-chain circulating change,,,n/a
+PYUSD,2026-02-23,122581822,2026-03-02,4195939207,reported all-chain circulating change,,,n/a
+PYUSD,2026-03-02,-67422485,2026-03-09,4128516722,reported all-chain circulating change,,,n/a
+PYUSD,2026-03-09,-5025799,2026-03-16,4123490923,reported all-chain circulating change,,,n/a
+PYUSD,2026-03-16,-22766913,2026-03-23,4100724010,reported all-chain circulating change,,,n/a
+PYUSD,2026-03-23,-239195808,2026-03-30,3861528202,reported all-chain circulating change,,,n/a
+PYUSD,2026-03-30,96877166,2026-04-06,3958405368,reported all-chain circulating change,,,n/a
+PYUSD,2026-04-06,55581034,2026-04-13,4013986402,reported all-chain circulating change,,,n/a
+PYUSD,2026-04-13,162964054,2026-04-20,4176950456,reported all-chain circulating change,,,n/a
+PYUSD,2026-04-20,-735692453,2026-04-27,3441258003,reported all-chain circulating change,,,n/a
+PYUSD,2026-04-27,-47605956,2026-05-04,3393652047,reported all-chain circulating change,,,n/a
+PYUSD,2026-05-04,20598895,2026-05-11,3414250942,reported all-chain circulating change,,,n/a
+PYUSD,2026-05-11,44273174,2026-05-18,3458524116,reported all-chain circulating change,,,n/a
+PYUSD,2026-05-18,149297964,2026-05-25,3607822080,reported all-chain circulating change,,,n/a
+PYUSD,2026-05-25,-554861417,2026-06-01,3052960663,reported all-chain circulating change,,,n/a
+PYUSD,2026-06-01,-197157617,2026-06-08,2855803046,reported all-chain circulating change,,,n/a
+PYUSD,2026-06-08,-89312197,2026-06-15,2766490849,reported all-chain circulating change,,,n/a
+PYUSD,2026-06-15,4131357,2026-06-22,2770622206,reported all-chain circulating change,,,n/a
+PYUSD,2026-06-22,-45005527,2026-06-29,2725616679,reported all-chain circulating change,,,n/a
+PYUSD,2026-06-29,113662425,2026-07-06,2839279104,reported all-chain circulating change,,,n/a
+PYUSD,2026-07-06,7122432,2026-07-13,2846401536,reported all-chain circulating change,,,n/a
+PYUSD,2026-07-13,36804582,2026-07-20,2883206118,reported all-chain circulating change,,,n/a
+PYUSD,2026-07-20,-214959557,2026-07-27,2668246561,reported all-chain circulating change,,,n/a
+PYUSD,2026-07-27,30721284,2026-08-03,2698967845,reported all-chain circulating change,,,n/a
+PYUSD,2026-08-03,81830369,2026-08-10,2780798214,reported all-chain circulating change,,,n/a
+PYUSD,2026-08-10,-19847163,2026-08-17,2760951051,reported all-chain circulating change,,,n/a
+PYUSD,2026-08-17,116338113,2026-08-24,2877289164,reported all-chain circulating change,,,n/a
+PYUSD,2026-08-24,-92418357,2026-08-31,2784870807,reported all-chain circulating change,,,n/a
+PYUSD,2026-08-31,127177527,2026-09-07,2912048334,reported all-chain circulating change,,,n/a
+PYUSD,2026-09-07,-149452478,2026-09-14,2762595856,reported all-chain circulating change,,,n/a
+PYUSD,2026-09-14,15611597,2026-09-21,2778207453,reported all-chain circulating change,,,n/a
+PYUSD,2026-09-21,-39097905,2026-09-28,2739109548,reported all-chain circulating change,,,n/a
+PYUSD,2026-09-28,156235262,2026-10-05,2895344810,reported all-chain circulating change,,,n/a
+PYUSD,2026-10-05,3438745,2026-10-12,2898783555,reported all-chain circulating change,,,n/a
+PYUSD,2026-10-12,-73625871,2026-10-19,2825157684,reported all-chain circulating change,,,n/a
+BUIDL,2024-03-04,75,2024-03-11,75,Ethereum event net,,,True
+BUIDL,2024-03-11,-75,2024-03-18,0,Ethereum event net,,,True
+BUIDL,2024-03-18,100499707,2024-03-25,100499707,Ethereum event net,,,True
+BUIDL,2024-03-25,174307546,2024-04-01,274807253,Ethereum event net,,,True
+BUIDL,2024-04-01,5848499,2024-04-08,280655752,Ethereum event net,,,True
+BUIDL,2024-04-08,12808631,2024-04-15,293464383,Ethereum event net,,,True
+BUIDL,2024-04-15,4900000,2024-04-22,298364383,Ethereum event net,,,True
+BUIDL,2024-04-22,51065864,2024-04-29,349430247,Ethereum event net,,,True
+BUIDL,2024-04-29,32338565,2024-05-06,381768812,Ethereum event net,,,True
+BUIDL,2024-05-06,997536,2024-05-13,382766348,Ethereum event net,,,True
+BUIDL,2024-05-13,44250000,2024-05-20,427016348,Ethereum event net,,,True
+BUIDL,2024-05-20,26495686,2024-05-27,453512034,Ethereum event net,,,True
+BUIDL,2024-05-27,2743732,2024-06-03,456255766,Ethereum event net,,,True
+BUIDL,2024-06-03,7014463,2024-06-10,463270229,Ethereum event net,,,True
+BUIDL,2024-06-10,-548063,2024-06-17,462722166,Ethereum event net,,,True
+BUIDL,2024-06-17,18700000,2024-06-24,481422166,Ethereum event net,,,True
+BUIDL,2024-06-24,1889161,2024-07-01,483311327,Ethereum event net,,,True
+BUIDL,2024-07-01,8519413,2024-07-08,491830740,Ethereum event net,,,True
+BUIDL,2024-07-08,33037039,2024-07-15,524867779,Ethereum event net,,,True
+BUIDL,2024-07-15,1965002,2024-07-22,526832781,Ethereum event net,,,True
+BUIDL,2024-07-22,-18362262,2024-07-29,508470519,Ethereum event net,,,True
+BUIDL,2024-07-29,14338758,2024-08-05,522809277,Ethereum event net,,,True
+BUIDL,2024-08-05,-9423432,2024-08-12,513385845,Ethereum event net,,,True
+BUIDL,2024-08-12,-10716675,2024-08-19,502669170,Ethereum event net,,,True
+BUIDL,2024-08-19,0,2024-08-26,502669170,Ethereum event net,,,False
+BUIDL,2024-08-26,-123461,2024-09-02,502545709,Ethereum event net,,,True
+BUIDL,2024-09-02,11972033,2024-09-09,514517742,Ethereum event net,,,True
+BUIDL,2024-09-09,5541807,2024-09-16,520059549,Ethereum event net,,,True
+BUIDL,2024-09-16,1857637,2024-09-23,521917186,Ethereum event net,,,True
+BUIDL,2024-09-23,-8652938,2024-09-30,513264248,Ethereum event net,,,True
+BUIDL,2024-09-30,23852142,2024-10-07,537116390,Ethereum event net,,,True
+BUIDL,2024-10-07,13448038,2024-10-14,550564428,Ethereum event net,,,True
+BUIDL,2024-10-14,422607,2024-10-21,550987035,Ethereum event net,,,True
+BUIDL,2024-10-21,-21250000,2024-10-28,529737035,Ethereum event net,,,True
+BUIDL,2024-10-28,3764998,2024-11-04,533502033,Ethereum event net,,,True
+BUIDL,2024-11-04,-23503000,2024-11-11,509999033,Ethereum event net,,,True
+BUIDL,2024-11-11,-55690026,2024-11-18,454309007,Ethereum event net,,,True
+BUIDL,2024-11-18,-10400000,2024-11-25,443909007,Ethereum event net,,,True
+BUIDL,2024-11-25,-3100110,2024-12-02,440808897,Ethereum event net,,,True
+BUIDL,2024-12-02,-7545504,2024-12-09,433263393,Ethereum event net,,,True
+BUIDL,2024-12-09,10600000,2024-12-16,443863393,Ethereum event net,,,True
+BUIDL,2024-12-16,-30392469,2024-12-23,413470924,Ethereum event net,,,True
+BUIDL,2024-12-23,-32449239,2024-12-30,381021685,Ethereum event net,,,True
+BUIDL,2024-12-30,29019963,2025-01-06,410041648,Ethereum event net,,,True
+BUIDL,2025-01-06,-10596709,2025-01-13,399444939,Ethereum event net,,,True
+BUIDL,2025-01-13,-5870974,2025-01-20,393573965,Ethereum event net,,,True
+BUIDL,2025-01-20,5994589,2025-01-27,399568554,Ethereum event net,,,True
+BUIDL,2025-01-27,-3981031,2025-02-03,395587523,Ethereum event net,,,True
+BUIDL,2025-02-03,-1361404,2025-02-10,394226119,Ethereum event net,,,True
+BUIDL,2025-02-10,13622773,2025-02-17,407848892,Ethereum event net,,,True
+BUIDL,2025-02-17,-8492490,2025-02-24,399356402,Ethereum event net,,,True
+BUIDL,2025-02-24,-26699190,2025-03-03,372657212,Ethereum event net,,,True
+BUIDL,2025-03-03,-5828066,2025-03-10,366829146,Ethereum event net,,,True
+BUIDL,2025-03-10,16274367,2025-03-17,383103513,Ethereum event net,,,True
+BUIDL,2025-03-17,-47222551,2025-03-24,335880962,Ethereum event net,,,True
+BUIDL,2025-03-24,-10026521,2025-03-31,325854441,Ethereum event net,,,True
+BUIDL,2025-03-31,33900543,2025-04-07,359754984,Ethereum event net,,,True
+BUIDL,2025-04-07,-25461838,2025-04-14,334293146,Ethereum event net,,,True
+BUIDL,2025-04-14,24181938,2025-04-21,358475084,Ethereum event net,,,True
+BUIDL,2025-04-21,44542170,2025-04-28,403017254,Ethereum event net,,,True
+BUIDL,2025-04-28,15211794,2025-05-05,418229048,Ethereum event net,,,True
+BUIDL,2025-05-05,37608381,2025-05-12,455837429,Ethereum event net,,,True
+BUIDL,2025-05-12,-14427360,2025-05-19,441410069,Ethereum event net,,,True
+BUIDL,2025-05-19,31011101,2025-05-26,472421170,Ethereum event net,,,True
+BUIDL,2025-05-26,-3831879,2025-06-02,468589291,Ethereum event net,,,True
+BUIDL,2025-06-02,-9881834,2025-06-09,458707457,Ethereum event net,,,True
+BUIDL,2025-06-09,-18262839,2025-06-16,440444618,Ethereum event net,,,True
+BUIDL,2025-06-16,-1437522,2025-06-23,439007096,Ethereum event net,,,True
+BUIDL,2025-06-23,-21251208,2025-06-30,417755888,Ethereum event net,,,True
+BUIDL,2025-06-30,-39836093,2025-07-07,377919795,Ethereum event net,,,True
+BUIDL,2025-07-07,319074,2025-07-14,378238869,Ethereum event net,,,True
+BUIDL,2025-07-14,127511860,2025-07-21,505750729,Ethereum event net,,,True
+BUIDL,2025-07-21,72044,2025-07-28,505822773,Ethereum event net,,,True
+BUIDL,2025-07-28,627169,2025-08-04,506449942,Ethereum event net,,,True
+BUIDL,2025-08-04,-201315210,2025-08-11,305134732,Ethereum event net,,,True
+BUIDL,2025-08-11,100185761,2025-08-18,405320493,Ethereum event net,,,True
+BUIDL,2025-08-18,299788,2025-08-25,405620281,Ethereum event net,,,True
+BUIDL,2025-08-25,400817,2025-09-01,406021098,Ethereum event net,,,True
+BUIDL,2025-09-01,300458,2025-09-08,406321556,Ethereum event net,,,True
+BUIDL,2025-09-08,-39607515,2025-09-15,366714041,Ethereum event net,,,True
+BUIDL,2025-09-15,-147877624,2025-09-22,218836417,Ethereum event net,,,True
+BUIDL,2025-09-22,39238172,2025-09-29,258074589,Ethereum event net,,,True
+BUIDL,2025-09-29,185048578,2025-10-06,443123167,Ethereum event net,,,True
+BUIDL,2025-10-06,-181783189,2025-10-13,261339978,Ethereum event net,,,True
+BUIDL,2025-10-13,64263,2025-10-20,261404241,Ethereum event net,,,True
+BUIDL,2025-10-20,182881,2025-10-27,261587122,Ethereum event net,,,True
+BUIDL,2025-10-27,-102836860,2025-11-03,158750262,Ethereum event net,,,True
+BUIDL,2025-11-03,-5196194,2025-11-10,153554068,Ethereum event net,,,True
+BUIDL,2025-11-10,102891,2025-11-17,153656959,Ethereum event net,,,True
+BUIDL,2025-11-17,11800560,2025-11-24,165457519,Ethereum event net,,,True
+BUIDL,2025-11-24,110688,2025-12-01,165568207,Ethereum event net,,,True
+BUIDL,2025-12-01,-188841,2025-12-08,165379366,Ethereum event net,,,True
+BUIDL,2025-12-08,-2031464,2025-12-15,163347902,Ethereum event net,,,True
+BUIDL,2025-12-15,2492509,2025-12-22,165840411,Ethereum event net,,,True
+BUIDL,2025-12-22,252887,2025-12-29,166093298,Ethereum event net,,,True
+BUIDL,2025-12-29,5506678,2026-01-05,171599976,Ethereum event net,,,True
+BUIDL,2026-01-05,105449,2026-01-12,171705425,Ethereum event net,,,True
+BUIDL,2026-01-12,2302606,2026-01-19,174008031,Ethereum event net,,,True
+BUIDL,2026-01-19,6362,2026-01-26,174014393,Ethereum event net,,,True
+BUIDL,2026-01-26,-2231431,2026-02-02,171782962,Ethereum event net,,,True
+BUIDL,2026-02-02,-296130,2026-02-09,171486832,Ethereum event net,,,True
+BUIDL,2026-02-09,2064792,2026-02-16,173551624,Ethereum event net,,,True
+BUIDL,2026-02-16,106513,2026-02-23,173658137,Ethereum event net,,,True
+BUIDL,2026-02-23,-1792428,2026-03-02,171865709,Ethereum event net,,,True
+BUIDL,2026-03-02,155281,2026-03-09,172020990,Ethereum event net,,,True
+BUIDL,2026-03-09,-3212213,2026-03-16,168808777,Ethereum event net,,,True
+BUIDL,2026-03-16,102702,2026-03-23,168911479,Ethereum event net,,,True
+BUIDL,2026-03-23,-410255,2026-03-30,168501224,Ethereum event net,,,True
+BUIDL,2026-03-30,6087883,2026-04-06,174589107,Ethereum event net,,,True
+BUIDL,2026-04-06,-25294930,2026-04-13,149294177,Ethereum event net,,,True
+BUIDL,2026-04-13,90885,2026-04-20,149385062,Ethereum event net,,,True
+BUIDL,2026-04-20,-1809725,2026-04-27,147575337,Ethereum event net,,,True
+BUIDL,2026-04-27,90137,2026-05-04,147665474,Ethereum event net,,,True
+BUIDL,2026-05-04,89626,2026-05-11,147755100,Ethereum event net,,,True
+BUIDL,2026-05-11,12785698,2026-05-18,160540798,Ethereum event net,,,True
+BUIDL,2026-05-18,17850769,2026-05-25,178391567,Ethereum event net,,,True
+BUIDL,2026-05-25,106887,2026-06-01,178498454,Ethereum event net,,,True
+BUIDL,2026-06-01,108088,2026-06-08,178606542,Ethereum event net,,,True
+BUIDL,2026-06-08,2608552,2026-06-15,181215094,Ethereum event net,,,True
+BUIDL,2026-06-15,94334,2026-06-22,181309428,Ethereum event net,,,True
+BUIDL,2026-06-22,6126303,2026-06-29,187435731,Ethereum event net,,,True
+BUIDL,2026-06-29,-602838,2026-07-06,186832893,Ethereum event net,,,True
+BUIDL,2026-07-06,4680418,2026-07-13,191513311,Ethereum event net,,,True
+BUIDL,2026-07-13,4114724,2026-07-20,195628035,Ethereum event net,,,True
+BUIDL,2026-07-20,-882486,2026-07-27,194745549,Ethereum event net,,,True
+BUIDL,2026-07-27,30124140,2026-08-03,224869689,Ethereum event net,,,True
+BUIDL,2026-08-03,37621,2026-08-10,224907310,Ethereum event net,,,True
+BUIDL,2026-08-10,136849,2026-08-17,225044159,Ethereum event net,,,True
+BUIDL,2026-08-17,-14863949,2026-08-24,210180210,Ethereum event net,,,True
+BUIDL,2026-08-24,1629096,2026-08-31,211809306,Ethereum event net,,,True
+BUIDL,2026-08-31,130050,2026-09-07,211939356,Ethereum event net,,,True
+BUIDL,2026-09-07,129987,2026-09-14,212069343,Ethereum event net,,,True
+BUIDL,2026-09-14,-1869341,2026-09-21,210200002,Ethereum event net,,,True
+BUIDL,2026-09-21,-1842050,2026-09-28,208357952,Ethereum event net,,,True
+BUIDL,2026-09-28,-4930799,2026-10-05,203427153,Ethereum event net,,,True
+BUIDL,2026-10-05,-7704952,2026-10-12,195722201,Ethereum event net,,,True
+BUIDL,2026-10-12,127805,2026-10-19,195850006,Ethereum event net,,,True
+OUSG,2024-04-22,-249999,2024-04-29,-249999,Ethereum event net,,,True
+OUSG,2024-04-29,-1145355,2024-05-06,-1395354,Ethereum event net,,,True
+OUSG,2024-05-06,89788,2024-05-13,-1305566,Ethereum event net,,,True
+OUSG,2024-05-13,-923874,2024-05-20,-2229440,Ethereum event net,,,True
+OUSG,2024-05-20,1063073,2024-05-27,-1166367,Ethereum event net,,,True
+OUSG,2024-05-27,366207,2024-06-03,-800160,Ethereum event net,,,True
+OUSG,2024-06-03,734351,2024-06-10,-65809,Ethereum event net,,,True
+OUSG,2024-06-10,-792370,2024-06-17,-858179,Ethereum event net,,,True
+OUSG,2024-06-17,410376,2024-06-24,-447803,Ethereum event net,,,True
+OUSG,2024-06-24,3648262,2024-07-01,3200459,Ethereum event net,,,True
+OUSG,2024-07-01,1800000,2024-07-08,5000459,Ethereum event net,,,True
+OUSG,2024-07-08,1596220,2024-07-15,6596679,Ethereum event net,,,True
+OUSG,2024-07-15,7321619,2024-07-22,13918298,Ethereum event net,,,True
+OUSG,2024-07-22,4298195,2024-07-29,18216493,Ethereum event net,,,True
+OUSG,2024-07-29,2120633,2024-08-05,20337126,Ethereum event net,,,True
+OUSG,2024-08-05,-8097647,2024-08-12,12239479,Ethereum event net,,,True
+OUSG,2024-08-12,-8711529,2024-08-19,3527950,Ethereum event net,,,True
+OUSG,2024-08-19,-2093790,2024-08-26,1434160,Ethereum event net,,,True
+OUSG,2024-08-26,7050449,2024-09-02,8484609,Ethereum event net,,,True
+OUSG,2024-09-02,4874608,2024-09-09,13359217,Ethereum event net,,,True
+OUSG,2024-09-09,1373379,2024-09-16,14732596,Ethereum event net,,,True
+OUSG,2024-09-16,-322589,2024-09-23,14410007,Ethereum event net,,,True
+OUSG,2024-09-23,-423465,2024-09-30,13986542,Ethereum event net,,,True
+OUSG,2024-09-30,-7622330,2024-10-07,6364212,Ethereum event net,,,True
+OUSG,2024-10-07,1012063,2024-10-14,7376275,Ethereum event net,,,True
+OUSG,2024-10-14,4628694,2024-10-21,12004969,Ethereum event net,,,True
+OUSG,2024-10-21,-10349933,2024-10-28,1655036,Ethereum event net,,,True
+OUSG,2024-10-28,950923,2024-11-04,2605959,Ethereum event net,,,True
+OUSG,2024-11-04,-6386310,2024-11-11,-3780351,Ethereum event net,,,True
+OUSG,2024-11-11,530661,2024-11-18,-3249690,Ethereum event net,,,True
+OUSG,2024-11-18,-3130719,2024-11-25,-6380409,Ethereum event net,,,True
+OUSG,2024-11-25,-692809,2024-12-02,-7073218,Ethereum event net,,,True
+OUSG,2024-12-02,-14833067,2024-12-09,-21906285,Ethereum event net,,,True
+OUSG,2024-12-09,-9668677,2024-12-16,-31574962,Ethereum event net,,,True
+OUSG,2024-12-16,-871830,2024-12-23,-32446792,Ethereum event net,,,True
+OUSG,2024-12-23,-2735643,2024-12-30,-35182435,Ethereum event net,,,True
+OUSG,2024-12-30,-1915972,2025-01-06,-37098407,Ethereum event net,,,True
+OUSG,2025-01-06,2291945,2025-01-13,-34806462,Ethereum event net,,,True
+OUSG,2025-01-13,2583553,2025-01-20,-32222909,Ethereum event net,,,True
+OUSG,2025-01-20,15536578,2025-01-27,-16686331,Ethereum event net,,,True
+OUSG,2025-01-27,54995219,2025-02-03,38308888,Ethereum event net,,,True
+OUSG,2025-02-03,24231792,2025-02-10,62540680,Ethereum event net,,,True
+OUSG,2025-02-10,24949994,2025-02-17,87490674,Ethereum event net,,,True
+OUSG,2025-02-17,150006382,2025-02-24,237497056,Ethereum event net,,,True
+OUSG,2025-02-24,-12043214,2025-03-03,225453842,Ethereum event net,,,True
+OUSG,2025-03-03,1428261,2025-03-10,226882103,Ethereum event net,,,True
+OUSG,2025-03-10,2794803,2025-03-17,229676906,Ethereum event net,,,True
+OUSG,2025-03-17,-15018082,2025-03-24,214658824,Ethereum event net,,,True
+OUSG,2025-03-24,-3699508,2025-03-31,210959316,Ethereum event net,,,True
+OUSG,2025-03-31,13783565,2025-04-07,224742881,Ethereum event net,,,True
+OUSG,2025-04-07,-13944067,2025-04-14,210798814,Ethereum event net,,,True
+OUSG,2025-04-14,-1229969,2025-04-21,209568845,Ethereum event net,,,True
+OUSG,2025-04-21,32766173,2025-04-28,242335018,Ethereum event net,,,True
+OUSG,2025-04-28,36848984,2025-05-05,279184002,Ethereum event net,,,True
+OUSG,2025-05-05,83265546,2025-05-12,362449548,Ethereum event net,,,True
+OUSG,2025-05-12,36780636,2025-05-19,399230184,Ethereum event net,,,True
+OUSG,2025-05-19,53675450,2025-05-26,452905634,Ethereum event net,,,True
+OUSG,2025-05-26,30000000,2025-06-02,482905634,Ethereum event net,,,True
+OUSG,2025-06-02,24018657,2025-06-09,506924291,Ethereum event net,,,True
+OUSG,2025-06-09,-2505941,2025-06-16,504418350,Ethereum event net,,,True
+OUSG,2025-06-16,333997,2025-06-23,504752347,Ethereum event net,,,True
+OUSG,2025-06-23,-1460503,2025-06-30,503291844,Ethereum event net,,,True
+OUSG,2025-06-30,-771023,2025-07-07,502520821,Ethereum event net,,,True
+OUSG,2025-07-07,-1781137,2025-07-14,500739684,Ethereum event net,,,True
+OUSG,2025-07-14,-988408,2025-07-21,499751276,Ethereum event net,,,True
+OUSG,2025-07-21,-3089311,2025-07-28,496661965,Ethereum event net,,,True
+OUSG,2025-07-28,-4525000,2025-08-04,492136965,Ethereum event net,,,True
+OUSG,2025-08-04,-1180815,2025-08-11,490956150,Ethereum event net,,,True
+OUSG,2025-08-11,-1440000,2025-08-18,489516150,Ethereum event net,,,True
+OUSG,2025-08-18,27168505,2025-08-25,516684655,Ethereum event net,,,True
+OUSG,2025-08-25,-236341,2025-09-01,516448314,Ethereum event net,,,True
+OUSG,2025-09-01,-2915724,2025-09-08,513532590,Ethereum event net,,,True
+OUSG,2025-09-08,-894840,2025-09-15,512637750,Ethereum event net,,,True
+OUSG,2025-09-15,168821,2025-09-22,512806571,Ethereum event net,,,True
+OUSG,2025-09-22,-2034805,2025-09-29,510771766,Ethereum event net,,,True
+OUSG,2025-09-29,19813958,2025-10-06,530585724,Ethereum event net,,,True
+OUSG,2025-10-06,36974911,2025-10-13,567560635,Ethereum event net,,,True
+OUSG,2025-10-13,4561743,2025-10-20,572122378,Ethereum event net,,,True
+OUSG,2025-10-20,-281500,2025-10-27,571840878,Ethereum event net,,,True
+OUSG,2025-10-27,-7455142,2025-11-03,564385736,Ethereum event net,,,True
+OUSG,2025-11-03,2086721,2025-11-10,566472457,Ethereum event net,,,True
+OUSG,2025-11-10,-1500000,2025-11-17,564972457,Ethereum event net,,,True
+OUSG,2025-11-17,-6248983,2025-11-24,558723474,Ethereum event net,,,True
+OUSG,2025-11-24,-4702071,2025-12-01,554021403,Ethereum event net,,,True
+OUSG,2025-12-01,-1093666,2025-12-08,552927737,Ethereum event net,,,True
+OUSG,2025-12-08,49296532,2025-12-15,602224269,Ethereum event net,,,True
+OUSG,2025-12-15,7400000,2025-12-22,609624269,Ethereum event net,,,True
+OUSG,2025-12-22,-2051166,2025-12-29,607573103,Ethereum event net,,,True
+OUSG,2025-12-29,-4204929,2026-01-05,603368174,Ethereum event net,,,True
+OUSG,2026-01-05,0,2026-01-12,603368174,Ethereum event net,,,False
+OUSG,2026-01-12,-6005447,2026-01-19,597362727,Ethereum event net,,,True
+OUSG,2026-01-19,-6649612,2026-01-26,590713115,Ethereum event net,,,True
+OUSG,2026-01-26,-10660429,2026-02-02,580052686,Ethereum event net,,,True
+OUSG,2026-02-02,20796752,2026-02-09,600849438,Ethereum event net,,,True
+OUSG,2026-02-09,9900000,2026-02-16,610749438,Ethereum event net,,,True
+OUSG,2026-02-16,-3045885,2026-02-23,607703553,Ethereum event net,,,True
+OUSG,2026-02-23,44427489,2026-03-02,652131042,Ethereum event net,,,True
+OUSG,2026-03-02,-3056453,2026-03-09,649074589,Ethereum event net,,,True
+OUSG,2026-03-09,-4239568,2026-03-16,644835021,Ethereum event net,,,True
+OUSG,2026-03-16,-5448060,2026-03-23,639386961,Ethereum event net,,,True
+OUSG,2026-03-23,-46278944,2026-03-30,593108017,Ethereum event net,,,True
+OUSG,2026-03-30,55150025,2026-04-06,648258042,Ethereum event net,,,True
+OUSG,2026-04-06,6567677,2026-04-13,654825719,Ethereum event net,,,True
+OUSG,2026-04-13,429375,2026-04-20,655255094,Ethereum event net,,,True
+OUSG,2026-04-20,-3773120,2026-04-27,651481974,Ethereum event net,,,True
+OUSG,2026-04-27,11197904,2026-05-04,662679878,Ethereum event net,,,True
+OUSG,2026-05-04,-2268657,2026-05-11,660411221,Ethereum event net,,,True
+OUSG,2026-05-11,-14290941,2026-05-18,646120280,Ethereum event net,,,True
+OUSG,2026-05-18,-1568174,2026-05-25,644552106,Ethereum event net,,,True
+OUSG,2026-05-25,-13690824,2026-06-01,630861282,Ethereum event net,,,True
+OUSG,2026-06-01,-10237529,2026-06-08,620623753,Ethereum event net,,,True
+OUSG,2026-06-08,-5741326,2026-06-15,614882427,Ethereum event net,,,True
+OUSG,2026-06-15,-5184562,2026-06-22,609697865,Ethereum event net,,,True
+OUSG,2026-06-22,3750269,2026-06-29,613448134,Ethereum event net,,,True
+OUSG,2026-06-29,3095471,2026-07-06,616543605,Ethereum event net,,,True
+OUSG,2026-07-06,5505000,2026-07-13,622048605,Ethereum event net,,,True
+OUSG,2026-07-13,34287,2026-07-20,622082892,Ethereum event net,,,True
+OUSG,2026-07-20,3269427,2026-07-27,625352319,Ethereum event net,,,True
+OUSG,2026-07-27,-7110955,2026-08-03,618241364,Ethereum event net,,,True
+OUSG,2026-08-03,49882,2026-08-10,618291246,Ethereum event net,,,True
+OUSG,2026-08-10,-751523,2026-08-17,617539723,Ethereum event net,,,True
+OUSG,2026-08-17,-8060000,2026-08-24,609479723,Ethereum event net,,,True
+OUSG,2026-08-24,90,2026-08-31,609479813,Ethereum event net,,,True
+OUSG,2026-08-31,-4434046,2026-09-07,605045767,Ethereum event net,,,True
+OUSG,2026-09-07,6494158,2026-09-14,611539925,Ethereum event net,,,True
+OUSG,2026-09-14,-11952029,2026-09-21,599587896,Ethereum event net,,,True
+OUSG,2026-09-21,-5646022,2026-09-28,593941874,Ethereum event net,,,True
+OUSG,2026-09-28,3681067,2026-10-05,597622941,Ethereum event net,,,True
+OUSG,2026-10-05,455003,2026-10-12,598077944,Ethereum event net,,,True
+OUSG,2026-10-12,457730,2026-10-19,598535674,Ethereum event net,,,True
+USDY,2025-12-15,5,2025-12-22,5,Ethereum event net,,,True
+USDY,2025-12-22,0,2025-12-29,5,Ethereum event net,,,False
+USDY,2025-12-29,0,2026-01-05,5,Ethereum event net,,,False
+USDY,2026-01-05,0,2026-01-12,5,Ethereum event net,,,False
+USDY,2026-01-12,0,2026-01-19,5,Ethereum event net,,,False
+USDY,2026-01-19,0,2026-01-26,5,Ethereum event net,,,False
+USDY,2026-01-26,1,2026-02-02,6,Ethereum event net,,,True
+USDY,2026-02-02,2,2026-02-09,8,Ethereum event net,,,True
+USDY,2026-02-09,1,2026-02-16,9,Ethereum event net,,,True
+USDY,2026-02-16,1,2026-02-23,10,Ethereum event net,,,True
+USDY,2026-02-23,6,2026-03-02,16,Ethereum event net,,,True
+USDY,2026-03-02,0,2026-03-09,16,Ethereum event net,,,False
+USDY,2026-03-09,1227071,2026-03-16,1227087,Ethereum event net,,,True
+USDY,2026-03-16,-1227892,2026-03-23,-805,Ethereum event net,,,True
+USDY,2026-03-23,0,2026-03-30,-805,Ethereum event net,,,False
+USDY,2026-03-30,0,2026-04-06,-805,Ethereum event net,,,False
+USDY,2026-04-06,0,2026-04-13,-805,Ethereum event net,,,True
+USDY,2026-04-13,35613451,2026-04-20,35612646,Ethereum event net,,,True
+USDY,2026-04-20,529950,2026-04-27,36142596,Ethereum event net,,,True
+USDY,2026-04-27,984904,2026-05-04,37127500,Ethereum event net,,,True
+USDY,2026-05-04,2841458,2026-05-11,39968958,Ethereum event net,,,True
+USDY,2026-05-11,-3276769,2026-05-18,36692189,Ethereum event net,,,True
+USDY,2026-05-18,-433641,2026-05-25,36258548,Ethereum event net,,,True
+USDY,2026-05-25,-664986,2026-06-01,35593562,Ethereum event net,,,True
+USDY,2026-06-01,-1402660,2026-06-08,34190902,Ethereum event net,,,True
+USDY,2026-06-08,6431130,2026-06-15,40622032,Ethereum event net,,,True
+USDY,2026-06-15,6735394,2026-06-22,47357426,Ethereum event net,,,True
+USDY,2026-06-22,2290478,2026-06-29,49647904,Ethereum event net,,,True
+USDY,2026-06-29,-6986516,2026-07-06,42661388,Ethereum event net,,,True
+USDY,2026-07-06,352981,2026-07-13,43014369,Ethereum event net,,,True
+USDY,2026-07-13,-568061,2026-07-20,42446308,Ethereum event net,,,True
+USDY,2026-07-20,249869,2026-07-27,42696177,Ethereum event net,,,True
+USDY,2026-07-27,-1611950,2026-08-03,41084227,Ethereum event net,,,True
+USDY,2026-08-03,-8912459,2026-08-10,32171768,Ethereum event net,,,True
+USDY,2026-08-10,1549097,2026-08-17,33720865,Ethereum event net,,,True
+USDY,2026-08-17,8183387,2026-08-24,41904252,Ethereum event net,,,True
+USDY,2026-08-24,2515296,2026-08-31,44419548,Ethereum event net,,,True
+USDY,2026-08-31,14007065,2026-09-07,58426613,Ethereum event net,,,True
+USDY,2026-09-07,25013713,2026-09-14,83440326,Ethereum event net,,,True
+USDY,2026-09-14,14637650,2026-09-21,98077976,Ethereum event net,,,True
+USDY,2026-09-21,16912941,2026-09-28,114990917,Ethereum event net,,,True
+USDY,2026-09-28,18926737,2026-10-05,133917654,Ethereum event net,,,True
+USDY,2026-10-05,14553738,2026-10-12,148471392,Ethereum event net,,,True
+USDY,2026-10-12,32818522,2026-10-19,181289914,Ethereum event net,,,True

@@ -83,6 +83,7 @@ export function fromBaseUnits(raw: string | bigint, decimals: number): number {
  */
 export function stellarSupply(rec: Record<string, unknown>): number {
   const balances = (rec.balances ?? {}) as Record<string, unknown>;
+  if (!Object.keys(balances).length && rec.contracts_amount === undefined && rec.liquidity_pools_amount === undefined && rec.claimable_balances_amount === undefined) throw new Error('missing Stellar balances');
   const parts = [
     ...Object.values(balances),
     rec.contracts_amount,
@@ -188,9 +189,9 @@ async function readSupply(r: Reader): Promise<number> {
 const key = (token: Token, chain: Chain) => `${token}:${chain}`;
 
 /** Recompute pctOfTotal (0-100) across the rows. */
-function withPct(rows: ChainTVL[]): ChainTVL[] {
+function withPct(rows: ChainTVL[], complete: boolean): ChainTVL[] {
   const total = rows.reduce((s, r) => s + r.tvlUsd, 0);
-  return rows.map((r) => ({ ...r, pctOfTotal: total > 0 ? (r.tvlUsd / total) * 100 : 0 }));
+  return rows.map((r) => ({ ...r, pctOfTotal: complete && total > 0 ? (r.tvlUsd / total) * 100 : null }));
 }
 
 /**
@@ -208,7 +209,7 @@ export function buildRows(
   const goodByKey = new Map(asCached(lastGood).map((m) => [key(m.token, m.chain), m]));
   const rows = sources.flatMap((s, i): ChainTVL[] => {
     const got = supplies[i];
-    if (prices && got?.status === 'fulfilled') {
+    if (prices && prices[s.token] > 0 && Number.isFinite(prices[s.token]) && got?.status === 'fulfilled' && Number.isFinite(got.value) && got.value >= 0) {
       return [
         {
           chain: s.chain,
@@ -219,6 +220,7 @@ export function buildRows(
           dataSource: 'live',
           asOf,
           source: s.source,
+          priceAsOf: prices.asOf,
         },
       ];
     }
@@ -226,7 +228,7 @@ export function buildRows(
     const good = goodByKey.get(key(s.token, s.chain));
     return good ? [good] : [];
   });
-  return withPct(rows);
+  return withPct(rows, rows.length === sources.length);
 }
 
 /** Heatmap cells from the same rows (issuer = token). */
@@ -253,7 +255,17 @@ export async function getChainTVL(): Promise<ChainTVL[]> {
   if (!prices) console.warn('[chainSupply] price read failed, using last good value for every row:', String((priceResult as PromiseRejectedResult).reason));
   const data = buildRows(SUPPLY_SOURCES, supplies as PromiseSettledResult<number>[], prices, LAST_GOOD.chainTvl, new Date().toISOString());
   // Cache only a fully live read: a read with any fallback retries on the next render
-  // (the next ISR revalidation of /) instead of pinning cached rows for an hour.
-  if (data.every((r) => r.dataSource === 'live')) cached = { data, timestamp: Date.now() };
+  // instead of pinning cached rows for an hour.
+  if (coverage(data).complete && data.every((r) => r.dataSource === 'live')) cached = { data, timestamp: Date.now() };
   return data;
+}
+
+export function coverage(rows: ChainTVL[]) {
+  const expected = SUPPLY_SOURCES.map(s => key(s.token, s.chain));
+  const observed = new Set(rows.map(r => key(r.token, r.chain)));
+  const missing = expected.filter(k => !observed.has(k));
+  const complete = missing.length === 0 && expected.length === rows.length;
+  const subtotal = rows.length ? rows.reduce((sum, r) => sum + r.tvlUsd, 0) : null;
+  return { complete, missing, expected: expected.length, observed: observed.size,
+    subtotal, total: complete ? subtotal : null };
 }

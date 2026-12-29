@@ -64,7 +64,7 @@ export function figGrossTable(): string {
 <div class="table-wrap"><table class="data">
 <thead><tr><th>Asset</th><th class="num">Minted</th><th class="num">Redeemed</th><th class="num">Net (mint − redeem)</th><th>Share of gross</th></tr></thead>
 <tbody>${rows}</tbody></table></div>
-<figcaption>Compare the bars: gross volume (mints plus redemptions) as a share of the total. Ethereum event logs only, from ${esc(L.SNAPSHOT.flowsStartWeek)} to the week of ${esc(L.LAST_WEEK)}. USDC net is negative here because USDC also lives on other chains (chapter 5). Source: <code>src/data/issuance.json</code>, snapshot ${esc(L.SNAPSHOT.flowsAsOf.slice(0, 10))}.</figcaption>
+<figcaption>Compare the bars: gross volume (mints plus redemptions) as a share of the total. Ethereum event logs only, from ${esc(L.SNAPSHOT.flowsStartWeek)} to the week of ${esc(L.LAST_WEEK)}. With Circle CCTP excluded, USDC burns exceed mints. Including those events reverses the sign (chapter 5). Source: <code>src/data/issuance.json</code>, snapshot ${esc(L.SNAPSHOT.flowsAsOf.slice(0, 10))}.</figcaption>
 </figure>`;
 }
 

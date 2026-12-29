@@ -180,7 +180,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <p class="kicker">A student trynna learn · Ondo Nexus flows tracker</p>
 <h1>Stablecoin flows, <em>explained</em></h1>
 <p class="lede">What you need to know to defend the tracker: how stablecoins are made and destroyed, who issues them, how to read the chain, how to measure flows without fooling yourself, and what a finance professor will ask.</p>
-<p class="who">Written for Rahil before emailing professors Rajan, Adriaens and Wu. Numbers come from the dashboard's own snapshots (data read Oct 24, 2026); they are rebuilt from the repository by <code>docs/textbook/build.ts</code>. Study notes, not investment advice.</p>
+<p class="who">Written for Rahil before emailing professors Rajan, Adriaens and Wu. Numbers come from the dashboard's own snapshots (data read Oct 25, 2026); they are rebuilt from the repository by <code>docs/textbook/build.ts</code>. Study notes, not investment advice.</p>
 </header>
 <section class="howto" aria-label="How to use this book">
 <div><h3>Read in order, once</h3><p>Chapters 1 to 3 are the money. 4 and 5 are the measurement. 6 and 7 are the economics. 8 is your result. 9 is the conversation.</p></div>
@@ -450,10 +450,10 @@ table.data .num{text-align:right;white-space:nowrap}
 <h4>4. Free RPC limits</h4>
 <p>One free endpoint blocked the project's IP after about ten calls. Another timed out on USDC's huge history. The script uses a public gateway that tolerates windowed calls. Public infrastructure has rate limits, so design for retries.</p>
 
-<h3>How we know it is right</h3>
+<h3>What the checks establish</h3>
 <ul>
-<li><strong>Spot checks.</strong> Three transactions (a USDC mint of $50,000, a USDT issue of $1 billion, a BUIDL burn of $350,000) were decoded by hand and matched Blockscout's own decoding.</li>
-<li><strong>Reconciliation.</strong> Ethereum mints minus burns land within 16% of DefiLlama's Ethereum supply change for USDC and 5% for PYUSD. The gap is explained by timing and by supply moves that are not mints.</li>
+<li><strong>Spot check.</strong> Tenderly and ethereum.reth.rs returned the same 913 USDC mints and 501 burns for blocks 26,221,396 through 26,222,895. This check covers one range.</li>
+<li><strong>Reconciliation.</strong> At the original block cutoffs, rounded USDC and PYUSD net events including bridges differ from contract changes by less than $5 each. At exact Monday boundaries, contract changes less reported circulating changes are −$514.84M and +$21.29M. The vendor’s historical exclusions are unknown.</li>
 <li><strong>Assertions.</strong> <code>src/lib/issuance.check.ts</code> fails if the totals or the claims in the summary drift.</li>
 </ul>
 
@@ -473,7 +473,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <section class="chapter" id="c5"><div class="ch-head"><div class="ch-num" aria-hidden="true">5</div><h2>Measuring flows without fooling yourself</h2></div>
 <div class="keep"><h4>Leave with</h4><ul>
 <li>Gross flow is plumbing traffic. Net issuance is growth. The "$1 trillion" is gross.</li>
-<li>Logs can double count (cross-chain moves) and miss (other chains). The study fixes both on purpose.</li>
+<li>Logs can double count (cross-chain moves) and miss (other chains). The study separates bridge events and compares reported balances across chains.</li>
 <li>A "standard deviation" puts a small fund and a huge stablecoin on one axis. Two episodes still prove nothing.</li>
 </ul></div>
 
@@ -486,7 +486,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <figcaption>Toy numbers on one scale. Gross activity measures how busy the plumbing is. Net issuance measures whether the stock of tokens grew. The "$1 trillion" headline is gross; the rate study uses net.</figcaption>
 </figure>
 <div class="body">
-<p>A market maker mints $100 on Monday and burns $100 on Wednesday. Gross activity is $200. Net new money is zero. Large stablecoins have a lot of this round-tripping, which is why <strong>85% of the $1.02 trillion gross total is USDC</strong> even though USDC's net on Ethereum is −$23.7B.</p>
+<p>A market maker mints $100 on Monday and burns $100 on Wednesday. Gross activity is $200. Net new money is zero. In the observed data, trader identities are unknown. <strong>85% of the $1.02 trillion gross total is USDC</strong> even though USDC's net on Ethereum is −$23.7B.</p>
 <p>When you say the headline number, say what it is: "gross mints and redemptions on Ethereum." It is a true statement about how much passed through the issuers' windows. It is not a statement about how much money entered crypto.</p>
 
 <h3>Double counting: the cross-chain trap</h3>
@@ -505,11 +505,11 @@ table.data .num{text-align:right;white-space:nowrap}
 <figcaption>In the real data this is $192B of USDC Ethereum volume. The tracker counts it separately and removes it from issuance (ADR-009).</figcaption>
 </figure>
 <div class="body">
-<p>Moving USDC from Ethereum to another chain burns it on Ethereum and mints it on the other. An Ethereum-only count would call that a redemption. The tracker finds mints and burns by Circle's cross-chain minter contracts and sets them aside ($192B in total). They are real events but they are not issuance.</p>
+<p>Moving USDC from Ethereum to another chain burns it on Ethereum and mints it on the other. An Ethereum-only count would call that a redemption. The tracker finds mints and burns by Circle's cross-chain minter contracts and sets them aside ($192B in total). They change chain-level supply without creating new global supply.</p>
 
 <h3>Under-counting: the missing chains</h3>
-<p>A log-based net for USDT on Ethereum would show almost only mints, because Tether redeems rarely on Ethereum, and it would miss Tron entirely. So for USDC, USDT and PYUSD the rate study uses the <strong>change in circulating supply on all chains</strong> from DefiLlama. For BUIDL, OUSG and USDY, which are issued on Ethereum, it uses Ethereum mints minus redemptions.</p>
-<p>That is two data sources inside one comparison. Say so when asked. The reconciliation check (16% for USDC, 5% for PYUSD) is the evidence that they agree where they overlap.</p>
+<p>Ethereum logs omit Tron activity. So for USDC, USDT and PYUSD the rate study uses the <strong>change in circulating supply across reporting chains</strong> from DefiLlama. For BUIDL, OUSG and USDY, which are issued on Ethereum, it uses Ethereum mints minus redemptions.</p>
+<p>Compare like with like. For USDT, subtracting $694.73M in balance destruction from $56.70B of Issue less Redeem matches the $56.01B increase in contract supply. DefiLlama’s Ethereum circulating estimate grew by $45.26B. The $10.74B difference remains unexplained. See <code>public/research/source/usdt-bridge.csv</code>.</p>
 
 <h3>Standard deviations: putting assets on one axis</h3>
 <p>USDC changes by billions a week. OUSG changes by millions. A chart in dollars would show only USDC. Instead, for each asset we take its own average weekly net issuance over the whole sample, and its own <strong>standard deviation</strong> (a typical size of deviation from that average). Then:</p>
@@ -550,7 +550,7 @@ table.data .num{text-align:right;white-space:nowrap}
 
 <div class="check"><h3>Check yourself</h3>
 <details><summary>State the headline number in one honest sentence.</summary><p>"$1.02 trillion of gross mints and redemptions on Ethereum across five issuers, 85% of it USDC, with a separate net-issuance study around two Fed easing episodes."</p></details>
-<details><summary>Why does USDC show a negative net on Ethereum when its supply grew overall?</summary><p>Much of the growth was minted on other chains, and some Ethereum supply moved there. Ethereum logs alone see a part of the story. The supply data cover all chains.</p></details>
+<details><summary>Why does the USDC result change sign?</summary><p>The Ethereum events give +$6.74B including Circle’s bridge and −$23.68B excluding it. The $30.42B difference is bridge mints less bridge burns. Aggregate records cannot identify which holders moved tokens.</p></details>
 <details><summary>Compute a z-score: an asset averages +$10M a week with a standard deviation of $20M. In a window it averages +$30M.</summary><p>z = (30 − 10) ÷ 20 = +1.0, one typical deviation above its normal week.</p></details>
 <details><summary>Give three reasons two easing episodes cannot prove that rate cuts move flows.</summary><p>Only two observations; other events in the same windows; markets price cuts early so the baseline is contaminated; weekly data are autocorrelated. Any three.</p></details>
 <details><summary>Why is CCTP excluded from issuance but kept in the data?</summary><p>It is real on-chain activity, but it moves existing money between chains. Keeping it separately lets a reader see the amount removed.</p></details>
@@ -659,7 +659,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <p>What you can say: the flows fit a flight from the stablecoin with the problem to the one without it. What you cannot say: how much of the move was panic and how much was ordinary rebalancing, or why Tether's supply grew.</p>
 
 <h3>Case: the GENIUS Act</h3>
-<p>The GENIUS Act was signed on 18 July 2025. The study measures USDC, USDT and PYUSD net issuance for four weeks before and four weeks from the event week. The law passed Congress in the days and weeks before, so any response may sit before the signing date. Treat the window as a descriptive check, not a measurement of the law's effect.</p>
+<p>The GENIUS Act was signed on 18 July 2025. The study measures USDC, USDT and PYUSD net issuance for four weeks before and four weeks from the event week. For USDC, the four preceding weeks averaged $524M of supply growth per week. Starting the comparison on July 14 gives $389M. Starting on July 21 gives $961M. Friday’s signing falls near the end of the first week, so including that week changes the direction of the comparison. These data cannot identify a legal effect.</p>
 
 <h3>Case: an operational error</h3>
 <p>The PYUSD 300 trillion mint on 15 October 2025 is a data point about <em>operational risk</em> at an issuer, not demand. It is useful to mention, because it shows why the tracker excludes it by transaction hash instead of by a statistical filter.</p>
@@ -713,7 +713,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <td class="bar-cell"><span class="bar" style="width:0.6%"></span><span class="bar-label">0.21%</span></td></tr><tr><th scope="row">USDY<small>Ondo</small></th>
 <td class="num">$250M</td><td class="num">$68.8M</td><td class="num">$181M</td>
 <td class="bar-cell"><span class="bar" style="width:0.6%"></span><span class="bar-label">0.03%</span></td></tr></tbody></table></div>
-<figcaption>Compare the bars: gross volume (mints plus redemptions) as a share of the total. Ethereum event logs only, from 2022-12-26 to the week of 2026-10-12. USDC net is negative here because USDC also lives on other chains (chapter 5). Source: <code>src/data/issuance.json</code>, snapshot 2026-10-24.</figcaption>
+<figcaption>Compare the bars: gross volume (mints plus redemptions) as a share of the total. Ethereum event logs only, from 2022-12-26 to the week of 2026-10-12. With Circle CCTP excluded, USDC burns exceed mints. Including those events reverses the sign (chapter 5). Source: <code>src/data/issuance.json</code>, snapshot 2026-10-25.</figcaption>
 </figure>
 <div class="body">
 <h3>Result 2: the rate episodes</h3>
@@ -726,7 +726,7 @@ table.data .num{text-align:right;white-space:nowrap}
 </figure>
 <div class="body">
 <p>In the first episode (Sep 2024 to Dec 2024), USDC moved to +0.51 σ and USDT to +0.49 σ. PYUSD moved to −0.22 σ, BUIDL to −0.20 σ and OUSG to −0.35 σ. In the second (Sep 2025 to Dec 2025), USDC was −0.04, USDT +0.39, PYUSD +0.88, BUIDL −0.31 and OUSG +0.04.</p>
-<p>The first episode fits the "stablecoins up, funds down" story from chapter 6 for the larger assets. The second does not: PYUSD is the strongest and USDC is flat. BUIDL had its lowest window of its history in 2025. So the honest summary is <strong>mixed</strong>.</p>
+<p>The first episode fits the "stablecoins up, funds down" story from chapter 6 for the larger assets. The second does not: PYUSD is the strongest and USDC is flat. BUIDL had its lowest same-length window in the 2025 comparison. Starting both windows a week later reverses the ranking between years. So the honest summary is <strong>mixed</strong>.</p>
 
 <h3>Result 3: where the supply sits</h3>
 </div>
@@ -736,14 +736,14 @@ table.data .num{text-align:right;white-space:nowrap}
 <figcaption>Compare the yellow segment (Ethereum) across the three bars. Each bar is 100% of that coin's circulating supply in the week of 2026-10-19. USDT: Tron 51%, Ethereum 40%, BSC 5%, Solana 1%, Other 3%. USDC: Ethereum 62%, Hyperliquid L1 10%, Solana 9%, Base 6%, Arbitrum 3%, Other 10%. PYUSD: Ethereum 63%, Solana 24%, Arbitrum 10%, Flow 2%. Shares are of supply, not of flows. Source: DefiLlama, <code>src/data/supply-by-chain.json</code>.</figcaption>
 </figure>
 <div class="body">
-<p>Ethereum has most of USDC and PYUSD but a minority of USDT. That is why the log-based gross flows describe USDC and PYUSD better than USDT, and why net issuance for those three uses all-chain supply.</p>
+<p>Ethereum has most of USDC and PYUSD but a minority of USDT. A balance share cannot tell us what fraction of mints a chain captures. The rate comparison uses reported circulating changes across chains for these three tokens.</p>
 
 <h3>Result 4: the shock</h3>
 <p>Around SVB (chapter 7) USDC supply fell for weeks while USDT supply rose.</p>
 
 <h3>What you can claim, and what you cannot</h3>
 <div class="callout"><h4>Safe to say</h4><ul>
-<li>$1.02 trillion was minted and redeemed on Ethereum across five issuers, mostly USDC churn.</li>
+<li>$1.02 trillion was minted and redeemed on Ethereum across five issuers, mostly USDC activity.</li>
 <li>In the 2024 easing episode, the larger payment stablecoins issued more than usual and the Treasury-fund tokens less.</li>
 <li>That pattern is not repeated cleanly in 2025.</li>
 <li>Data are dated snapshots. Method and checks are documented.</li>
@@ -777,7 +777,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <p>The first draft line was "I tracked $X billion in stablecoin mints and redemptions across 5 issuers." The number is true. The phrase needs a limit to stay true. Three versions, most careful last:</p>
 <ul>
 <li>"I tracked $1.02 trillion of gross mints and redemptions on Ethereum across five issuers."</li>
-<li>"…across five issuers, 85% of it USDC market-maker churn, and studied net issuance around two Fed easing episodes."</li>
+<li>"…across five issuers, 85% of it USDC volume, and studied net issuance around two Fed easing episodes."</li>
 <li>"…and compared payment stablecoins with tokenized Treasury funds around the 2024 and 2025 rate cuts."</li>
 </ul>
 <p>Use the second as the default. It shows you know what the big number is.</p>
@@ -795,14 +795,14 @@ table.data .num{text-align:right;white-space:nowrap}
 <h3>Questions to expect</h3>
 </div>
 <div class="check qa">
-<details><summary>"How do you know the mints are real issuance and not just transfers?"</summary><p>Mints are defined by the token contract's own mint event (or a transfer from the zero address for PYUSD), so they are creations of supply. Cross-chain USDC moves by Circle's own minter are detected and set aside, and Ethereum mints minus burns reconcile to DefiLlama's Ethereum supply change within 16% for USDC and 5% for PYUSD.</p></details>
+<details><summary>How are bridges treated?</summary><p>Count USDC bridge events when comparing with the Ethereum contract. Exclude Circle’s identified minters and burners to study the remaining activity. Neither measure reveals why someone minted.</p></details>
 <details><summary>"Why Ethereum only?"</summary><p>Ethereum is where BUIDL, OUSG and USDY issue, and where decoded events are easiest to verify. Tron and others matter for USDT, so for net issuance of the three stablecoins I use all-chain circulating supply. Extending logs to Tron and Solana is the obvious next step.</p></details>
 <details><summary>"What identifies the effect of rates?"</summary><p>Nothing yet. It is two easing episodes, with overlapping events and anticipation. It is a description that suggests where to look. A weekly regression on the change in T-bill yields, with controls, would use all the data.</p></details>
-<details><summary>"Is the $1 trillion meaningful?"</summary><p>It is gross volume through issuers' windows on Ethereum. Most is USDC round trips by market makers. Net issuance is the better measure of growth, so the rate study uses net.</p></details>
+<details><summary>"Is the $1 trillion meaningful?"</summary><p>It is gross volume through issuers' windows on Ethereum. USDC accounts for most activity. The logs do not identify the parties. Net issuance is the better measure of growth, so the rate study uses net.</p></details>
 <details><summary>"Why standard deviations?"</summary><p>To put six very different sizes on one axis. It rescales each asset by its own volatility. It is not a hypothesis test.</p></details>
 <details><summary>"What do you assume about reserves and redemption risk?"</summary><p>The tracker measures quantities only and says nothing about reserve quality. The SVB episode shows reserve doubts can drive redemptions, but the logs don't reveal motives.</p></details>
 <details><summary>"How do you treat BUIDL's dividends?"</summary><p>BUIDL pays yield as newly issued tokens. They sit in the mint events at about 1% of mint volume. I flag it, and do not use BUIDL mint counts.</p></details>
-<details><summary>"Why should I trust the data?"</summary><p>Three transactions were decoded by hand and matched an independent explorer, totals reconcile with a second source, and an assertion script fails if the numbers or the prose drift. The scripts and snapshots are in the repository.</p></details>
+<details><summary>What can I verify?</summary><p>Run the audit in the evidence archive. Compare the weekly amounts with the independent TypeScript series, inspect the two-provider log sample and review the unresolved differences from circulating estimates. Matching net changes can hide offsetting omissions.</p></details>
 <details><summary>"What would you do next?"</summary><p>Add Tron and Solana logs for USDT and USDC, use the T-bill yield level in a weekly regression, and control for crypto prices to separate risk appetite from the opportunity-cost channel.</p></details>
 </div>
 <div class="body">
@@ -910,7 +910,7 @@ table.data .num{text-align:right;white-space:nowrap}
 <tr><th>7</th><td>Chapter 9</td><td>Read each professor's recent work. Rewrite the draft email. Rehearse the nine answers aloud.</td><td>Send nothing until you have checked every number against the page.</td></tr>
 </tbody></table></div>
 </section>
-<footer class="footer">Built from <code>src/data</code> snapshots on Oct 24, 2026 with <code>npx tsx docs/textbook/build.ts</code>. Fonts: Anton and IBM Plex Sans, SIL OFL (licenses in <code>fonts/</code>). Print to PDF from the browser; the print stylesheet switches to a light page.</footer>
+<footer class="footer">Built from <code>src/data</code> snapshots on Oct 25, 2026 with <code>npx tsx docs/textbook/build.ts</code>. Fonts: Anton and IBM Plex Sans, SIL OFL (licenses in <code>fonts/</code>). Print to PDF from the browser; the print stylesheet switches to a light page.</footer>
 </main>
 </body>
 </html>

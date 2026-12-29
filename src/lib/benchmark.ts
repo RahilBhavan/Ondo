@@ -13,6 +13,7 @@
  * Chain count and redemption text always come from the static row, cited to issuer docs.
  */
 
+import { coverage } from './chainSupply';
 import { combinedSource, cachedAsOf } from './dataSource';
 import { asCached, LAST_GOOD } from './lastGood';
 import type { ChainTVL, CompetitorMetric, DataSource, Protocol } from './types';
@@ -77,7 +78,9 @@ async function getRow(fallback: CompetitorMetric): Promise<CompetitorMetric> {
   if (!live) return fallback; // no free live source: the last good row stands
   try {
     const res = await fetchJson(`https://stablecoins.llama.fi/stablecoincharts/all?stablecoin=${live.id}`);
-    return mapBenchmarkRow(fallback, latestStablecoinUsd(res.body), new Date(res.date ?? Date.now()).toISOString(), live.page);
+    const asOf = observationDate(res.body);
+    return { ...mapBenchmarkRow(fallback, latestStablecoinUsd(res.body), asOf, live.page),
+      fetchedAt: new Date(res.date ?? Date.now()).toISOString() };
   } catch (err) {
     console.warn(
       `[benchmark] using last good row for ${fallback.protocol}: ${err instanceof Error ? err.message : String(err)}`
@@ -94,14 +97,21 @@ export async function getBenchmark(): Promise<BenchmarkResult> {
 /**
  * Ondo row TVL = the on-chain total from getChainTVL, so the benchmark matches the Total TVL KPI.
  * The row is live when every chain row is live; otherwise it carries the combined label and the
- * oldest cached date. With no chain rows the DefiLlama (or last good) row stays.
+ * oldest cached date. Incomplete coverage suppresses this comparison.
  */
 export function withOnchainOndo(rows: CompetitorMetric[], chainRows: ChainTVL[]): CompetitorMetric[] {
-  if (chainRows.length === 0) return rows;
+  if (!coverage(chainRows).complete) return rows.filter(r => r.protocol !== 'nexus');
   const tvlUsd = chainRows.reduce((sum, r) => sum + r.tvlUsd, 0);
   const dataSource = combinedSource(chainRows);
   const asOf = cachedAsOf(chainRows) ?? chainRows.reduce((max, r) => (r.asOf > max ? r.asOf : max), '');
   return rows.map((r) =>
     r.protocol === 'nexus' ? { ...r, tvlUsd, dataSource, asOf, source: 'https://docs.ondo.finance/addresses' } : r
   );
+}
+
+export function observationDate(body: unknown): string {
+  const sec = Number(Array.isArray(body) ? body.at(-1)?.date : undefined);
+  if (!Number.isFinite(sec) || sec <= 0 || sec * 1000 > Date.now() + 86400000)
+    throw new Error('Invalid benchmark observation date');
+  return new Date(sec * 1000).toISOString();
 }

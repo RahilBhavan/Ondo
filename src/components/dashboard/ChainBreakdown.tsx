@@ -51,14 +51,14 @@ export function ChainBreakdown({ data }: ChainBreakdownProps) {
         <h3 className="text-base font-semibold tracking-[-0.32px] text-[color:var(--ink)]">
           Chain breakdown
         </h3>
-        <DataSourceBadge source={combinedSource(data)} asOf={cachedAsOf(data)} />
+        <DataSourceBadge source={combinedSource(data)} asOf={cachedAsOf(data) ?? data.map(r=>r.asOf).sort()[0]} />
       </div>
 
       {/* Stacked bar */}
       <div className="flex h-3 rounded-full overflow-hidden mb-4">
         {sorted.map((chain) => {
           const pct = totalTvl > 0 ? (chain.tvlUsd / totalTvl) * 100 : 0;
-          if (pct < 0.5) return null;
+          if (pct <= 0) return null;
           return (
             <div
               key={chain.chain}
@@ -88,10 +88,10 @@ export function ChainBreakdown({ data }: ChainBreakdownProps) {
               </div>
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[13px] tabular-nums text-[color:var(--mute)]">
-                  {chain.tvlUsd === 0 ? '–' : formatPercent(pct)}
+                  {totalTvl === 0 ? 'Unavailable' : pct > 0 && pct < .0005 ? '<0.1%' : formatPercent(pct)}
                 </span>
                 <span className="font-mono text-[13px] tabular-nums text-[color:var(--ink)] w-16 text-right">
-                  {chain.tvlUsd === 0 ? '–' : `${chain.cached ? '~' : ''}${formatUsdCompact(chain.tvlUsd)}`}
+                  {`${chain.cached ? '~' : ''}${formatUsdCompact(chain.tvlUsd)}`}
                 </span>
               </div>
             </div>

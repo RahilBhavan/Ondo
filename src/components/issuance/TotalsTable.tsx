@@ -12,19 +12,19 @@ export function TotalsTable({ rows, compact }: { rows: Totals[]; compact?: boole
     <table className={`w-full border-collapse ${compact ? 'text-[10px]' : 'text-sm'}`}>
       <thead>
         <tr className={`border-b border-[color:var(--ink)] text-left text-[color:var(--mute)] ${compact ? 'text-[9px]' : 'text-xs'}`}>
-          <th className="py-1.5 pr-3 font-medium">{compact ? '' : 'Issuer'}</th>
-          <th className="py-1.5 pr-3 font-medium">Asset</th>
-          <th className={`py-1.5 pl-3 font-medium ${num}`}>Mints</th>
-          <th className={`py-1.5 pl-3 font-medium ${num}`}>Redemptions</th>
-          <th className={`py-1.5 pl-3 font-medium ${num}`}>Net</th>
-          {!compact && <th className="py-1.5 pl-4 text-right text-xs font-medium">From</th>}
+          <th scope="col" className="py-1.5 pr-3 font-medium">Issuer</th>
+          <th scope="col" className="py-1.5 pr-3 font-medium">Asset</th>
+          <th scope="col" className={`py-1.5 pl-3 font-medium ${num}`}>Mints</th>
+          <th scope="col" className={`py-1.5 pl-3 font-medium ${num}`}>Redemptions</th>
+          <th scope="col" className={`py-1.5 pl-3 font-medium ${num}`}>Net</th>
+          {!compact && <th scope="col" className="py-1.5 pl-4 text-right text-xs font-medium">First bucket</th>}
         </tr>
       </thead>
       <tbody>
         {rows.map((t) => (
           <tr key={t.asset.id} className="border-b border-[color:var(--hairline)]">
             <td className={`${cell} pr-3 text-[color:var(--body)]`}>{t.asset.issuer}</td>
-            <td className={`${cell} pr-3 font-medium text-[color:var(--ink)]`}>{t.asset.id}</td>
+            <th scope="row" className={`${cell} pr-3 text-left font-medium text-[color:var(--ink)]`}>{t.asset.id}</th>
             <td className={`${cell} pl-3 ${num}`}>{formatUsdCompact(t.mint)}</td>
             <td className={`${cell} pl-3 ${num}`}>{formatUsdCompact(t.redeem)}</td>
             <td className={`${cell} pl-3 ${num} text-[color:var(--ink)]`}>{formatUsdCompact(t.net)}</td>

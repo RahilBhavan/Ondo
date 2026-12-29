@@ -264,6 +264,7 @@ export interface FlowEventsLoad {
   asOf: string;
   /** Log windows read */
   calls: number;
+  block: number;
 }
 
 /** Every counted contract's logs in [start, end], read in fixed windows of `size` blocks. */
@@ -324,7 +325,7 @@ async function loadFlowEvents(monday: string, confirm: boolean): Promise<FlowEve
       .map((l) => decodeFlowLog(l, c.token))
       .filter((e) => e.week >= monday)
   );
-  return { events, asOf: new Date(Number(head.timestamp) * 1000).toISOString(), calls: Math.ceil((end - start + 1) / WINDOW) };
+  return { events, block: end, asOf: new Date(Number(head.timestamp) * 1000).toISOString(), calls: Math.ceil((end - start + 1) / WINDOW) };
 }
 
 const inflight = new Map<string, Promise<FlowEventsLoad>>();

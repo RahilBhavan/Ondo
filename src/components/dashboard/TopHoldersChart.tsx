@@ -2,7 +2,7 @@
 
 import type { HolderChain, HolderMetric } from '@/lib/types';
 import { DataSourceBadge } from '@/components/ui/DataSourceBadge';
-import { formatUsdCompact, formatNumberCompact, formatDate } from '@/lib/format';
+import { formatUsdCompact, formatNumberCompact } from '@/lib/format';
 
 interface TopHoldersChartProps {
   data: HolderMetric[];
@@ -20,7 +20,7 @@ const accountUrl = (row: HolderMetric) =>
     : `https://etherscan.io/address/${row.address}`;
 
 export function TopHoldersChart({ data }: TopHoldersChartProps) {
-  const asOf = data[0]?.asOf;
+
 
   return (
     <div className="rounded-[8px] border border-[color:var(--hairline)] bg-[var(--canvas)] p-5 shadow-[var(--elevation)]">
@@ -29,11 +29,11 @@ export function TopHoldersChart({ data }: TopHoldersChartProps) {
           Top holders
         </h3>
         <p className="text-sm text-[color:var(--mute)] mt-1">
-          Ethereum (OUSG and USDY) and Stellar (USDY). Names come from a manual address registry, then Blockscout public tags; unlabeled wallets show their address.
+          Ethereum (OUSG and USDY) and Stellar (USDY). Names come from a manual address registry, then Blockscout public tags; unlabeled wallets show their address. An address can represent many investors.
         </p>
       </div>
 
-      <div className="max-h-[520px] overflow-auto space-y-6">
+      <div tabIndex={0} role="region" aria-label="Holder tables and explorer links" className="max-h-[520px] overflow-auto space-y-6">
         {data.length === 0 && (
           <p className="text-sm text-[color:var(--body)]">
             Unavailable: the holder sources did not respond and no last good value is stored.
@@ -41,7 +41,7 @@ export function TopHoldersChart({ data }: TopHoldersChartProps) {
         )}
         {GROUPS.map(({ chain, token, label }) => {
           const rows = data.filter((d) => d.token === token && d.chain === chain).sort((a, b) => b.balance - a.balance);
-          if (!rows.length) return null;
+          if (!rows.length) return data.length ? <p key={label}>{label} · Unavailable</p> : null;
           const total = rows.reduce((sum, d) => sum + d.tvlUsd, 0);
           return (
             <table key={label} className="w-full text-sm">
@@ -76,7 +76,10 @@ export function TopHoldersChart({ data }: TopHoldersChartProps) {
                         {prefix}{formatUsdCompact(row.tvlUsd)}
                       </td>
                       <td className="py-2 text-center">
-                        <DataSourceBadge source={row.dataSource} asOf={row.asOf} />
+                        <a className="underline" href={row.source}><DataSourceBadge source={row.dataSource} asOf={row.asOf} /></a>
+                        <details className="text-xs"><summary className="cursor-pointer">Balance and price date</summary>
+                          {row.balance.toLocaleString('en-US',{maximumFractionDigits:12})} {row.token} · Price read {row.priceAsOf ?? 'unknown'}
+                        </details>
                       </td>
                     </tr>
                   );
@@ -87,11 +90,9 @@ export function TopHoldersChart({ data }: TopHoldersChartProps) {
         })}
       </div>
 
-      {asOf && (
-        <p className="text-xs text-[color:var(--mute)] mt-3">
-          Balances from Blockscout (Ethereum) and stellar.expert (Stellar) as of {formatDate(asOf)}, valued at the Ondo oracle price.
-        </p>
-      )}
+      <p className="text-xs text-[color:var(--mute)] mt-3">
+        Blockscout and stellar.expert supply the balances. Each source shows its own date. Values use the Ondo oracle.
+      </p>
     </div>
   );
 }

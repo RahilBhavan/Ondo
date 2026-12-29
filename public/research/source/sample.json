@@ -1,0 +1,26 @@
+{
+  "first": 26221396,
+  "last": 26222895,
+  "mintThenBurn": {
+    "https://gateway.tenderly.co/public/mainnet": [
+      {
+        "count": 913,
+        "digest": "381f01c767a993cf15891482f28c5f7891c461b0809ba257e698bc0fe23a8aa4"
+      },
+      {
+        "count": 501,
+        "digest": "f1923c36e2273676bf4b6ee0190934f70c63c2a0ec71b8f12948ef9877a8d5f9"
+      }
+    ],
+    "https://ethereum.reth.rs/rpc": [
+      {
+        "count": 913,
+        "digest": "381f01c767a993cf15891482f28c5f7891c461b0809ba257e698bc0fe23a8aa4"
+      },
+      {
+        "count": 501,
+        "digest": "f1923c36e2273676bf4b6ee0190934f70c63c2a0ec71b8f12948ef9877a8d5f9"
+      }
+    ]
+  }
+}

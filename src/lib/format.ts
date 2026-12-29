@@ -7,6 +7,7 @@ const USD_COMPACT = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
   notation: 'compact',
+  minimumFractionDigits: 0,
   maximumFractionDigits: 1,
 });
 
@@ -18,6 +19,7 @@ const USD_FULL = new Intl.NumberFormat('en-US', {
 
 const NUMBER_COMPACT = new Intl.NumberFormat('en-US', {
   notation: 'compact',
+  minimumFractionDigits: 0,
   maximumFractionDigits: 1,
 });
 
@@ -50,6 +52,7 @@ export function formatPercent(value: number): string {
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', {
     month: 'short',
+    timeZone: 'UTC',
     day: 'numeric',
     year: 'numeric',
   });
@@ -58,6 +61,7 @@ export function formatDate(iso: string): string {
 export function formatDateShort(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', {
     month: 'short',
+    timeZone: 'UTC',
     day: 'numeric',
   });
 }

@@ -52,10 +52,10 @@
 <h4>4. Free RPC limits</h4>
 <p>One free endpoint blocked the project's IP after about ten calls. Another timed out on USDC's huge history. The script uses a public gateway that tolerates windowed calls. Public infrastructure has rate limits, so design for retries.</p>
 
-<h3>How we know it is right</h3>
+<h3>What the checks establish</h3>
 <ul>
-<li><strong>Spot checks.</strong> Three transactions (a USDC mint of $50,000, a USDT issue of $1 billion, a BUIDL burn of $350,000) were decoded by hand and matched Blockscout's own decoding.</li>
-<li><strong>Reconciliation.</strong> Ethereum mints minus burns land within 16% of DefiLlama's Ethereum supply change for USDC and 5% for PYUSD. The gap is explained by timing and by supply moves that are not mints.</li>
+<li><strong>Spot check.</strong> Tenderly and ethereum.reth.rs returned the same 913 USDC mints and 501 burns for blocks 26,221,396 through 26,222,895. This check covers one range.</li>
+<li><strong>Reconciliation.</strong> At the original block cutoffs, rounded USDC and PYUSD net events including bridges differ from contract changes by less than $5 each. At exact Monday boundaries, contract changes less reported circulating changes are −$514.84M and +$21.29M. The vendor’s historical exclusions are unknown.</li>
 <li><strong>Assertions.</strong> <code>src/lib/issuance.check.ts</code> fails if the totals or the claims in the summary drift.</li>
 </ul>
 

@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ondo · Ethereum issuance | Rahil Bhavan</title><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"><meta name="description" content="Ethereum USDC net issuance was {{raw}} including Circle bridge activity and {{adjusted}} excluding it. Historical analysis through 18 Oct 2026."></head><body id="top">
+<header><strong class="brand"><span>rb.</span> Rahil Bhavan</strong><small>Ondo research · 28 Dec 2026</small></header>
+<main><div class="hero"><section><div class="tag">Ondo · Stablecoin issuance</div>
+<small>Ethereum · 1 Jan 2023 – 18 Oct 2026</small>
+<h1>USDC net issuance turns negative when you exclude bridges.</h1>
+<p>Ethereum’s weekly records show <b>{{raw}}</b> of net USDC issuance. Excluding Circle’s cross-chain transfers puts the same period at <b>{{adjusted}}</b>.</p>
+<p class="limit"><b>Which measure should you use?</b> Include bridge events to track Ethereum supply. Exclude them to isolate other mint and burn activity. Neither measure identifies buyers or proves demand.</p><nav aria-label="Research materials"><a class="primary" download href="Ondo.pdf">One-page memo ↓</a><a href="#evidence">Check the numbers</a><a href="evidence.zip" download>Evidence and code ↓</a></nav></section>
+<figure><figcaption>USDC net issuance on Ethereum</figcaption><small>Mints less burns · USD billions</small>
+{{bars}}<div class="scale"><span>−25</span><span>0</span><span>+25</span></div>
+<p class="figure-note">Circle’s Cross-Chain Transfer Protocol (CCTP) contributed {{mint}} of mints and {{burn}} of burns. The net difference was {{shift}}.</p></figure></div>
+
+<div class="details"><section><h2>Gross activity tells a different story</h2>
+<p>Across six assets, CCTP accounts for {{bridge}} of {{rawGross}} in gross activity ({{share}}). Removing both directions leaves {{gross}}. USDC accounts for {{usdcShare}} of that adjusted total.</p>
+<p>Adjusted net is {{net}} across all six assets. USDT contributes {{issue}}. Without USDT, the other five total {{without}}.</p></section>
+<section><h2>How well do the records agree?</h2>
+<p>At matching block cutoffs, USDC and PYUSD event net each track contract changes within $5. For USDT, subtracting {{destroyed}} of destroyed balances from Issue less Redeem gives {{contract}} of supply change.</p>
+<p>Contract changes still differ from DefiLlama circulating estimates. Of the three stablecoins checked, USDT has the largest unexplained difference at {{gap}}.</p>
+<p class="source">Historical snapshots · 24–25 Oct 2026<br>Ethereum logs, DefiLlama and FRED · Evidence {{version}}</p>
+<p class="source"><a href="https://raw.githubusercontent.com/RahilBhavan/Ondo/04aaca1be13d9d74ab82370629c5aa567862700c/src/data/issuance.json">Original events · 04aaca1b</a> &nbsp; <a href="https://github.com/RahilBhavan/Ondo/tree/04aaca1be13d9d74ab82370629c5aa567862700c">Original code ↗</a></p></section></div>
+<section class="web" id="evidence"><h2>Six assets, five issuers</h2>
+<div class="scroll" role="region" aria-label="Adjusted USD millions" tabindex="0"><table><caption>Ethereum · USD millions after CCTP exclusions · rounded separately</caption>
+<thead><tr><th scope="col">Asset</th><th scope="col">Mints</th><th scope="col">Burns</th><th scope="col">Net</th></tr></thead><tbody>{{table}}</tbody></table></div>
+<a href="source/coverage.csv" download>Asset totals and dates ↓</a>
+<details open><summary>Trace one USDC week</summary><p>Week beginning October 12, 2026. Start with all mints less all burns. Subtract CCTP mints and add CCTP burns back to get adjusted net.</p>
+<table><caption>Ethereum USDC · nominal dollars</caption><thead><tr><th scope="col">Item</th><th scope="col">USD</th></tr></thead><tbody>{{example}}</tbody></table>
+<p>From January 2, 2023 to October 19, 2026, USDT Issue less Redeem exceeded the change in Ethereum circulating supply ({{circ}}) by {{usdtDiff}}. The contract also records balance destruction. That original difference is {{usdtPct}} of the circulating change. The remaining {{gap}} cannot be assigned to particular exclusions without the vendor’s historical adjustments and exact observation times.</p>
+<a href="source/usdt-bridge.csv" download>USDT reconciliation ↓</a> · <a href="source/usdt.json">Event audit</a></details>
+<details><summary>Changing the July window reverses the conclusion</summary>
+<p>USDC supply growth averaged ${{before}}M a week in the four weeks before July 14, 2025. A four-week comparison including the July 18 event starts four days early and averages ${{during}}M. Starting July 21 gives ${{after}}M. These overlapping windows cannot isolate the effect of the GENIUS Act.</p>
+<p>All-chain totals use reported balances. Missing observations can move both adjacent weekly changes. The export identifies interior chain gaps, which differ from measured zeros.</p>
+<a href="source/timing.csv" download>Event windows ↓</a> · <a href="source/weekly.csv" download>Weekly series and gaps ↓</a> · <a href="source/sensitivity.csv" download>Assuming balances held steady through gaps ↓</a></details>
+<details><summary>Why the earlier supply check differed</summary>
+<p>The old test compared all events through October 25 with Monday supply observations ending October 19. It also included days before the first comparable Monday. The table shows each adjustment to event net minus circulating supply change.</p>
+<div class="scroll" role="region" aria-label="Supply comparison" tabindex="0"><table><caption>USD millions · signed changes · CCTP included</caption><thead><tr><th scope="col">Adjustment</th><th scope="col">USDC</th><th scope="col">PYUSD</th></tr></thead>
+<tbody>{{bridgeTable}}</tbody></table></div>
+<p>Percentages divide the original gap magnitude by the original circulating change. USDC starts January 2, 2023 and PYUSD starts August 14, 2023. Both end just before October 19, 2026 UTC. At the snapshot’s interpolated boundaries, rounded weekly events differ from token supply changes by −$2.35 and −$4.04 respectively. A USDC mint in block 26,222,894 falls before midnight but landed in the next weekly bucket. The historical headline retains the original buckets.</p>
+<p>DefiLlama’s Monday observations lack exact block references in this export. To attribute the residual, obtain its historical chain adjustments and observation times. A close net match alone cannot rule out offsetting missing events.</p>
+<a download href="source/bridge.csv">USDC and PYUSD reconciliation ↓</a> · <a href="source/blocks.json">Block balances</a></details>
+<details><summary>Coverage and sensitivity to rate-cut dates</summary>
+<p>The first bucket labeled December 26, 2022 contains only January 1. The last included week starts October 12. Event logs were captured October 25, 2026. Supply and rates were saved October 24. The last USDT Issue or Redeem event was on August 21, 2026. The scan continues to the October cutoff. Destruction events are accounted for separately. OUSG coverage starts in April 2024 and USDY in December 2025.</p>
+<p>In both easing periods, USDC and USDT grew faster than their average across separate comparison windows. BUIDL and OUSG ran below theirs. Starting one week later preserves those directions but reverses which year had the larger BUIDL decline. Two episodes cannot establish causation.</p>
+<p>Payment tokens use balances on reporting chains. Funds use Ethereum event net. Controls are consecutive non-overlapping windows of equal length outside both episodes and their 12-week lead-ins. Each episode ends four weeks after the last cut week. USDY lacks a full window.</p>
+<p>BUIDL’s {{fundNet}} net includes dividends. If dividends account for 1% of each week’s mints, net falls to {{fundLess}}. This assumption tests sensitivity. The export does not distinguish subscriptions from dividend payments.</p>
+<a download href="source/episodes.csv">Window dates and results ↓</a></details>
+<details><summary>Reproduce this historical snapshot</summary>
+<p>Rahil Bhavan’s independent research. AI assisted with the reconciliation, implementation and checks. Independent review is pending. Amounts use the repository’s nominal USD convention. No current feed is required.</p>
+<p>Download the evidence, extract it and run <code>python3 audit.py</code> inside the extracted directory. The script rebuilds the three CSV tables from frozen inputs. See the included README for the block checks and scope.</p>
+<a href="release.json">Release record</a> · <a download href="source/issuance.json">Weekly events ↓</a> · <a href="source/README.txt">Methods and dates</a></details></section></main>
+<footer><span>Ondo · Historical research · 28 December 2026</span><a href="#top">Back to top ↑</a></footer></body></html>

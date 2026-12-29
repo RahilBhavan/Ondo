@@ -9,13 +9,7 @@ This document explains how every number on the dashboard is sourced, computed, a
 
 ## Data Source Taxonomy
 
-Every data point on the dashboard carries one of three labels:
-
-| Label | Meaning | Criteria |
-|-------|---------|----------|
-| **Live** | Read from its source on this render: on-chain RPC, Blockscout, or DefiLlama | No manual assumptions, independently verifiable. Cached up to 1hr |
-| **Estimated** | A total that mixes live and last good rows | Shown when some but not all rows behind a number are live |
-| **Last good** | The most recent real read, shown when the source fails | Stored in `src/data/last-good.json`; carries its original asOf, shown in the badge, and a "~" prefix |
+Read marks a provider observation, which may come from its dated cache. Last good identifies a stored observation. Mixed combines the two. Historical marks the frozen research release. Partial reports a subtotal with missing keys. Unavailable means there is no usable total. Source dates can differ from the time a page was rendered. The API supplies a content identifier, observation ages and coverage. A complete set of monitored balances does not imply they were measured at the same block.
 
 The dashboard has no mocked or illustrative numbers. If a source fails and `last-good.json` has no row for it, the row is left out and the page says the value is unavailable. `scripts/snapshot-last-good.ts` rewrites the file from the live getters and keeps a part only if every row came back live.
 
@@ -47,7 +41,7 @@ The `DataSourceBadge` component renders this label inline with every metric. The
 
 ## Pillar 2: Mint/Redemption Volume & Frequency
 
-**What we track:** Weekly USD volume, transaction counts, and unique wallets for instant mints and redemptions of OUSG and USDY, over full history. Served on the `/flows` page and in `weeklyFlows` of `/api/metrics`.
+**What we track:** Weekly USD volume, event counts, and unique wallets for instant mints and redemptions of OUSG and USDY, over full history. Served on the `/flows` page and in `weeklyFlows` of `/api/metrics`.
 
 **Contracts (Ethereum):**
 - OUSG InstantManager: [`0x93358db73B6cd4b98D89c8F5f230E81a95c2643a`](https://etherscan.io/address/0x93358db73B6cd4b98D89c8F5f230E81a95c2643a)
@@ -70,7 +64,7 @@ The `DataSourceBadge` component renders this label inline with every metric. The
 
 **Data source label:** **Live** when every log read succeeds. Closed weeks keep the date they were read in the API rows. Otherwise **Last good**: the stored series from `src/data/last-good.json` with its original read date, and a server log line giving the reason. `asOf` is when the logs were read; the home page shows it as "as of <date>" on the flows section and the net flow KPI.
 
-**Home page KPIs:** 4-week volume, net flow and average transaction size sum the last 4 complete weeks of both tokens. The trend compares volume to the 4 complete weeks before; a change that rounds to 0.0% is shown as flat.
+**Home page KPIs:** 4-week volume, net flow and average event size sum the last 4 complete weeks of both tokens. The trend compares volume to the 4 complete weeks before; a change that rounds to 0.0% is shown as flat.
 
 **Design note (PRD deviation):** The PRD originally specified settlement time delta (time between redemption request and settlement). Research found that InstantManager redemptions are **atomic**: they execute in a single transaction with zero settlement delay. There is no `RedemptionRequested`/`RedemptionSettled` event pair to measure.
 
@@ -78,7 +72,7 @@ Pillar 2 was redesigned to track **volume and frequency metrics**:
 - Weekly mint volume (USD)
 - Weekly redeem volume (USD)
 - Net flow (mint - redeem) as adoption signal
-- Weekly transaction count (mint + redeem separately)
+- Weekly event count (mint + redeem separately)
 - Weekly unique wallets (minters, redeemers, and either side)
 - Growth: total volume of the last 12 complete weeks vs the 12 before
 
@@ -86,9 +80,9 @@ See ADR-004 in DECISIONS.md.
 
 ---
 
-## Pillar 3: Total TVL, Chain Breakdown and Heatmap
+## Pillar 3: Total TVL, Chain Breakdown and Coverage
 
-**What we track:** OUSG and USDY TVL per (token, chain) across 13 chains. The Total TVL KPI, the chain breakdown and the heatmap all use these same rows. Code: `src/lib/chainSupply.ts`.
+**What we track:** OUSG and USDY TVL per (token, chain) across 13 chains. The Total TVL KPI, the chain breakdown and the coverage table all use these same rows. Code: `src/lib/chainSupply.ts`.
 
 **Method:** TVL = total supply on the chain × the Ethereum `OndoOracle.getAssetPrice(token)` (`0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094`). Every chain shares this one price (the Mantle and BNB oracles return the same USDY value). Bridges are LayerZero OFT burn/mint, so each chain's supply is its own float and there is no lockbox to subtract. rUSDY, rOUSG and mUSD wrap tokens already counted and are left out. All reads run in parallel with an 8s timeout and a 1hr in-memory cache.
 
@@ -127,7 +121,7 @@ See ADR-004 in DECISIONS.md.
 
 **What we track:** TVL, chain count and redemption terms for Ondo (OUSG + USDY), Invesco USTB on Superstate, OpenEden TBILL and BlackRock BUIDL. Code: `src/lib/benchmark.ts`.
 
-**TVL:** The Ondo row is always the Pillar 3 on-chain total, so it equals the Total TVL KPI; if a chain row fell back, the row is Estimated and shows the oldest cached date. BUIDL is the latest total circulating USD from DefiLlama's stablecoin series (`GET stablecoins.llama.fi/stablecoincharts/all?stablecoin=173`), cached 1hr; this is circulating supply, not DefiLlama's RWA TVL. DefiLlama's `/tvl/<slug>` and `/protocol/<slug>` return 0 or an empty series for `ondo-yield-assets`, `invesco-ustb`, `openeden-tbill` and `blackrock-buidl` (checked 2026-10-24), so Superstate (USTB) and OpenEden (TBILL) have no free live source and keep their 2026-09-24 rows labeled Last good. Their TVL needs DefiLlama's keyed RWA API.
+**TVL:** Ondo appears only with complete monitored coverage. A mixed total shows the oldest stored date. Compare observation dates before comparing balances. BUIDL is the latest total circulating USD from DefiLlama's stablecoin series (`GET stablecoins.llama.fi/stablecoincharts/all?stablecoin=173`), cached 1hr; this is circulating supply, not DefiLlama's RWA TVL. DefiLlama's `/tvl/<slug>` and `/protocol/<slug>` return 0 or an empty series for `ondo-yield-assets`, `invesco-ustb`, `openeden-tbill` and `blackrock-buidl` (checked 2026-10-24), so Superstate (USTB) and OpenEden (TBILL) have no free live source and keep their 2026-09-24 rows labeled Last good. Their TVL needs DefiLlama's keyed RWA API.
 
 **Chain count and redemption:** Static text quoted from each issuer's own docs, with a link. DefiLlama's `chains` for these slugs is a placeholder, so it is not used. BUIDL shows "Not disclosed" for both: no issuer page could be cited.
 
@@ -160,22 +154,35 @@ See ADR-004 in DECISIONS.md.
 
 **Known gaps:**
 - Ethereum only. Tron carries most USDT supply and Solana, Base and Arbitrum carry much USDC, so USDT and USDC gross flows here understate their global issuance. Chain mix comes from circulating supply (DefiLlama), not flow logs.
-- Ethereum `Mint` events for USDC include mints by market makers and integrators, not only Circle's own wallet. Gross volume is therefore larger than net, and mostly offset by burns.
-- BUIDL `Issue` includes daily dividend issuance (about 1% of mint volume); BUIDL mint counts are not used.
+- Events show activity. Counterparty identity and demand are unknown.
+- BUIDL `Issue` includes daily dividend issuance (1% is a scenario assumption only); BUIDL mint counts are not used.
 - Ondo's InstantManager is one of several ways to mint OUSG; USDY history starts December 2025.
 
 **Net issuance (for the rate comparison):**
-- USDC, USDT, PYUSD: weekly change in circulating supply on all chains (DefiLlama, Monday to Monday). Ethereum logs alone miss Tron, where about half of USDT sits, and show USDC moving between chains; USDT also redeems rarely on Ethereum, so a log-based net would read as all issuance.
+- USDC, USDT, PYUSD: weekly change in circulating supply across reporting chains (DefiLlama, Monday to Monday). Ethereum logs alone miss Tron, where about half of USDT sits, and show USDC moving between chains; USDT also redeems rarely on Ethereum, so a log-based net would read as all issuance.
 - BUIDL, OUSG, USDY: Ethereum mints minus redemptions, since these are issued there.
-- Check: Ethereum mints minus burns (CCTP included) match DefiLlama's Ethereum supply change within 17% for USDC and 7% for PYUSD (`src/lib/issuance.check.ts`).
+- Historical reconciliation in [the research note](../public/research/index.html). For USDC and PYUSD, aligned weekly net including CCTP differs from contract changes by under $5 per token series. Exact block changes less DefiLlama circulating changes remain unexplained at −$514.84M USDC and +$21.29M PYUSD.
 
 **Rates:** FRED `DFEDTARU` (target upper bound); change dates are effective dates (the day after the FOMC announcement). Cuts less than 120 days apart form one easing episode: Sep 2024 to Dec 2024 (3 cuts, 100 bp) and Sep 2025 to Dec 2025 (3 cuts, 75 bp). FRED also shows a 25 bp increase effective 2026-09-17, not analyzed.
 
 **Event comparison:** mean weekly net issuance in the 12 weeks before an episode's first cut against the mean from the first cut to 4 weeks after the last, in standard deviations of that asset's own weekly net issuance over the whole sample (so six assets of very different size share one axis; dollars are in the tooltips). The percentile ranks the episode mean among all same-length windows of the same asset outside the episode and its pre-window. With two episodes this is descriptive, not a test, and windows overlap in time.
 
-**News events:** mean weekly net issuance in the 4 weeks before an event's week against the 4 weeks from it: USDC and USDT around 2023-03-11 (Silicon Valley Bank, USDC depeg) and USDC, USDT, PYUSD around 2025-07-18 (GENIUS Act signed). Dates are public record, checked 2026-10-17 against news reports (SVB closed 2023-03-10, Circle disclosed its exposure and USDC broke the peg 2023-03-11; GENIUS Act signed Friday 2025-07-18, per the White House release); they are not fetched in the build.
+**Event timing.** Compare four full weeks before the event week with four starting that Monday or the next. The July 18, 2025 event fell on Friday. Including the event week and starting the following Monday give different conclusions. See [each window](../public/research/source/timing.csv) and the [interior-gap sensitivity](../public/research/source/sensitivity.csv). Neither comparison identifies cause.
 
-**Data source label:** `live` for rows decoded from chain logs by the script, with `asOf` the script run date (a snapshot, not a render-time read). Chain supply and rates are labeled `live` with their own dates.
+**Chains that skip a week.** A chain missing from one Monday is left out of that total, never counted as zero supply. It can still move the change on both sides of the gap. In `weekly.csv`, 205 USDC and USDT rows have a gap at one end or both, labelled in `openingGaps` and `closingGaps`. The reported change is kept, not blanked. If each missing balance held at its last reading, 89 of those rows would change, by at most $176.3M (USDC, weeks of 22 and 29 July 2024). That is the maximum under this assumption, not a bound on the true error. [Every row, both ways](../public/research/source/sensitivity.csv). The headline USDC figures come from Ethereum events and do not use this series.
+
+**Coverage.** The original weekly capture interpolated block times. New candidates use adjacent finalized blocks at each cutoff. USDT Issue less Redeem omits balance destruction. See [the USDT reconciliation](../public/research/source/usdt-bridge.csv). The study preserves the historical event definition and presents the contract and circulating changes separately.
+
+---
+
+## Reading `/api/metrics`
+
+This is the dashboard's own route, not a versioned public API. Two fields that were always numbers can now be `null`. A failed read uses its last good value when there is one, marked `cached`. A chain with neither is left out, and coverage is then incomplete:
+
+- `totalTvlUsd` is `null` when the total is incomplete. `supply.subtotal` holds the sum of the chains that are present, and is `null` when none are.
+- `chainBreakdown[].pctOfTotal` is `null` in the same case, and when the total is zero.
+
+Check for `null` before formatting either one. Do not show it as zero.
 
 ---
 
@@ -194,7 +201,7 @@ InstantManager contracts (mint/redeem events) exist **only on Ethereum**. All ot
 
 ## Caching Strategy
 
-Each source is cached for 1 hour: chain supply and the oracle price in memory, Blockscout and DefiLlama in the Next fetch cache. Flow logs are read in fixed 10,000-block windows: finished windows cache for a week and the newest refreshes hourly. The home page and `/flows` re-render hourly (ISR). Chain supply caches only a fully live read, so a partial failure retries on the next render.
+Each source is cached for 1 hour: chain supply and the oracle price in memory, Blockscout and DefiLlama in the Next fetch cache. Flow logs are read in fixed 10,000-block windows: finished windows cache for a week and the newest refreshes hourly. The home page, `/flows` and metrics API render on request. Concurrent price reads in the same process share one request. Chain supply caches only a fully live read, so a partial failure retries on the next render.
 
 ---
 

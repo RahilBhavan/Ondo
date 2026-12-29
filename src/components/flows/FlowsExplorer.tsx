@@ -88,14 +88,14 @@ function TokenSection({ token, rows, weeks, dataSource }: TokenSectionProps) {
 
       {!hasEvents ? (
         <p className="rounded-[8px] border border-[color:var(--hairline)] bg-[var(--canvas)] px-6 py-10 text-sm text-[color:var(--body)]">
-          No instant mint or redeem events in this range.
+          {series.length ? 'No instant mint or redeem events in this range.' : 'No observations available for this token.'}
         </p>
       ) : (
         <>
           {lastComplete && (
             <div className="space-y-3">
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[color:var(--mute)]">
-                <DataSourceBadge source={dataSource} asOf={asOf} />
+                <DataSourceBadge source={lastComplete.dataSource} asOf={lastComplete.asOf} />
                 <span>Week of {formatWeek(lastComplete.week)}, last complete week</span>
               </p>
               <dl className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
@@ -115,7 +115,7 @@ function TokenSection({ token, rows, weeks, dataSource }: TokenSectionProps) {
                     {growth > 0 ? '+' : ''}
                     {formatPercent(growth)}
                   </span>{' '}
-                  vs prior 12 weeks
+                  over the last 12 closed weeks vs the preceding 12
                 </p>
               )}
             </div>
@@ -129,11 +129,11 @@ function TokenSection({ token, rows, weeks, dataSource }: TokenSectionProps) {
             <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium text-[color:var(--ink)]">
               View as table
             </summary>
-            <div className="overflow-x-auto border-t border-[color:var(--hairline)]">
+            <div role="region" tabIndex={0} aria-label={token + " weekly values"} className="overflow-x-auto border-t border-[color:var(--hairline)]">
               <table className="w-full min-w-[640px] font-mono text-[13px] tabular-nums">
                 <thead>
                   <tr className="text-left text-[color:var(--mute)]">
-                    {['Week', 'Mint', 'Redeem', 'Net', 'Mints', 'Redeems', 'Wallets'].map((h, i) => (
+                    {['Week', 'Mint', 'Redeem', 'Net', 'Mint events', 'Burn events', 'Wallets', 'Source and date'].map((h, i) => (
                       <th
                         key={h}
                         scope="col"
@@ -159,6 +159,10 @@ function TokenSection({ token, rows, weeks, dataSource }: TokenSectionProps) {
                       <td className="px-4 py-2 text-right">{`${prefix}${formatNumberCompact(r.mintCount)}`}</td>
                       <td className="px-4 py-2 text-right">{`${prefix}${formatNumberCompact(r.redeemCount)}`}</td>
                       <td className="px-4 py-2 text-right">{`${prefix}${formatNumberCompact(r.uniqueWallets)}`}</td>
+                      <td className="whitespace-nowrap px-4 text-right">
+                        <DataSourceBadge source={r.dataSource} asOf={r.asOf} />
+                        {(r.sources ?? [r.source]).map((url,i)=><a key={url} href={url} className="ml-2 underline">Contract {i+1}</a>)}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

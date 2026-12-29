@@ -95,13 +95,15 @@ export function growth12w(series: WeeklyFlow[], asOf: string): number | null {
 }
 
 export interface FourWeekStats {
-  volumeUsd: number;
-  netFlowUsd: number;
-  txCount: number;
-  /** volumeUsd / txCount, null when there were no transactions */
-  avgTxSizeUsd: number | null;
+  volumeUsd: number | null;
+  netFlowUsd: number | null;
+  eventCount: number | null;
+  from: string | null;
+  throughWeek: string | null;
+  /** volumeUsd / eventCount, null when there were no events */
+  avgEventSizeUsd: number | null;
   /** Total volume of the 4 complete weeks before the window */
-  priorVolumeUsd: number;
+  priorVolumeUsd: number | null;
   /** volumeUsd vs priorVolumeUsd as a fraction, null when the prior window is zero */
   volumeTrend: number | null;
 }
@@ -122,15 +124,19 @@ export function fourWeekStats(rows: WeeklyFlow[]): FourWeekStats {
     prior.push(...complete.slice(-8, -4));
   }
   const volume = (xs: WeeklyFlow[]) => xs.reduce((s, r) => s + r.mintVolumeUsd + r.redeemVolumeUsd, 0);
+  const weeks = [...new Set(recent.map(r => r.week))].sort();
+  const complete = recent.length === 8 && weeks.length === 4;
   const volumeUsd = volume(recent);
   const priorVolumeUsd = volume(prior);
-  const txCount = recent.reduce((s, r) => s + r.mintCount + r.redeemCount, 0);
+  const eventCount = recent.reduce((s, r) => s + r.mintCount + r.redeemCount, 0);
   return {
-    volumeUsd,
-    netFlowUsd: recent.reduce((s, r) => s + r.netFlowUsd, 0),
-    txCount,
-    avgTxSizeUsd: txCount > 0 ? volumeUsd / txCount : null,
-    priorVolumeUsd,
-    volumeTrend: priorVolumeUsd > 0 ? volumeUsd / priorVolumeUsd - 1 : null,
+    from: complete ? weeks[0] : null,
+    throughWeek: complete ? weeks[3] : null,
+    volumeUsd: complete ? volumeUsd : null,
+    netFlowUsd: complete ? recent.reduce((s, r) => s + r.netFlowUsd, 0) : null,
+    eventCount: complete ? eventCount : null,
+    avgEventSizeUsd: complete && eventCount > 0 ? volumeUsd / eventCount : null,
+    priorVolumeUsd: prior.length === 8 ? priorVolumeUsd : null,
+    volumeTrend: complete && prior.length === 8 && priorVolumeUsd > 0 ? volumeUsd / priorVolumeUsd - 1 : null,
   };
 }

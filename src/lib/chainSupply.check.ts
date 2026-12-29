@@ -42,7 +42,7 @@ assert.ok(mockTotal > 1e9 && mockTotal < 1e10, `last good total ${mockTotal}`);
 
 const prices = { OUSG: 116.662365, USDY: 1.14730001, asOf: '2026-09-24T00:00:00Z', source: 'oracle' };
 const asOf = '2026-09-24T12:00:00Z';
-const sumPct = (rows: { pctOfTotal: number }[]) => rows.reduce((s, r) => s + r.pctOfTotal, 0);
+const sumPct = (rows: { pctOfTotal: number | null }[]) => rows.reduce((s, r) => s + (r.pctOfTotal ?? 0), 0);
 
 // All live.
 const allOk = SUPPLY_SOURCES.map((_, i): PromiseSettledResult<number> => ({ status: 'fulfilled', value: (i + 1) * 1000 }));

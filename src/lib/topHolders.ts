@@ -162,7 +162,7 @@ export function assembleHolders(
 ): HolderMetric[] {
   return groups.flatMap((g, i) => {
     const got = reads[i];
-    if (got?.status === 'fulfilled') return got.value;
+    if (got?.status === 'fulfilled' && got.value.length && got.value.every(r=>Number.isFinite(r.balance) && r.balance>=0 && Number.isFinite(r.tvlUsd) && r.tvlUsd>=0)) return got.value;
     console.warn(`[topHolders] ${g.chain} ${g.token} read failed, using last good rows:`, got?.status === 'rejected' ? String(got.reason) : 'missing');
     return asCached(lastGood.filter((r) => r.chain === g.chain && r.token === g.token));
   });
@@ -173,7 +173,7 @@ export async function getTopHolders(): Promise<TopHoldersResult> {
   let reads: PromiseSettledResult<HolderMetric[]>[];
   try {
     const prices = await getTokenPrices();
-    reads = await Promise.allSettled(GROUPS.map((g) => liveGroup(g, prices[g.token], asOf)));
+    reads = await Promise.allSettled(GROUPS.map((g) => liveGroup(g, prices[g.token], asOf).then(group => group.map(row => ({ ...row, priceAsOf: prices.asOf })))));
   } catch (err) {
     reads = GROUPS.map(() => ({ status: 'rejected', reason: err }));
   }

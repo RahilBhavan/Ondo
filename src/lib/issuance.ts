@@ -9,6 +9,7 @@
  * Everything here is pure, so the page, the write-up and issuance.check.ts all read one set of numbers.
  */
 
+import { indexSupply } from './supplyIndex';
 import issuance from '@/data/issuance.json';
 import supply from '@/data/supply-by-chain.json';
 import rates from '@/data/rates.json';
@@ -69,7 +70,8 @@ const ROWS: IssuanceRow[] = (issuance.rows as Array<Partial<IssuanceRow> & Issua
 }));
 /** The week containing the snapshot is partial: every series stops before it. */
 const LAST_COMPLETE_WEEK = (() => {
-  const d = new Date(`${mondayOf(issuance.asOf)}T00:00:00Z`);
+  const cutoff = (issuance as {endExclusive?:string}).endExclusive ?? mondayOf(issuance.asOf);
+  const d = new Date(`${cutoff}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() - 7);
   return d.toISOString().slice(0, 10);
 })();
@@ -131,16 +133,7 @@ export const grossIssuerVolume = (): number => totals().reduce((a, t) => a + t.g
  */
 export function netSeries(asset: AssetId): Array<{ week: string; net: number }> {
   if (asset === 'USDC' || asset === 'USDT' || asset === 'PYUSD') {
-    const weeks = [...new Set(SUPPLY.filter((r) => r.asset === asset).map((r) => r.week))].sort();
-    const total = new Map(weeks.map((w) => [w, supplyTotalAt(asset, w)]));
-    const out: Array<{ week: string; net: number }> = [];
-    for (let i = 0; i + 1 < weeks.length; i++) {
-      if (weeks[i] > LAST_COMPLETE_WEEK) break;
-      // PYUSD is absent before launch (total 0): start at its first nonzero week
-      if (!total.get(weeks[i])) continue;
-      out.push({ week: weeks[i], net: total.get(weeks[i + 1])! - total.get(weeks[i])! });
-    }
-    return out;
+    return supplyIndex.changes(asset, LAST_COMPLETE_WEEK);
   }
   return weeklySeries(asset).map((w) => ({ week: w.week, net: w.net }));
 }
@@ -235,7 +228,7 @@ export function episodeResults(): EpisodeResult[] {
       let lower = 0;
       let total = 0;
       for (let i = 0; i + length <= nets.length; i++) {
-        if (i < b && i + length > a - PRE_WEEKS) continue; // overlaps this episode or its pre-window
+        if (i <= b && i + length > a - PRE_WEEKS) continue; // overlaps this episode or its pre-window
         total++;
         if (mean(nets.slice(i, i + length)) < duringUsd) lower++;
       }
@@ -262,6 +255,11 @@ interface SupplyRow {
   supplyUsd: number;
 }
 const SUPPLY = supply.rows as SupplyRow[];
+const supplyIndex = indexSupply(SUPPLY);
+export function missingChains(asset: string, week: string) {
+  return supplyIndex.gaps.get(asset + ':' + week) ?? [];
+}
+
 
 export interface ChainShare {
   chain: string;
@@ -275,21 +273,24 @@ export function chainShares(asset: 'USDC' | 'USDT' | 'PYUSD', top = 5): { week: 
   const week = rows.reduce((m, r) => (r.week > m ? r.week : m), '');
   const latest = rows.filter((r) => r.week === week).sort((a, b) => b.supplyUsd - a.supplyUsd);
   const total = latest.reduce((a, r) => a + r.supplyUsd, 0);
+  if (!total) throw Error('No positive supply for '+asset+' '+week);
   const head = latest.slice(0, top).map((r) => ({ chain: r.chain, supplyUsd: r.supplyUsd, share: r.supplyUsd / total }));
   const rest = latest.slice(top).reduce((a, r) => a + r.supplyUsd, 0);
   return { week, total, chains: rest > 0 ? [...head, { chain: 'Other', supplyUsd: rest, share: rest / total }] : head };
 }
 
-/** Change in circulating supply on one chain between two Mondays (nearest on or after each date). */
+/** Change in circulating supply on one chain between two exact Mondays. */
 export function supplyChange(asset: 'USDC' | 'USDT' | 'PYUSD', chain: string, fromWeek: string, toWeek: string): number | null {
-  const at = (w: string) => SUPPLY.find((r) => r.asset === asset && r.chain === chain && r.week === w)?.supplyUsd ?? null;
+  const at = (w: string) => supplyIndex.balance(asset,chain,w);
   const a = at(fromWeek);
   const b = at(toWeek);
   return a !== null && b !== null ? b - a : null;
 }
 
 export function supplyTotalAt(asset: 'USDC' | 'USDT' | 'PYUSD', week: string): number {
-  return SUPPLY.filter((r) => r.asset === asset && r.week === week).reduce((a, r) => a + r.supplyUsd, 0);
+  const result = supplyIndex.totals.get(asset)?.get(week);
+  if (result === undefined) throw new Error('Missing supply observation ' + asset + ' ' + week);
+  return result;
 }
 
 export const fedFundsSeries = (): Array<{ date: string; value: number }> => rates.upper as Array<{ date: string; value: number }>;
@@ -313,15 +314,16 @@ export interface EventWindow {
   /** Mean weekly net issuance (USD) in the 4 weeks before the event week, and in the 4 weeks from it */
   before: number | null;
   after: number | null;
+  nextMonday: number | null;
 }
 
 /** Mean weekly net issuance in the 4 weeks before the event's week against the 4 weeks starting with it. */
 export function eventWindow(asset: AssetId, date: string, weeks = 4): EventWindow {
   const s = netSeries(asset);
   const i = s.findIndex((w) => w.week === mondayOf(date));
-  if (i < weeks || i + weeks > s.length) return { asset, before: null, after: null };
+  if (i < weeks || i + weeks > s.length) return { asset, before: null, after: null, nextMonday: null };
   const m = (xs: Array<{ net: number }>) => xs.reduce((a, w) => a + w.net, 0) / xs.length;
-  return { asset, before: m(s.slice(i - weeks, i)), after: m(s.slice(i, i + weeks)) };
+  return { asset, before: m(s.slice(i - weeks, i)), after: m(s.slice(i, i + weeks)), nextMonday: i + weeks < s.length ? m(s.slice(i+1, i+weeks+1)) : null };
 }
 
 // --- Figures shared by the page, the summary and the API ---
@@ -337,7 +339,10 @@ export function issuanceSummary() {
   const gross = t.reduce((a, x) => a + x.gross, 0);
   const usdc = t.find((x) => x.asset.id === 'USDC')!;
   return {
-    asOf: SNAPSHOT.flowsAsOf,
+    asOf: SNAPSHOT.flowsAsOf, supplyAsOf: SNAPSHOT.supplyAsOf, ratesAsOf: SNAPSHOT.ratesAsOf,
+    sourceBlock: issuance.headBlock, status: 'historical', endExclusive: addWeeks(LAST_COMPLETE_WEEK,1),
+    missingChainWeeks: supplyIndex.gaps.size, coverage: 'Reported chains only. Interior gaps in weekly.csv.',
+    cctpMintUsd: ROWS.filter(r => r.asset === 'USDC' && r.week <= LAST_COMPLETE_WEEK).reduce((a,r)=>a+r.bridgeMintUsd,0),
     startWeek: SNAPSHOT.flowsStartWeek,
     lastWeek: LAST_COMPLETE_WEEK,
     grossUsd: gross,

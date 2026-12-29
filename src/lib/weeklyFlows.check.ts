@@ -114,18 +114,22 @@ const fw = [
     const v = i === 9 ? 99e6 : i >= 5 ? 200 : 100; // weeks 1-4 prior (100), 5-8 recent (200)
     return { ...row, week, mintVolumeUsd: v, redeemVolumeUsd: 0, netFlowUsd: v, mintCount: 1, redeemCount: 1, asOf: fwAsOf };
   }),
+  { ...row, token: 'USDY' as const, week: '2026-01-12', mintVolumeUsd: 0, redeemVolumeUsd: 0, netFlowUsd: 0, mintCount: 0, redeemCount: 0, asOf: fwAsOf },
   { ...row, token: 'USDY' as const, week: '2026-02-09', mintVolumeUsd: 0, redeemVolumeUsd: 50, netFlowUsd: -50, mintCount: 0, redeemCount: 2, asOf: fwAsOf },
   { ...row, token: 'USDY' as const, week: '2026-02-23', mintVolumeUsd: 30, redeemVolumeUsd: 0, netFlowUsd: 30, mintCount: 1, redeemCount: 0, asOf: fwAsOf },
 ];
 const s4 = fourWeekStats(fw);
 assert.equal(s4.volumeUsd, 4 * 200 + 50 + 30);
 assert.equal(s4.netFlowUsd, 4 * 200 - 50 + 30);
-assert.equal(s4.txCount, 4 * 2 + 2 + 1);
-assert.equal(s4.avgTxSizeUsd, 880 / 11);
+assert.equal(s4.eventCount, 4 * 2 + 2 + 1);
+assert.equal(s4.avgEventSizeUsd, 880 / 11);
 assert.equal(s4.priorVolumeUsd, 4 * 100);
 assert.ok(s4.volumeTrend !== null && Math.abs(s4.volumeTrend - (880 / 400 - 1)) < 1e-9);
 const empty = fourWeekStats([]);
-assert.equal(empty.avgTxSizeUsd, null);
+assert.equal(empty.avgEventSizeUsd, null);
+assert.equal(empty.volumeUsd, null);
+assert.equal(empty.eventCount, null);
+assert.equal(empty.netFlowUsd, null);
 assert.equal(empty.volumeTrend, null);
 
 console.log(`weeklyFlows check ok (${stored.length} stored rows)`);

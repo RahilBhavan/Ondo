@@ -155,7 +155,7 @@ Each entry follows this structure:
 **Shipped**
 - `scripts/backfill-issuance.mjs`: Ethereum logs for six assets from 2023-01-01, about 3.1M USDC events, to `src/data/issuance.json`
 - `scripts/backfill-context.mjs`: DefiLlama supply by chain and FRED fed funds target
-- `src/lib/issuance.ts` and `issuance.check.ts`: totals, easing-episode comparison, chains, news windows; reconciles with DefiLlama (USDC 16%, PYUSD 5%) and matches the live OUSG/USDY event count (2,416)
+- `src/lib/issuance.ts` and `issuance.check.ts`: totals, easing-episode comparison, chains, news windows; compared events with DefiLlama (the original percentages used mismatched dates and were superseded by ADR-012) and matches the live OUSG/USDY event count (2,416)
 - `/issuance` page and `/summary` one-page write-up with two charts (SVG, prints to one A4 page)
 - ADR-009, METHODOLOGY Pillar 5
 

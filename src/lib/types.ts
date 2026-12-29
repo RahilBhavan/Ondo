@@ -11,9 +11,12 @@
  * earlier date kept in src/data/last-good.json (asOf says when). estimated: a total that mixes the two.
  * No label means invented data: the dashboard has no mocked values.
  */
-export type DataSource = 'live' | 'estimated' | 'cached';
+export type DataSource = 'live' | 'estimated' | 'cached' | 'partial' | 'unavailable' | 'historical';
 
 export interface Sourced {
+  priceAsOf?: string;
+  fetchedAt?: string;
+  sources?: string[];
   dataSource: DataSource;
   /** ISO date string of when this data was last updated */
   asOf: string;
@@ -53,9 +56,9 @@ export interface WeeklyFlow extends Sourced {
   redeemVolumeUsd: number;
   /** Mint volume minus redeem volume in USD (can be negative) */
   netFlowUsd: number;
-  /** Number of mint transactions */
+  /** Number of mint events */
   mintCount: number;
-  /** Number of redeem transactions */
+  /** Number of redeem events */
   redeemCount: number;
   /** Distinct subscriber addresses */
   uniqueMinters: number;
@@ -110,7 +113,7 @@ export interface ChainTVL extends Sourced {
   supply: number;
   tvlUsd: number;
   /** Percentage of total TVL (0-100) */
-  pctOfTotal: number;
+  pctOfTotal: number | null;
 }
 
 // --- Pillar 4: Competitive Benchmark ---
