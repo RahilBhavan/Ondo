@@ -1,7 +1,7 @@
 # USDC net issuance turns negative when you exclude bridges
 
 [![CI](https://github.com/RahilBhavan/Ondo/actions/workflows/ci.yml/badge.svg)](https://github.com/RahilBhavan/Ondo/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-142e28)](LICENSE)
 
 **Live:** <a href="https://usdc.rahilbhavan.com">usdc.rahilbhavan.com</a> · <a href="https://ondo-nexus.vercel.app">Ondo flows dashboard</a>
 
