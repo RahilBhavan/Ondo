@@ -169,7 +169,7 @@ See ADR-004 in DECISIONS.md.
 
 **Event timing.** Compare four full weeks before the event week with four starting that Monday or the next. The July 18, 2025 event fell on Friday. Including the event week and starting the following Monday give different conclusions. See [each window](../public/research/source/timing.csv) and the [interior-gap sensitivity](../public/research/source/sensitivity.csv). Neither comparison identifies cause.
 
-**Chains that skip a week.** A chain missing from one Monday is left out of that total, never counted as zero supply. It can still move the change on both sides of the gap. This affects 89 USDC and USDT rows, each labelled in `openingGaps` and `closingGaps`. The reported change is kept, not blanked. Assuming the last balance held through each gap moves a weekly change by $176.3M at most (USDC, weeks of 22 and 29 July 2024). [Every row, both ways](../public/research/source/sensitivity.csv). The headline USDC figures come from Ethereum events and do not use this series.
+**Chains that skip a week.** A chain missing from one Monday is left out of that total, never counted as zero supply. It can still move the change on both sides of the gap. In `weekly.csv`, 205 USDC and USDT rows have a gap at one end or both, labelled in `openingGaps` and `closingGaps`. The reported change is kept, not blanked. If each missing balance held at its last reading, 89 of those rows would change, by at most $176.3M (USDC, weeks of 22 and 29 July 2024). That is the maximum under this assumption, not a bound on the true error. [Every row, both ways](../public/research/source/sensitivity.csv). The headline USDC figures come from Ethereum events and do not use this series.
 
 **Coverage.** The original weekly capture interpolated block times. New candidates use adjacent finalized blocks at each cutoff. USDT Issue less Redeem omits balance destruction. See [the USDT reconciliation](../public/research/source/usdt-bridge.csv). The study preserves the historical event definition and presents the contract and circulating changes separately.
 
@@ -177,10 +177,10 @@ See ADR-004 in DECISIONS.md.
 
 ## Reading `/api/metrics`
 
-This is the dashboard's own route, not a versioned public API. Two fields that were always numbers can now be `null` when a chain cannot be read:
+This is the dashboard's own route, not a versioned public API. Two fields that were always numbers can now be `null`. A failed read uses its last good value when there is one, marked `cached`. A chain with neither is left out, and coverage is then incomplete:
 
-- `totalTvlUsd` is `null` when the total is incomplete. `supply.subtotal` holds the sum of the chains that were read.
-- `chainBreakdown[].pctOfTotal` is `null` in the same case, because a share of a partial total is misleading.
+- `totalTvlUsd` is `null` when the total is incomplete. `supply.subtotal` holds the sum of the chains that are present, and is `null` when none are.
+- `chainBreakdown[].pctOfTotal` is `null` in the same case, and when the total is zero.
 
 Check for `null` before formatting either one. Do not show it as zero.
 
